@@ -193,9 +193,11 @@ function drawWhatIf(){
     <div class="wcard"><h4>A firewall says no</h4><div id="wiFw">${wiFwHtml()}</div></div>`;
 }
 function wiUpdate(which){
+  const tg = which === 'ttl' ? ['#wiTtl'] : which === 'mtu' || which === 'size' || which === 'df' ? ['#wiMtu'] : ['#wiMtu', '#wiFw'], prev = tg.map(t => { const e = $(t + ' .wo'); return e ? e.textContent : ''; });
   if (which === 'ttl'){ $('#wiTtlV').textContent = WI.ttl; $('#wiTtl').innerHTML = wiTtlHtml(); }
   else if (which === 'mtu' || which === 'size' || which === 'df'){ $('#wiMtu').innerHTML = wiMtuHtml(); if (which !== 'df'){ const e = $(`[data-wi=${which}]`); if (e) e.focus(); } }
   else { $('#wiMtu').innerHTML = wiMtuHtml(); $('#wiFw').innerHTML = wiFwHtml(); }
+  tg.forEach((t, i) => { const n = $(t + ' .wo'); if (n && prev[i] && prev[i] !== n.textContent && !reduced) n.insertAdjacentHTML('afterend', `<div class="wghost">was: ${esc(prev[i].length > 80 ? prev[i].slice(0, 79) + '…' : prev[i])}</div>`); });
 }
 function wiReplay(kind){
   const S = SCN(); let f;
@@ -266,7 +268,7 @@ function layerLabel(l, v, o){
   const st = o.st;
   if (l.c === 'sl-out') return 'Tunnel · ' + ((v.outer || '').split(' · ')[1] || 'outer header');
   if (l.c === 'sl-eth') return 'Ethernet · ' + String(v.ethDst || '').slice(-8);
-  if (l.c === 'sl-ip') return `IPv4 · ${v.ipSrc} → ${v.ipDst}`;
+  if (l.c === 'sl-ip') return `${st.v6 ? 'IPv6' : 'IPv4'} · ${v.ipSrc} → ${v.ipDst}`;
   if (l.c === 'sl-l4') return st.proto === 'icmp' ? 'ICMP · type ' + st.type : `${st.proto.toUpperCase()} · ${v.sport} → ${v.dport}`;
   return 'Payload · ' + (o.st.payName || 'data');
 }

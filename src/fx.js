@@ -1,13 +1,13 @@
 "use strict";
 /* ================= fx.js: motion, sound, tour, overlays, empty states ================= */
-const FXD = {lat:1, q:1, cam:1, atm:1, snd:0, amb:0};
+const FXD = {lat:1, q:1, cam:1, atm:1, chr:1, snd:0, amb:0};
 function loadFx(){ app.fx = Object.assign({}, FXD); try{ Object.assign(app.fx, JSON.parse(localStorage.getItem('hbh-fx') || '{}')); }catch(_){} app.fx.amb = 0; }
 function saveFx(){ try{ const o = Object.assign({}, app.fx); delete o.amb; localStorage.setItem('hbh-fx', JSON.stringify(o)); }catch(_){} }
 function fxUI(){ $$('#fxPop [data-fx]').forEach(c => { c.checked = !!app.fx[c.dataset.fx]; }); }
 
 /* ---------- sound (opt-in, WebAudio, no files) ---------- */
 let AC = null;
-function sfx(k){
+function sfx(k, a){
   if (!app.fx.snd) return;
   try{ AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); }catch(_){ return; }
   const t0 = AC.currentTime;
@@ -17,9 +17,9 @@ function sfx(k){
     g.gain.setValueAtTime(0.0001, t0 + dl); g.gain.exponentialRampToValueAtTime(v, t0 + dl + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dl + d);
     o.connect(g); g.connect(AC.destination); o.start(t0 + dl); o.stop(t0 + dl + d + 0.03);
   };
-  if (k === 'tick') tone(720, 0.06);
+  if (k === 'tick') tone(a || 720, 0.06);
   else if (k === 'rewrite'){ tone(520, 0.09, 'triangle', 0.05); tone(780, 0.13, 'triangle', 0.05, 0.08); }
-  else if (k === 'drop') tone(190, 0.38, 'sawtooth', 0.05, 0, 55);
+  else if (k === 'drop'){ tone(190, 0.38, 'sawtooth', 0.05, 0, 55); tone(62, 0.4, 'sine', 0.14); }
   else if (k === 'done') [523, 659, 784].forEach((f, i) => tone(f, 0.28, 'sine', 0.05, i * 0.09));
   else if (k === 'syn') tone(440, 0.12);
   else if (k === 'synack') tone(587, 0.12);
@@ -68,7 +68,11 @@ function fxOnStep(g, o, prev, pos){
   const dead = !!(g.f && app.s === g.F), sig = !!tagText(app.s);
   scene.slow = !!(app.fx.cam && (dead || sig));
   if (prev){ const pp = nodePos(app.s - 1, g); if (scene.zoneOf[pp] !== scene.zoneOf[pos]) zoneSweep(scene.zoneOf[pos], g.S.nodes[pos].zone); }
-  sfx(dead ? 'drop' : app.s === g.count - 1 ? 'done' : sig ? 'rewrite' : 'tick');
+  dirStop();
+  if (prev){ const pp0 = nodePos(app.s - 1, g); if (scene.zoneOf[pp0] !== scene.zoneOf[pos]) zoneWipe(pp0, pos); }
+  pktLaunch();
+  const dm = prev ? Math.abs(g.S.nodes[pos].ms - g.S.nodes[nodePos(app.s - 1, g)].ms) : 0;
+  sfx(dead ? 'drop' : app.s === g.count - 1 ? 'done' : sig ? 'rewrite' : 'tick', 880 - 520 * Math.sqrt(Math.min(1, dm / (scene.maxD || 1))));
 }
 
 /* ---------- camera: eased fly + bullet time ---------- */
@@ -102,7 +106,7 @@ const OV = {tok:0};
 function ovStop(){
   OV.tok++; const o = $('#ov'); if (o) o.innerHTML = '';
   const m = $('#ovmsg'); if (m) m.classList.remove('on');
-  $$('#map .node.est, #map .node.rcv, #map .node.lock').forEach(n => n.classList.remove('est', 'rcv', 'lock'));
+  $$('#map .node.est, #map .node.rcv, #map .node.lock, #map .node.chk, #map .node.culprit').forEach(n => n.classList.remove('est', 'rcv', 'lock', 'chk', 'culprit'));
 }
 function ovPt(u){ const S = scene.scr, i = Math.max(0, Math.min(S.length - 1, Math.floor(u))), j = Math.min(S.length - 1, i + 1), f = u - i; return [S[i][0] + (S[j][0] - S[i][0]) * f, S[i][1] + (S[j][1] - S[i][1]) * f - 40]; }
 function mkDot(label, cls){ const g = SV('g', {class:'od ' + cls}, $('#ov')); SV('circle', {r:7, class:'odc'}, g); const t = SV('text', {y:-12, class:'odt'}, g); t.textContent = label; return g; }
@@ -118,7 +122,7 @@ function ovGate(){
 }
 async function playHandshake(){
   const g = ovGate(); if (!g) return; stopPlay(); ovStop();
-  const tok = OV.tok, alive = () => tok === OV.tok, N = g.S.nodes.length, dead = !!(g.f && g.f.type !== 'l7'), end = dead ? g.F : N - 1, tls = view(0).pk.v.dport === 443;
+  const tok = OV.tok, alive = () => tok === OV.tok, N = g.S.nodes.length, dead = !!(g.f && g.f.type !== 'l7'), end = dead ? g.F : N - 1, tls = view(0).st.dport === 443;
   const sleep = ms => new Promise(r => setTimeout(r, ms / app.speed));
   const leg = (label, cls, a, b, ms) => new Promise(res => {
     const d = mkDot(label, cls), t0 = performance.now(), D = ms / app.speed;

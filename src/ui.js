@@ -60,8 +60,9 @@ function drawMap(){
     SV('line', {x1:x0, y1:y0 - 2, x2:x1, y2:y1 - 2, class:'lnk flow', id:'F' + k, style:'display:none'}, root);
     const lb = SV('text', {x:(x0 + x1) / 2, y:(y0 + y1) / 2 - 8, class:'lbl', id:'LB' + k}, root); lb.textContent = '+' + (Math.round(dm * 10) / 10) + ' ms';
   }
+  SV('g', {id:'traf'}, root);
   S.nodes.forEach((nd, k) => {
-    const ng = SV('g', {class:'node', id:'nd' + k, tabindex:0, role:'button', 'aria-label':`Hop ${k}: ${nd.name}`}, root);
+    const ng = SV('g', {class:'node', style:`--bi:${k}`, id:'nd' + k, tabindex:0, role:'button', 'aria-label':`Hop ${k}: ${nd.name}`}, root);
     SV('ellipse', {cx:scr[k][0], cy:scr[k][1], rx:36, ry:20.5, class:'nglow'}, ng);
     device(ng, nd.type, pts[k].gx, pts[k].gy);
     const [sx, sy] = scr[k];
@@ -72,7 +73,7 @@ function drawMap(){
     ng.addEventListener('click', () => { devHide(); goto(nodeFirstStep(k)); });
     ng.addEventListener('keydown', e => { if (e.key === 'Enter') goto(nodeFirstStep(k)); });
   });
-  SV('g', {id:'fx'}, svg); SV('g', {id:'tag'}, svg); const tr = SV('g', {id:'trail'}, svg); for (let q = 0; q < TRAILN; q++) SV('circle', {r:3, class:'trl', cx:-999, cy:-999}, tr); trailPts = [];
+  SV('g', {id:'watch'}, svg); SV('g', {id:'fx'}, svg); SV('g', {id:'fx3'}, svg); SV('g', {id:'tag'}, svg); const tr = SV('g', {id:'trail'}, svg); for (let q = 0; q < TRAILN; q++) SV('circle', {r:3, class:'trl', cx:-999, cy:-999}, tr); trailPts = [];
   SV('g', {id:'ov'}, svg);
   const pk = SV('g', {id:'pkt'}, svg); SV('g', {id:'pbody', class:'pk'}, pk); SV('text', {id:'ptxt', class:'ptxt', x:0, y:-4}, pk); SV('text', {id:'pms', class:'pms', x:0, y:15}, pk); PREV_LAYERS = [];
   const zoneOf = []; zones.forEach((z, zi) => { for (let k = z.i; k <= z.j; k++) zoneOf[k] = zi; });
@@ -117,12 +118,13 @@ function drawPacketBody(o, prev, animate){
       if (!old) gg.classList.add('enter');
       else if (Math.abs(z - old.z) > 0.1){ gg.style.setProperty('--dz', (z - old.z) + 'px'); gg.classList.add('mv'); }
     }
+    if (animate && prev && !old && l.c === 'sl-out') gg.classList.add('wrap');
     boxAt(gg, 0, 0, l.w, l.d, 4.5, z, 'sl ' + l.c + (l.f ? ' flash' : ''));
     if (animate && prev && old && l.f){ const gh = SV('g', {class:'slab ghost'}, pb); boxAt(gh, 0, 0, l.w, l.d, 4.5, z, 'sl ' + l.c); }
     if (app.explode){ const tx = SV('text', {x:l.w + 14, y:-(z + 3), class:'xl'}, gg); tx.textContent = layerLabel(l, v, o); }
     cur.push({c:l.c, w:l.w, d:l.d, z}); z += app.explode ? 17 : 5.5;
   });
-  PL.forEach(x => { if (!cur.find(y => y.c === x.c)){ const gh = SV('g', {class:'slab leave'}, pb); boxAt(gh, 0, 0, x.w, x.d, 4.5, x.z, 'sl ' + x.c); } });
+  PL.forEach(x => { if (!cur.find(y => y.c === x.c)){ const gh = SV('g', {class:'slab leave' + (x.c === 'sl-out' ? ' unwrap' : '')}, pb); boxAt(gh, 0, 0, x.w, x.d, 4.5, x.z, 'sl ' + x.c); } });
   PREV_LAYERS = cur;
   $('#ptxt').setAttribute('y', -(z + 8));
   const pt = (o.info.dir === 'r' ? '↩ ' : '') + 'TTL ', from = prev && prev.info.dir === o.info.dir ? +prev.pk.v.ttl : +v.ttl;
@@ -202,17 +204,18 @@ function updateMap(animate){
   }
   drawPacketBody(o, prev, animate); applyLod(); updateQueues(g, pos);
   if (animate) fxOnStep(g, o, prev, pos);
+  drawWatch(); trafSync(); e_rchg(g, pos);
   if (animate) celebrate();
   if (animate) kick(); else { app.t = app.s; placePacket(); }
 }
 function stepAnim(now){
   const dt = Math.min(50, now - (lastT || now)); lastT = now;
   const d = app.s - app.t;
-  if (Math.abs(d) < 0.002){ app.t = app.s; placePacket(); raf = null; lastT = 0; if (scene.slow){ clearTimeout(scene._st); scene._st = setTimeout(() => { scene.slow = false; placePacket(); }, 900); } return; }
+  if (Math.abs(d) < 0.002){ app.t = app.s; placePacket(); raf = null; lastT = 0; onArrive(); if (scene.slow){ clearTimeout(scene._st); scene._st = setTimeout(() => { scene.slow = false; placePacket(); }, 900); } return; }
   app.t += Math.sign(d) * Math.min(Math.abs(d), dt * Math.max(1, Math.abs(d)) * app.speed * latK(app.t) * (scene.slow ? 0.65 : 1) / 550);
   placePacket(); raf = requestAnimationFrame(stepAnim);
 }
-function kick(){ if (reduced){ scene.slow = false; app.t = app.s; placePacket(); return; } if (!raf){ lastT = 0; raf = requestAnimationFrame(stepAnim); } }
+function kick(){ if (reduced){ scene.slow = false; app.t = app.s; placePacket(); onArrive(); return; } if (!raf){ lastT = 0; raf = requestAnimationFrame(stepAnim); } }
 
 /* ================= sequence view ================= */
 function drawSeq(){
@@ -261,13 +264,13 @@ function drawPassportFull(){
   let h = `<div class="stamp ${dead ? 'bad' : ''}">${t('hop').toUpperCase()} ${o.info.j} · ${esc(nd.name.toUpperCase())}<small>${dir.toUpperCase()} · ${why}</small></div><p class="does">${esc(dead ? g.f.title : narration(app.s))}</p>`;
   const sizes = {}; o.pk.regions.forEach(r => { sizes[r.c] = r.e - r.s; });
   let shown = 0;
-  groupsFor(o.st.proto).forEach(gr => {
+  groupsFor(o.st.proto, o.st.v6).forEach(gr => {
     if (app.layer !== 'all' && app.layer !== gr.L) return; shown++;
     h += `<div class="grp"><div class="gh"><span class="lay ${gr.L}">${gr.L}</span>${gr.n}<small>${sizes[gr.k] || ''} bytes</small></div>`;
     gr.f.forEach(k => {
-      const F = FINFO[k], now = o.pk.v[k], was = p ? (p.pk.v[k] === undefined ? '—' : p.pk.v[k]) : '', ch = p && was !== now;
+      const F = FI(k, o), now = o.pk.v[k], was = p ? (p.pk.v[k] === undefined ? '—' : p.pk.v[k]) : '', ch = p && was !== now;
       const cls = ['fr']; if (ch) cls.push(F.der ? 'der' : 'chg'); if (app.sel === k) cls.push('sel');
-      h += `<div class="${cls.join(' ')}" data-k="${k}"><span class="f">${F.l}</span><span class="o">${ch ? esc(was) : ''}</span><span class="n">${esc(now)}</span>
+      h += `<div class="${cls.join(' ')}" data-k="${k}"><span class="f">${F.l}<button class="wbtn ${app.watch === k ? 'on' : ''}" data-w="${k}" title="Watch this field along the whole path">◎</button></span><span class="o">${ch ? esc(was) : ''}</span><span class="n">${esc(now)}</span>
         <div class="note">${esc(F.n)} ${F.eg ? badge('e', 'E.G.') : ''}${ch ? (F.der ? badge('d', t('recomputed')) : badge('', t('rewritten'))) : ''}${ch || app.sel === k ? F.d.map(docChip).join('') : ''}</div></div>`;
     });
     h += '</div>';
@@ -283,7 +286,7 @@ function drawPassportFull(){
 const firstSentence = x => { const i = x.search(/[.!?](\s|$)/); return i > 0 ? x.slice(0, i + 1) : x; };
 function changedList(o, p){
   const out = []; if (!p) return out;
-  groupsFor(o.st.proto).forEach(gr => gr.f.forEach(k => { const F = FINFO[k], now = o.pk.v[k], was = p.pk.v[k]; if (was !== undefined && was !== now) out.push({F, was, now, L:gr.L}); }));
+  groupsFor(o.st.proto, o.st.v6).forEach(gr => gr.f.forEach(k => { const F = FI(k, o), now = o.pk.v[k], was = p.pk.v[k]; if (was !== undefined && was !== now) out.push({F, was, now, L:gr.L, k}); }));
   if ((o.pk.v.outer || '') !== (p.pk.v.outer || '')) out.push({F:{l:'Tunnel header', n:'The whole original packet is wrapped inside a new one, or unwrapped again. The network in between only sees the outer addresses.', d:['rfc7348']}, was:p.pk.v.outer || 'none', now:o.pk.v.outer || 'none', L:'L2'});
   return out;
 }
@@ -293,7 +296,7 @@ function drawPassport(){
   let h = head + `<div class="gh">${p ? 'What changed here' : 'Where it starts'}</div>`;
   if (!p) h += `<p class="hint">This is the packet exactly as the sender builds it. Step forward to see what each device changes.</p>`;
   else if (!list.length) h += `<p class="hint">Nothing in the headers changed at this step: the device only passed the packet on.</p>`;
-  else h += list.map(c => `<div class="chg-item"><div class="ci-h"><span class="lay ${c.L}">${c.L}</span><b>${esc(c.F.l)}</b><span class="ci-v"><s>${esc(c.was)}</s> → <b>${esc(c.now)}</b></span></div><p>${esc(firstSentence(c.F.n))}</p>${(c.F.d || []).slice(0, 1).map(docChip).join('')}</div>`).join('');
+  else h += list.map(c => `<div class="chg-item"><div class="ci-h"><span class="lay ${c.L}">${c.L}</span><b>${esc(c.F.l)}</b>${c.k ? `<button class="wbtn ${app.watch === c.k ? 'on' : ''}" data-w="${c.k}" title="Watch this field along the whole path">◎</button>` : ''}<span class="ci-v"><s>${esc(c.was)}</s> → <b>${esc(c.now)}</b></span></div><p>${esc(firstSentence(c.F.n))}</p>${(c.F.d || []).slice(0, 1).map(docChip).join('')}</div>`).join('');
   return h + `<div class="moreb"><button class="btn" data-det="1">Show every header field</button><button class="btn" data-bytes>Show packet bytes</button></div>`;
 }
 function drawL7(){
@@ -330,7 +333,7 @@ function drawInspector(){
   const tabs = [['passport', t('passport')], ['l7', t('l7')], ['how', t('how')], ['xray', t('xray')], ['whatif', 'What if…'], ['docs', t('docs')]];
   $('#itabs').innerHTML = tabs.map(([k, l]) => `<button data-t="${k}" class="${app.itab === k ? 'on' : ''}">${esc(l)}</button>`).join('');
   const _h = app.itab === 'passport' ? drawPassport() : app.itab === 'l7' ? drawL7() : app.itab === 'how' ? drawHow() : app.itab === 'xray' ? drawXray() : app.itab === 'whatif' ? drawWhatIf() : drawDocsTab();
-  $('#ibody').innerHTML = _h;
+  $('#ibody').innerHTML = (app.itab === 'passport' ? watchBar() : '') + _h; moveInd();
   if (ROLL){ ROLL = false; $$('#ibody .fr.chg .n, #ibody .fr.der .n, #ibody .ci-v b').forEach(e => rollEl(e)); }
 }
 function drawHops(){
@@ -352,7 +355,7 @@ function drawBytes(){
   h += `<div class="lbl2">${pk.regions.map(r => `<span style="width:${(r.e - r.s) / tot * 100}%">${esc(r.n)} ${r.e - r.s}</span>`).join('')}</div>`;
   const F = FINFO[app.sel] && pk.rng[app.sel] ? pk.rng[app.sel] : null;
   const names = new Array(tot).fill(''); pk.regions.forEach(r => { for (let i = r.s; i < r.e; i++) names[i] = r.n; });
-  Object.entries(pk.rng).forEach(([k, [a, b]]) => { for (let i = a; i < b; i++) names[i] = (FINFO[k] || {}).l || k; });
+  Object.entries(pk.rng).forEach(([k, [a, b]]) => { for (let i = a; i < b; i++) names[i] = (FI(k, o) || {}).l || k; });
   h += '<div class="hexw">';
   for (let r = 0; r < tot; r += 16){
     h += `<div class="hrow"><span class="hoff">${r.toString(16).padStart(4, '0')}</span><span>`;
@@ -363,7 +366,7 @@ function drawBytes(){
     }
     h += `</span><span class="hasc">${esc(asc)}</span></div>`;
   }
-  h += `</div><div class="legend"><span style="color:var(--eth)">Ethernet</span><span style="color:var(--ipc)">IPv4</span><span style="color:var(--l4)">${pk.regions[2].n}</span>${pk.regions[3] ? `<span style="color:var(--pay)">${esc(pk.regions[3].n)}</span>` : ''}<span style="color:var(--accent)">bytes rewritten at this hop</span></div>`;
+  h += `</div><div class="legend"><span style="color:var(--eth)">Ethernet</span><span style="color:var(--ipc)">IPv4 / IPv6</span><span style="color:var(--l4)">${pk.regions[2].n}</span>${pk.regions[3] ? `<span style="color:var(--pay)">${esc(pk.regions[3].n)}</span>` : ''}<span style="color:var(--accent)">bytes rewritten at this hop</span></div>`;
   $('#bytes').innerHTML = h;
 }
 
@@ -374,14 +377,14 @@ function drawHeader(){
   $('#nowDots').innerHTML = g.S.nodes.map((_, i) => `<i class="${i <= pos ? 'on' : ''}"></i>`).join('');
   $('#layerSel').innerHTML = ['all', 'L2', 'L3', 'L4', 'L7'].map(l => `<button data-l="${l}" class="${app.layer === l ? 'on' : ''}">${l === 'all' ? t('all') : l}</button>`).join('');
   const keys = Object.keys(SC).filter(k => k !== 'pcap'), done = keys.filter(k => (app.prog[k] || {}).done).length, prog = keys.filter(k => !(app.prog[k] || {}).done && (app.prog[k] || {}).max > 0).length;
-  $('#progPct').textContent = Math.round(done / keys.length * 100) + '%';
+  rollNum($('#progPct'), Math.round(done / keys.length * 100), '%');
   $('#progBar').innerHTML = keys.map(k => `<i class="${(app.prog[k] || {}).done ? 'done' : (app.prog[k] || {}).max > 0 ? 'prog' : ''}"></i>`).join('');
   $('#progTxt').textContent = `${done}/${keys.length} ${t('complete')} · ${prog} ${t('inProgress')}`;
-  $('#viewSel').innerHTML = [['map', t('map')], ['seq', t('sequence')], ['lanes', 'Layers']].map(([k, l]) => `<button data-v="${k}" class="${app.view === k ? 'on' : ''}">${l}</button>`).join('');
+  $('#viewSel').innerHTML = [['map', t('map')], ['seq', t('sequence')], ['lanes', 'Layers'], ['race', 'Race'], ['compare', 'Compare']].map(([k, l]) => `<button data-v="${k}" class="${app.view === k ? 'on' : ''}">${l}</button>`).join('');
   $('#zoomSel').innerHTML = [['fit', t('fit')], ['follow', t('follow')]].map(([k, l]) => `<button data-z="${k}" class="${app.zoom === k ? 'on' : ''}">${l}</button>`).join('');
   $('#detSel').innerHTML = [[0, 'Simple'], [1, 'Detailed']].map(([k, l]) => `<button data-d="${k}" class="${(+app.detail) === k ? 'on' : ''}">${l}</button>`).join('');
   $('#zoomSel').style.visibility = app.view === 'map' ? 'visible' : 'hidden';
-  $('#stage').style.display = app.view === 'map' ? '' : 'none'; $('#seq').style.display = app.view === 'seq' ? 'block' : 'none'; $('#lanes').style.display = app.view === 'lanes' ? 'block' : 'none'; $('#bExplode').style.display = app.view === 'map' ? '' : 'none';
+  $('#stage').style.display = app.view === 'map' ? '' : 'none'; document.querySelector('.stagewrap').style.minHeight = app.view === 'map' ? '' : 'min(640px,calc(100vh - 330px))'; $('#seq').style.display = app.view === 'seq' ? 'block' : 'none'; $('#lanes').style.display = app.view === 'lanes' ? 'block' : 'none'; $('#race').style.display = app.view === 'race' ? 'block' : 'none'; $('#compare').style.display = app.view === 'compare' ? 'block' : 'none'; $('#bTraffic').style.display = $('#bFrag').style.display = $('#bTls').style.display = $('#bDetect').style.display = app.view === 'map' ? '' : 'none'; $('#bExplode').style.display = app.view === 'map' ? '' : 'none';
   $('#mini').style.display = app.view === 'map' && app.zoom === 'follow' ? '' : 'none';
   const sf = $('#selF'); sf.innerHTML = `<option value="none">${t('noFault')}</option>` + g.S.faults.map(f => `<option value="${f.id}">${esc(f.label)}</option>`).join(''); sf.value = app.f;
 }
@@ -395,7 +398,7 @@ function drawRail(){
       if (act) h += '<div class="steps">' + s.nodes.map((n, i) => `<button class="rs ${i === cur ? 'on' : ''}" data-n="${i}"><i>${i + 1}</i><b>${esc(n.name)}</b><span>${esc(n.tag)}</span></button>`).join('') + '</div>';
     });
   });
-  h += `<div class="rg">${t('tools')}</div>` + [['why', 'Why is it failing?', 'Symptom → fault, with commands'], ['pcap', 'PCAP viewer', 'Open a capture, decode locally'], ['trace', t('traceTool'), 'Paste output, get annotated hops']].map(([k, n, d]) => `<button class="ri ${app.page === k ? 'act' : ''}" data-page="${k}"><i class="dot"></i><b>${esc(n)}</b><span>${esc(d)}</span></button>`).join('');
+  h += `<div class="rg">${t('tools')}</div>` + [['labs', 'Protocol labs', 'TCP · MAC learning · BGP · load balancing'], ['why', 'Why is it failing?', 'Symptom → fault, with commands'], ['pcap', 'PCAP viewer', 'Open a capture, decode locally'], ['trace', t('traceTool'), 'Paste output, get annotated hops']].map(([k, n, d]) => `<button class="ri ${app.page === k ? 'act' : ''}" data-page="${k}"><i class="dot"></i><b>${esc(n)}</b><span>${esc(d)}</span></button>`).join('');
   $('#rail').innerHTML = h;
 }
 function applyI18n(){
@@ -408,6 +411,7 @@ function hashParams(full){
   const mob = matchMedia('(max-width:860px)').matches, dflt = {p:'journey', j:'web', s:'0', f:'none', v:'map', l:'all', i:'passport', z:mob ? 'follow' : 'fit', g:'en', d:'0'},
     cur = {p:app.page, j:app.j, s:String(app.s), f:app.f, v:app.view, l:app.layer, i:app.itab, z:app.zoom, g:app.lang, d:app.detail ? '1' : '0'}, o = new URLSearchParams();
   for (const k in cur) if (full || cur[k] !== dflt[k]) o.set(k, cur[k]);
+  if (app.page === 'labs') o.set('lab', app.lab);
   return o.toString();
 }
 /* the address bar stays clean until the visitor actually does something, and then shows only what differs from the defaults */
@@ -415,19 +419,19 @@ function syncHash(){ if (!app.touched) return; const h = hashParams(false); try{
 function shareURL(){ return location.href.split('#')[0] + '#' + hashParams(true); }
 function renderPanels(){
   drawHeader(); drawRail(); drawNarration(); drawFault(); drawInspector(); drawHops(); drawBytes();
-  if (app.view === 'seq') drawSeq(); if (app.view === 'lanes') drawLanes(); if (app.story) drawStory();
+  if (app.view === 'seq') drawSeq(); if (app.view === 'lanes') drawLanes(); if (app.view === 'race') drawRace(); if (app.view === 'compare') drawCompare(); if (app.view !== 'race') raceStop(); if (app.view !== 'compare') cmpStop(); if (app.story) drawStory();
   syncHash();
 }
-const PAGES = {why:'Why is it failing?', pcap:'PCAP viewer', trace:'Traceroute decoder'};
+const PAGES = {why:'Why is it failing?', pcap:'PCAP viewer', trace:'Traceroute decoder', labs:'Protocol labs'};
 function renderAll(animate){
   const pg = app.page, jr = pg === 'journey'; ROLL = !!animate;
   $('#app').classList.toggle('trace', !jr);
   $('#center').hidden = $('#right').hidden = !jr;
-  ['trace', 'why', 'pcap'].forEach(k => { $('#' + k + 'pane').hidden = pg !== k; });
+  ['trace', 'why', 'pcap', 'labs'].forEach(k => { $('#' + k + 'pane').hidden = pg !== k; }); if (pg !== 'labs') labStop();
   applyI18n();
   if (!jr){
     drawHeader(); drawRail(); $('#nowTitle').textContent = PAGES[pg];
-    if (pg === 'why') $('#whypane').innerHTML = drawWhy(); else if (pg === 'pcap') drawPcap(); else drawTrace(app._pg !== 'trace');
+    if (pg === 'why') $('#whypane').innerHTML = drawWhy(); else if (pg === 'labs') drawLabs(); else if (pg === 'pcap') drawPcap(); else drawTrace(app._pg !== 'trace');
     app._pg = pg; syncHash(); return;
   }
   app._pg = pg; renderPanels(); updateMap(animate);
@@ -436,7 +440,7 @@ function goto(s){ const g = geom(); app.s = Math.max(0, Math.min(g.count - 1, s)
 function stopPlay(){ app.playing = false; clearTimeout(playTimer); if (app.page === 'journey') drawNarration(); }
 function playTick(){ if (!app.playing) return; const g = geom(); if (app.s >= g.count - 1){ stopPlay(); return; } goto(app.s + 1); playTimer = setTimeout(playTick, app.story ? storyDelay() : 1800 / app.speed); }
 function startPlay(){ ovStop(); const g = geom(); if (app.s >= g.count - 1){ app.s = 0; app.t = 0; } app.playing = true; playTick(); }
-function setJourney(j){ stopPlay(); ovStop(); purgeWi(); devHide(); app.j = j; app.f = 'none'; app.s = 0; app.t = 0; app.sel = null; app.page = 'journey'; CACHE.clear(); drawMap(); markProg(); renderAll(false); }
+function setJourney(j){ const _m = morphSnap(); stopPlay(); ovStop(); dirStop(); purgeWi(); devHide(); app.watch = null; app.j = j; app.f = 'none'; app.s = 0; app.t = 0; app.sel = null; app.page = 'journey'; CACHE.clear(); drawMap(); markProg(); renderAll(false); morphRun(_m); }
 function setFault(f){ stopPlay(); app.f = f; const g = geom(); app.s = f === 'none' ? 0 : Math.min(g.F, app.s); CACHE.clear(); drawMap(); renderAll(false); if (f !== 'none') goto(g.F); }
 
 /* ================= export PNG ================= */
@@ -534,7 +538,7 @@ function bind(){
     else if (pg){ stopPlay(); app.page = pg.dataset.page; renderAll(false); closeMenu(); }
   });
   $('#layerSel').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; app.layer = b.dataset.l; if (app.layer === 'L7') app.itab = 'l7'; else if (app.itab === 'l7' && app.layer !== 'all') app.itab = 'passport'; if (app.page === 'journey'){ renderPanels(); updateMap(false); } else renderAll(false); });
-  $('#viewSel').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; app.view = b.dataset.v; renderPanels(); if (app.view === 'map') updateMap(false); });
+  $('#viewSel').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; vt(() => { app.view = b.dataset.v; renderPanels(); if (app.view === 'map') updateMap(false); }); });
   $('#zoomSel').addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (!b) return; app.zoom = b.dataset.z; renderPanels(); placePacket(); });
   $('#selF').addEventListener('change', e => setFault(e.target.value));
   $('#itabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; app.itab = b.dataset.t; drawInspector(); syncHash(); });
@@ -561,12 +565,12 @@ function bind(){
   $('#detSel').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) setDetail(b.dataset.d === '1'); });
   $('#lang').addEventListener('change', e => { app.lang = e.target.value; try{ localStorage.setItem('hbh-lang', app.lang); }catch(_){} renderAll(false); });
   $('#tin').addEventListener('input', drawTrace);
-  bindPcap(); bindFx(); bindFx2();
+  bindPcap(); bindFx(); bindFx2(); bindFx3(); bindLabs();
   $('#bMenu').addEventListener('click', () => $('#rail').classList.toggle('open'));
   $('#whypane').addEventListener('click', e => {
     const sy = e.target.closest('[data-sym]'), rj = e.target.closest('[data-rj]');
     if (sy){ WHY.sym = sy.dataset.sym || null; $('#whypane').innerHTML = drawWhy(); }
-    else if (rj){ setJourney(rj.dataset.rj); setFault(rj.dataset.rf); closeMenu(); }
+    else if (rj){ setJourney(rj.dataset.rj); setFault(rj.dataset.rf); closeMenu(); setTimeout(detective, 700); }
   });
   document.addEventListener('click', e => { const c = e.target.closest('[data-cmd]'); if (!c) return; try{ navigator.clipboard.writeText(c.dataset.cmd); toast('Copied'); }catch(_){ toast('Copy not available'); } });
   $('#tsample').addEventListener('click', () => { $('#tin').value = SAMPLE_TR; drawTrace(true); });
@@ -578,6 +582,7 @@ function bind(){
     else if (e.key === ' '){ e.preventDefault(); if (app.playing) stopPlay(); else startPlay(); }
     else if (e.key.toLowerCase() === 'd'){ setDetail(!app.detail); }
     else if (e.key.toLowerCase() === 'a'){ if (app.fx.amb) ambStop(); else ambStart(); }
+    else if (e.key.toLowerCase() === 't'){ TR.on = !TR.on; trafSync(); }
     else if (e.key.toLowerCase() === 's'){ app.story ? storyOff() : storyOn(); }
     else if (e.key.toLowerCase() === 'e'){ toggleExplode(); }
     else if (e.key.toLowerCase() === 'x'){ app.itab = 'xray'; drawInspector(); }
@@ -594,14 +599,15 @@ function bind(){
   if (SC[q.get('j')]) app.j = q.get('j');
   if (I18N[q.get('g')]) app.lang = q.get('g');
   if (SCN().faults.some(f => f.id === q.get('f'))) app.f = q.get('f');
-  if (['map', 'seq', 'lanes'].includes(q.get('v'))) app.view = q.get('v');
+  if (['map', 'seq', 'lanes', 'race', 'compare'].includes(q.get('v'))) app.view = q.get('v');
   if (['all', 'L2', 'L3', 'L4', 'L7'].includes(q.get('l'))) app.layer = q.get('l');
   if (['passport', 'l7', 'how', 'xray', 'whatif', 'docs'].includes(q.get('i'))) app.itab = q.get('i');
   if (['fit', 'follow'].includes(q.get('z'))) app.zoom = q.get('z');
-  if (['trace', 'why', 'pcap'].includes(q.get('p'))) app.page = q.get('p');
+  if (['trace', 'why', 'pcap', 'labs'].includes(q.get('p'))) app.page = q.get('p');
+  if (['tcp', 'mac', 'bgp', 'lb'].includes(q.get('lab'))) app.lab = q.get('lab');
   if (!q.get('z') && matchMedia('(max-width:860px)').matches) app.zoom = 'follow';
   $('#lang').value = app.lang; $('#tin').value = SAMPLE_TR;
-  bind(); drawMap();
+  bind(); drawMap(); introBuild();
   app.s = Math.max(0, Math.min(geom().count - 1, parseInt(q.get('s') || '0', 10) || 0)); app.t = app.s;
   markProg(); renderAll(false);
   if (q.get('j') && !SC[q.get('j')]) toast('That link points to a journey that does not exist. Showing the default one.');

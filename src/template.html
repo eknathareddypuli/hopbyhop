@@ -28,6 +28,7 @@
       <label><input type="checkbox" data-fx="lat"><span>Latency physics<small>slow links look slow</small></span></label>
       <label><input type="checkbox" data-fx="q"><span>Queue view<small>buffers on routers and switches</small></span></label>
       <label><input type="checkbox" data-fx="cam"><span>Camera effects<small>parallax tilt and bullet time</small></span></label>
+      <label><input type="checkbox" data-fx="chr"><span>Packet character<small>squash, device reactions, drop drama</small></span></label>
       <label><input type="checkbox" data-fx="atm"><span>Zone atmosphere<small>ambient life in each network</small></span></label>
       <label><input type="checkbox" data-fx="snd"><span>Sound<small>quiet cues, off by default</small></span></label>
       <label><input type="checkbox" data-fx="amb"><span>Ambient demo<small>hands-free loop (key A)</small></span></label>
@@ -40,7 +41,7 @@
     <div class="stagewrap">
       <div id="stage"><svg id="map" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Isometric packet path"></svg></div>
       <div id="ztoast" class="ztoast" aria-hidden="true"></div><div id="ovmsg" class="ovmsg" aria-live="polite"></div>
-      <div id="seq" class="seq" style="display:none"></div><div id="lanes" class="lanes" style="display:none"></div><div id="devcard" class="devcard" aria-hidden="true"></div>
+      <div id="seq" class="seq" style="display:none"></div><div id="lanes" class="lanes" style="display:none"></div><div id="race" class="lanes" style="display:none"></div><div id="compare" class="lanes" style="display:none"></div><div id="devcard" class="devcard" aria-hidden="true"></div>
       <svg id="mini" class="mini" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
     </div>
     <div class="ctl">
@@ -50,6 +51,7 @@
       <button class="btn" id="bNext" aria-label="Next">▶</button>
       <button class="btn" id="bLast" aria-label="Last">⏭</button>
       <button class="btn" id="bReset" data-i="reset">Reset</button>
+      <button class="btn fxb" id="bTls" title="TLS 1.3 handshake choreography">TLS</button><button class="btn fxb" id="bFrag" title="Watch a packet fragment at a narrow link and reassemble">Fragment</button><button class="btn fxb" id="bTraffic" title="Traffic streams (T)">Traffic</button><button class="btn fxb" id="bDetect" title="Walk the path and find where it breaks">Investigate</button><button class="btn fxb" id="bRec" title="Record this journey as a WebM video">Record</button>
       <button class="btn fxb" id="bHs" title="Replay the TCP three-way handshake">Handshake</button><button class="btn fxb" id="bStream" title="Many segments in flight: TCP slow start">Stream</button>
       <div class="scrubw"><div id="marks" class="marks"></div><input type="range" id="scrub" min="0" max="1" step="0.01" value="0" aria-label="Scrub"></div>
       <div class="seg" id="spdSel"><button data-v="0.5">0.5×</button><button data-v="1" class="on">1×</button><button data-v="2">2×</button><button data-v="3">3×</button></div>
@@ -77,6 +79,7 @@
     <div id="tout"></div>
   </section>
   <section class="tracepane" id="whypane" hidden></section>
+  <section class="tracepane" id="labspane" hidden></section>
   <section class="tracepane" id="pcappane" hidden>
     <h2>PCAP viewer</h2>
     <p class="hint">Open one or more .pcap / .pcapng captures (Ethernet, up to 25 MB each). Load the same traffic captured at several points on the path to replay one packet as a journey. Decoding, checksum checks and the ladder diagram all run in your browser: the file is never uploaded.</p>
@@ -88,6 +91,7 @@
     <div class="tw" id="pconvs"></div><div id="pladder"></div>
   </section>
 </main>
+<svg id="lnk" class="lnk" aria-hidden="true"></svg>
 <div id="storycap" class="storycap" hidden role="status" aria-live="polite"><div class="sk" id="sKick"></div><h3 id="sTitle"></h3><p id="sText"></p><div class="spips" id="sPips"></div><div class="sbtn"><button class="btn" id="sPrev">Back</button><button class="btn pri" id="sAuto">Auto</button><button class="btn" id="sNext">Next</button><button class="btn" id="sExit">Exit</button></div></div>
 <div id="ambBadge" class="ambbadge" hidden>● Ambient demo · click anywhere to stop</div>
 <div id="tour" class="tour" hidden role="dialog" aria-modal="true" aria-label="Quick tour"><div id="thole" class="thole"></div><div id="tcard" class="tcard"><small id="tstep"></small><h3 id="tt"></h3><p id="td"></p><div class="tbtn"><button class="btn" id="tskip">Skip</button><span></span><button class="btn" id="tback">Back</button><button class="btn pri" id="tnext">Next</button></div></div></div>

@@ -570,6 +570,90 @@ body.story .app{grid-template-columns:1fr!important}
 @media (prefers-reduced-motion:reduce){.atm *,.bloom *,.lcell,.storycap *{animation:none!important}.devcard,.slab{transition:none}}
 .devcard td{word-break:break-word}.devcard table{table-layout:auto;max-width:100%}
 body.story .foot{display:none}body.story .stagewrap{height:calc(100vh - 70px)}body.story #stage{height:100%}body.story #stage svg{height:100%;width:100%}body.story #mini{display:none}
+/* ===== v5: motion language ===== */
+:root{--ease-out:cubic-bezier(.22,1,.36,1);--ease-spring:cubic-bezier(.3,1.5,.5,1);--ease-in:cubic-bezier(.4,0,1,1);--d-fast:140ms;--d-med:280ms;--d-slow:520ms}
+.btn,.seg button{transition:transform var(--d-fast) var(--ease-spring),background var(--d-fast),border-color var(--d-fast),color var(--d-fast)}
+.btn:active,.seg button:active{transform:scale(.94)}
+.btn.on{border-color:var(--accent);color:var(--accent)}
+.itabs button::after{display:none}.itabs button.on{border-color:transparent}
+.itabs{position:relative}#itInd{position:absolute;bottom:0;height:2px;background:var(--accent);transition:left var(--d-med) var(--ease-out),width var(--d-med) var(--ease-out);pointer-events:none}
+#stage{position:relative}.morph-old{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+::view-transition-old(root),::view-transition-new(root){animation-duration:var(--d-med)}
+/* packet character */
+.rx{fill:none;stroke-width:2.4;transform-box:fill-box;transform-origin:center;animation:rxr 1.1s var(--ease-out) both;pointer-events:none}
+.rx-route{stroke:var(--chg)}.rx-nat{stroke:var(--accent)}.rx-term{stroke:var(--ok)}.rx-end{stroke:var(--ok)}.rx-pass{stroke:var(--ok)}.rx-bad{stroke:var(--bad)}
+@keyframes rxr{0%{opacity:.95;transform:scale(.55)}100%{opacity:0;transform:scale(1.7)}}
+.rx-scan{fill:var(--ok);opacity:.8;animation:scan 1s var(--ease-out) both}@keyframes scan{from{transform:translateY(0);opacity:.9}to{transform:translateY(46px);opacity:0}}
+.flip{animation:flipfade .45s 2.2s forwards}@keyframes flipfade{to{opacity:0}}
+.flipbg{fill:var(--panel);stroke:var(--accent);stroke-width:1}
+.flipt{font:600 10px var(--mono);fill:var(--text);text-anchor:middle;transform-box:fill-box;transform-origin:center}
+.flipt.old{animation:flipOut .22s .15s var(--ease-in) forwards}.flipt.new{animation:flipIn .26s .37s var(--ease-out) both}
+@keyframes flipOut{to{transform:scaleY(0);opacity:0}}@keyframes flipIn{from{transform:scaleY(0);opacity:0}}
+.shard{fill:var(--bad);transform-box:fill-box;transform-origin:center;animation:shardfly .95s var(--ease-out) forwards}
+@keyframes shardfly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
+#pbody.crack{filter:grayscale(1) brightness(.8);opacity:.35;transition:opacity .5s,filter .5s}
+.dx{fill:var(--bad);font:700 20px var(--mono);text-anchor:middle;animation:dxp 1.6s var(--ease-out) both}@keyframes dxp{0%{transform:translateY(8px) scale(.4);opacity:0}25%{opacity:1;transform:none}100%{opacity:0}}
+.ptxt.ttl0{fill:var(--bad)}
+.sparkc{fill:var(--bad);opacity:.9}.sparkt{fill:var(--bad);font:700 9px var(--mono);text-anchor:middle}
+.ghc{fill:var(--accent)}.ght{fill:var(--accent);font:600 9px var(--mono);text-anchor:middle}
+.zwbar{fill:var(--zc,var(--accent));transform-box:fill-box;transform-origin:center;animation:zwb 1.2s var(--ease-out) both}
+@keyframes zwb{0%{transform:scaleY(0);opacity:0}30%{opacity:.9;transform:scaleY(1)}100%{opacity:0;transform:scaleY(1.2)}}
+.zwring{fill:none;stroke:var(--zc,var(--accent));stroke-width:2;transform-box:fill-box;transform-origin:center;animation:rxr 1.2s var(--ease-out) both}
+.node.chk .nglow{stroke:var(--ok);stroke-width:2.5;opacity:1}.node.culprit .nglow{stroke:var(--bad);stroke-width:3;opacity:1;animation:rxr 1s infinite}
+.node.rchg .nglow{stroke:var(--accent);stroke-width:3;opacity:1}
+/* traffic */
+.tp{fill:var(--chg);opacity:.75}.tp.jam{fill:var(--bad)}
+#bTraffic.on,#bRec.on{border-color:var(--accent);color:var(--accent)}
+/* wrap and unwrap */
+.slab.wrap{animation:wrapin .7s var(--ease-out) both}@keyframes wrapin{from{transform:translateY(-34px) scale(1.55);opacity:0}60%{opacity:1}}
+.slab.unwrap{animation:unwrap .7s var(--ease-in) forwards}@keyframes unwrap{to{transform:translateY(-40px) scale(1.5);opacity:0}}
+/* change link */
+.lnk{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:40}
+.lnkp{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}.lnkd{fill:var(--accent);opacity:0}
+.lnk.on .lnkp{animation:lnkdraw .6s var(--ease-out) forwards,lnkfade .5s 1.1s forwards}.lnk.on .lnkd{animation:lnkdot .2s .5s forwards,lnkfade .5s 1.1s forwards}
+@keyframes lnkdraw{to{stroke-dashoffset:0}}@keyframes lnkfade{to{opacity:0}}@keyframes lnkdot{to{opacity:1}}
+.chg-item.lk,.fr.lk{box-shadow:0 0 0 2px var(--accent);transition:box-shadow var(--d-med)}
+/* watch */
+.wbtn{margin-left:6px;border:0;background:transparent;color:var(--dim);cursor:pointer;font-size:12px;padding:0 3px}.wbtn:hover,.wbtn.on{color:var(--accent)}
+.wbar{border:1px solid var(--accent);border-radius:8px;padding:8px 10px;margin-bottom:10px;background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.wbh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.wchips{display:flex;gap:4px;flex-wrap:wrap}.wch{font:11px var(--mono);border:1px solid var(--line);background:var(--panel2);color:var(--dim);border-radius:5px;padding:2px 6px;cursor:pointer}
+.wch.chg{border-color:var(--accent);color:var(--text)}.wch.cur{background:var(--accent);color:var(--bg)}.wch.fut{opacity:.45}.wch.r{border-style:dashed}
+.wchip rect{fill:var(--panel);stroke:var(--line);opacity:.6}.wchip text{fill:var(--dim);font:600 9.5px var(--mono);text-anchor:middle}.wchip.on rect{opacity:1}.wchip.on text{fill:var(--text)}.wchip.chg rect{stroke:var(--accent)}.wchip.chg.on text{fill:var(--accent)}
+/* race and compare */
+.rhead{display:flex;gap:12px;align-items:center;margin-bottom:10px}.rhead h4{margin:0;flex:1}
+.rgrid{grid-template-columns:96px repeat(var(--n),minmax(150px,1fr))}
+.rcell{border:1px solid var(--line);background:var(--panel2);font:10.5px var(--mono);flex-direction:column;align-items:flex-start;gap:3px;transition:background var(--d-med),border-color var(--d-med),opacity var(--d-med);opacity:.55}
+.rcell span{word-break:break-all}.rcell em{color:var(--accent);font-style:normal}.rcell.on{opacity:1;border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--panel2))}.rcell.past{opacity:1}.rcell.r{border-style:dashed}.rcell.lost{color:var(--bad)}
+.lh.on{box-shadow:0 0 0 2px var(--accent)}.rnote{margin-top:10px}
+.crow{margin:14px 0;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--panel2)}.ct{display:flex;justify-content:space-between;gap:10px}.cms{font:700 13px var(--mono);color:var(--accent)}
+.ctrack{position:relative;height:46px;margin:12px 14px 6px}.ctrack::before{content:"";position:absolute;left:0;right:0;top:18px;height:3px;background:var(--line);border-radius:2px}
+.cst{position:absolute;top:13px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--panel);border:2px solid var(--dim)}.cst.bad{border-color:var(--bad);background:var(--bad)}.cst u{position:absolute;top:16px;left:50%;transform:translateX(-50%);font:9px var(--mono);color:var(--dim);text-decoration:none}
+.cmk{position:absolute;top:10px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 30%,transparent)}
+.csum{font-size:12px;color:var(--dim);min-height:16px}
+/* intro build */
+#map.building .zg{animation:zin .6s var(--ease-out) both}#map.building .node{animation:nin .6s var(--ease-spring) both;animation-delay:calc(var(--bi)*110ms + 250ms)}#map.building #pkt{animation:zin .5s 1s both}
+@keyframes zin{from{opacity:0}}@keyframes nin{from{opacity:0;transform:translateY(-14px)}}
+/* wizard polish */
+.blk{stroke-dasharray:1;stroke-dashoffset:1;animation:chk .5s .25s var(--ease-out) forwards}@keyframes chk{to{stroke-dashoffset:0}}
+.wghost{font-size:11px;color:var(--dim);text-decoration:line-through;animation:wgh 1.8s var(--ease-out) forwards;overflow:hidden}@keyframes wgh{0%{opacity:.9;max-height:40px}70%{opacity:.5}100%{opacity:0;max-height:0}}
+/* labs */
+.labtabs{display:flex;gap:8px;flex-wrap:wrap}.labtabs button{flex:1;min-width:150px;text-align:left;border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:8px 12px;color:var(--dim);cursor:pointer;display:grid;gap:2px}.labtabs button b{color:var(--text);font-size:13px}.labtabs button span{font-size:11px}.labtabs button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--panel2))}
+.labbody{display:grid;gap:10px}.labctl{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.labctl label{display:flex;gap:6px;align-items:center;font-size:12px}.labread{font-size:13px}
+.labchart{width:100%;height:auto;max-height:340px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}
+.gl{stroke:var(--line);stroke-width:1}.gt{fill:var(--dim);font:10px var(--mono)}.gt.r{text-anchor:end}.gt.c{text-anchor:middle}.gt.b{fill:var(--text);font-weight:700;font-size:12px}.gt.s{font-size:9.5px}.gt.bad{fill:var(--bad)}
+.tcl{fill:none;stroke:var(--accent);stroke-width:3;stroke-linejoin:round}.tcs{fill:none;stroke:var(--chg);stroke-width:1.5;stroke-dasharray:5 4}.tce{fill:var(--bad)}.tcd{fill:var(--accent);stroke:var(--bg);stroke-width:2}
+.ph.ss{color:var(--ok);font-style:normal}.ph.ca{color:var(--chg);font-style:normal}em.bad{color:var(--bad);font-style:normal}
+.strip{display:grid;grid-template-columns:repeat(60,1fr);gap:2px}.strip i{height:16px;border-radius:2px;background:var(--line);transition:background var(--d-med)}.strip i.ack{background:var(--ok)}.strip i.fly{background:var(--accent)}
+.macwrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(220px,1fr);gap:12px;align-items:start}.mactbl h4{margin:0 0 6px}.mactbl table,.bgt{border-collapse:collapse;width:100%;font:12px var(--mono)}.mactbl td,.mactbl th,.bgt td,.bgt th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;color:var(--dim)}.mactbl tr.new td{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--text)}.dim{color:var(--dim)}
+.ml{stroke:var(--line);stroke-width:2}.msw{fill:var(--panel);stroke:var(--chg);stroke-width:2}.mh rect{fill:var(--panel);stroke:var(--dim);stroke-width:2;transition:stroke var(--d-med)}.mh.ok rect{stroke:var(--ok);fill:color-mix(in srgb,var(--ok) 18%,var(--panel))}.mh.ign rect{stroke:var(--line);opacity:.6}.md{fill:var(--accent)}
+.bl{stroke:var(--line);stroke-width:2.5}.bl.use{stroke:var(--accent);stroke-width:4}.bn circle{fill:var(--panel);stroke:var(--dim);stroke-width:2.5;transition:fill var(--d-med),stroke var(--d-med)}.bn.sa circle{stroke:var(--chg);fill:color-mix(in srgb,var(--chg) 22%,var(--panel))}.bn.sb circle{stroke:var(--accent);fill:color-mix(in srgb,var(--accent) 22%,var(--panel))}.bn.none circle{stroke-dasharray:4 3}.bn.chg circle{animation:bgp .8s var(--ease-out)}@keyframes bgp{from{stroke-width:9}}
+.bgt td.ok{color:var(--ok)}.bgt td.bad{color:var(--bad)}
+.lbwrap{display:grid;grid-template-columns:200px 1fr;gap:14px;align-items:start}.lbbox{border:1px solid var(--chg);border-radius:10px;padding:14px;background:var(--panel2);display:grid;gap:4px}.lbl{font:12px var(--mono);color:var(--accent);min-height:16px}
+.bk{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:8px;background:var(--panel2)}.bk.down{opacity:.45}.bh{display:flex;gap:10px;align-items:center}.bh b{flex:1}.bbar{height:10px;background:var(--line);border-radius:5px;margin:6px 0;overflow:hidden}.bbar i{display:block;height:100%;background:var(--accent);transition:width var(--d-med) var(--ease-out)}.bs{display:flex;gap:16px;font:12px var(--mono);color:var(--dim)}
+@media (max-width:860px){.macwrap,.lbwrap{grid-template-columns:1fr}}
+body.story #bTraffic,body.story #bRec{display:none!important}
+@media (prefers-reduced-motion:reduce){.rx,.rx-scan,.flip,.flipt,.shard,.dx,.zwbar,.zwring,.slab.wrap,.slab.unwrap,.lnk.on *,#map.building *,.blk{animation:none!important}.flipt.new{opacity:1}.flipt.old{display:none}.blk{stroke-dashoffset:0}.lnkp{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
@@ -593,6 +677,7 @@ body.story .foot{display:none}body.story .stagewrap{height:calc(100vh - 70px)}bo
       <label><input type="checkbox" data-fx="lat"><span>Latency physics<small>slow links look slow</small></span></label>
       <label><input type="checkbox" data-fx="q"><span>Queue view<small>buffers on routers and switches</small></span></label>
       <label><input type="checkbox" data-fx="cam"><span>Camera effects<small>parallax tilt and bullet time</small></span></label>
+      <label><input type="checkbox" data-fx="chr"><span>Packet character<small>squash, device reactions, drop drama</small></span></label>
       <label><input type="checkbox" data-fx="atm"><span>Zone atmosphere<small>ambient life in each network</small></span></label>
       <label><input type="checkbox" data-fx="snd"><span>Sound<small>quiet cues, off by default</small></span></label>
       <label><input type="checkbox" data-fx="amb"><span>Ambient demo<small>hands-free loop (key A)</small></span></label>
@@ -605,7 +690,7 @@ body.story .foot{display:none}body.story .stagewrap{height:calc(100vh - 70px)}bo
     <div class="stagewrap">
       <div id="stage"><svg id="map" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Isometric packet path"></svg></div>
       <div id="ztoast" class="ztoast" aria-hidden="true"></div><div id="ovmsg" class="ovmsg" aria-live="polite"></div>
-      <div id="seq" class="seq" style="display:none"></div><div id="lanes" class="lanes" style="display:none"></div><div id="devcard" class="devcard" aria-hidden="true"></div>
+      <div id="seq" class="seq" style="display:none"></div><div id="lanes" class="lanes" style="display:none"></div><div id="race" class="lanes" style="display:none"></div><div id="compare" class="lanes" style="display:none"></div><div id="devcard" class="devcard" aria-hidden="true"></div>
       <svg id="mini" class="mini" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
     </div>
     <div class="ctl">
@@ -615,6 +700,7 @@ body.story .foot{display:none}body.story .stagewrap{height:calc(100vh - 70px)}bo
       <button class="btn" id="bNext" aria-label="Next">▶</button>
       <button class="btn" id="bLast" aria-label="Last">⏭</button>
       <button class="btn" id="bReset" data-i="reset">Reset</button>
+      <button class="btn fxb" id="bTls" title="TLS 1.3 handshake choreography">TLS</button><button class="btn fxb" id="bFrag" title="Watch a packet fragment at a narrow link and reassemble">Fragment</button><button class="btn fxb" id="bTraffic" title="Traffic streams (T)">Traffic</button><button class="btn fxb" id="bDetect" title="Walk the path and find where it breaks">Investigate</button><button class="btn fxb" id="bRec" title="Record this journey as a WebM video">Record</button>
       <button class="btn fxb" id="bHs" title="Replay the TCP three-way handshake">Handshake</button><button class="btn fxb" id="bStream" title="Many segments in flight: TCP slow start">Stream</button>
       <div class="scrubw"><div id="marks" class="marks"></div><input type="range" id="scrub" min="0" max="1" step="0.01" value="0" aria-label="Scrub"></div>
       <div class="seg" id="spdSel"><button data-v="0.5">0.5×</button><button data-v="1" class="on">1×</button><button data-v="2">2×</button><button data-v="3">3×</button></div>
@@ -642,6 +728,7 @@ body.story .foot{display:none}body.story .stagewrap{height:calc(100vh - 70px)}bo
     <div id="tout"></div>
   </section>
   <section class="tracepane" id="whypane" hidden></section>
+  <section class="tracepane" id="labspane" hidden></section>
   <section class="tracepane" id="pcappane" hidden>
     <h2>PCAP viewer</h2>
     <p class="hint">Open one or more .pcap / .pcapng captures (Ethernet, up to 25 MB each). Load the same traffic captured at several points on the path to replay one packet as a journey. Decoding, checksum checks and the ladder diagram all run in your browser: the file is never uploaded.</p>
@@ -653,6 +740,7 @@ body.story .foot{display:none}body.story .stagewrap{height:calc(100vh - 70px)}bo
     <div class="tw" id="pconvs"></div><div id="pladder"></div>
   </section>
 </main>
+<svg id="lnk" class="lnk" aria-hidden="true"></svg>
 <div id="storycap" class="storycap" hidden role="status" aria-live="polite"><div class="sk" id="sKick"></div><h3 id="sTitle"></h3><p id="sText"></p><div class="spips" id="sPips"></div><div class="sbtn"><button class="btn" id="sPrev">Back</button><button class="btn pri" id="sAuto">Auto</button><button class="btn" id="sNext">Next</button><button class="btn" id="sExit">Exit</button></div></div>
 <div id="ambBadge" class="ambbadge" hidden>● Ambient demo · click anywhere to stop</div>
 <div id="tour" class="tour" hidden role="dialog" aria-modal="true" aria-label="Quick tour"><div id="thole" class="thole"></div><div id="tcard" class="tcard"><small id="tstep"></small><h3 id="tt"></h3><p id="td"></p><div class="tbtn"><button class="btn" id="tskip">Skip</button><span></span><button class="btn" id="tback">Back</button><button class="btn pri" id="tnext">Next</button></div></div></div>
@@ -1801,9 +1889,14 @@ const hx4 = n => '0x' + (n >>> 0).toString(16).padStart(4, '0');
 const h2 = n => n.toString(16).padStart(2, '0');
 const macB = s => s.split(':').map(x => parseInt(x, 16));
 const ipB = s => s.split('.').map(Number);
+function ipB6(s){
+  let h = s.split('::'), a = h[0] ? h[0].split(':') : [], b = h.length > 1 && h[1] ? h[1].split(':') : [];
+  const exp = parts => { const o = []; parts.forEach(x => { if (x.includes('.')){ const q = x.split('.').map(Number); o.push((q[0] << 8) | q[1], (q[2] << 8) | q[3]); } else o.push(parseInt(x || '0', 16)); }); return o; };
+  let A = exp(a), B = exp(b); while (A.length + B.length < 8) A.push(0); const w = [...A, ...B].slice(0, 8), out = []; w.forEach(x => out.push(x >> 8, x & 255)); return out;
+}
 const u32 = n => [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255];
 function cksum16(b){ let s = 0; for (let i = 0; i < b.length; i += 2) s += (b[i] << 8) | (b[i + 1] || 0); while (s >>> 16) s = (s & 0xffff) + (s >>> 16); return (~s) & 0xffff; }
-const PN = {tcp:6, udp:17, icmp:1};
+const PN = {tcp:6, udp:17, icmp:1}, PN6 = {tcp:6, udp:17, icmp:58};
 const ICMPN = {0:'Echo reply', 3:'Destination unreachable', 8:'Echo request', 11:'Time exceeded'};
 const LAYERS = {host:['L2','L3','L4','L7'], pod:['L2','L3','L4','L7'], server:['L2','L3','L4','L7'], router:['L2','L3'], switch:['L2'], nat:['L3','L4'], lb:['L3','L4','L7'], tunnel:['L2','L3'], proxy:['L3','L4','L7']};
 function flagsStr(f){ return [[1,'FIN'],[2,'SYN'],[4,'RST'],[8,'PSH'],[16,'ACK']].filter(x => f & x[0]).map(x => x[1]).join(',') || 'none'; }
@@ -1856,32 +1949,32 @@ function retState(S, f, g, j){
 
 /* ================= real packet bytes with real checksums ================= */
 function buildPacket(st){
-  const proto = st.proto, pay = st.payload || [];
-  const eth = [...macB(st.ethDst), ...macB(st.ethSrc), 0x08, 0x00];
-  const src = ipB(st.ipSrc), dst = ipB(st.ipDst);
+  const proto = st.proto, pay = st.payload || [], v6 = !!st.v6, H = v6 ? 54 : 34;
+  const eth = [...macB(st.ethDst), ...macB(st.ethSrc), v6 ? 0x86 : 0x08, v6 ? 0xdd : 0x00];
+  const src = v6 ? ipB6(st.ipSrc) : ipB(st.ipSrc), dst = v6 ? ipB6(st.ipDst) : ipB(st.ipDst);
   let l4;
   if (proto === 'tcp') l4 = [st.sport >> 8, st.sport & 255, st.dport >> 8, st.dport & 255, ...u32(st.seq), ...u32(st.ack), 0x50, st.flags, 0xfa, 0xf0, 0, 0, 0, 0];
   else if (proto === 'udp'){ const len = 8 + pay.length; l4 = [st.sport >> 8, st.sport & 255, st.dport >> 8, st.dport & 255, len >> 8, len & 255, 0, 0]; }
   else l4 = [st.type, st.code || 0, 0, 0, (st.id || 0) >> 8, (st.id || 0) & 255, (st.seq || 0) >> 8, (st.seq || 0) & 255];
-  const total = 20 + l4.length + pay.length;
-  const ip = [0x45, 0, total >> 8, total & 255, 0x1c, 0x46, 0x40, 0x00, st.ttl, PN[proto], 0, 0, ...src, ...dst];
-  const ic = cksum16(ip); ip[10] = ic >> 8; ip[11] = ic & 255;
   const l4len = l4.length + pay.length;
-  const pseudo = [...src, ...dst, 0, PN[proto], l4len >> 8, l4len & 255];
+  let ip, ic = 0, total;
+  if (v6){ total = 40 + l4len; ip = [0x60, 0, 0, 0, l4len >> 8, l4len & 255, PN6[proto], st.ttl, ...src, ...dst]; }
+  else { total = 20 + l4len; ip = [0x45, 0, total >> 8, total & 255, 0x1c, 0x46, 0x40, 0x00, st.ttl, PN[proto], 0, 0, ...src, ...dst]; ic = cksum16(ip); ip[10] = ic >> 8; ip[11] = ic & 255; }
+  const pseudo = v6 ? [...src, ...dst, 0, 0, l4len >> 8, l4len & 255, 0, 0, 0, PN6[proto]] : [...src, ...dst, 0, PN[proto], l4len >> 8, l4len & 255];
   let ck;
   if (proto === 'tcp'){ ck = cksum16([...pseudo, ...l4, ...pay]); l4[16] = ck >> 8; l4[17] = ck & 255; }
   else if (proto === 'udp'){ ck = cksum16([...pseudo, ...l4, ...pay]) || 0xffff; l4[6] = ck >> 8; l4[7] = ck & 255; }
-  else { ck = cksum16([...l4, ...pay]); l4[2] = ck >> 8; l4[3] = ck & 255; }
+  else { ck = cksum16(v6 ? [...pseudo, ...l4, ...pay] : [...l4, ...pay]); l4[2] = ck >> 8; l4[3] = ck & 255; }
   const bytes = [...eth, ...ip, ...l4, ...pay];
-  const l4n = proto === 'tcp' ? 'TCP' : proto === 'udp' ? 'UDP' : 'ICMP';
-  const regions = [{n:'Ethernet II', s:0, e:14, c:'eth', L:'L2'}, {n:'IPv4', s:14, e:34, c:'ip', L:'L3'}, {n:l4n, s:34, e:34 + l4.length, c:'l4', L:'L4'}];
-  if (pay.length) regions.push({n:st.payName || 'Data', s:34 + l4.length, e:bytes.length, c:'pay', L:'L7'});
-  const rng = {ethDst:[0,6], ethSrc:[6,12], ipSrc:[26,30], ipDst:[30,34], ttl:[22,23], ipCk:[24,26]};
-  const v = {ethDst:st.ethDst, ethSrc:st.ethSrc, ipSrc:st.ipSrc, ipDst:st.ipDst, ttl:String(st.ttl), ipCk:hx4(ic), outer:st.outer || ''};
-  if (proto === 'tcp'){ Object.assign(rng, {sport:[34,36], dport:[36,38], flags:[47,48], tcpCk:[50,52]}); Object.assign(v, {sport:String(st.sport), dport:String(st.dport), flags:flagsStr(st.flags), tcpCk:hx4(ck)}); }
-  else if (proto === 'udp'){ Object.assign(rng, {sport:[34,36], dport:[36,38], udpCk:[40,42]}); Object.assign(v, {sport:String(st.sport), dport:String(st.dport), udpCk:hx4(ck)}); }
-  else { Object.assign(rng, {icmpType:[34,35], icmpCk:[36,38], icmpId:[38,40]}); Object.assign(v, {icmpType:`${st.type} (${ICMPN[st.type] || '?'})`, icmpId:hx4(st.id || 0), icmpCk:hx4(ck)}); }
-  return {bytes, regions, rng, v, ipLen:total, ipCk:ic, l4Ck:ck};
+  const l4n = proto === 'tcp' ? 'TCP' : proto === 'udp' ? 'UDP' : v6 ? 'ICMPv6' : 'ICMP';
+  const regions = [{n:'Ethernet II', s:0, e:14, c:'eth', L:'L2'}, {n:v6 ? 'IPv6' : 'IPv4', s:14, e:H, c:'ip', L:'L3'}, {n:l4n, s:H, e:H + l4.length, c:'l4', L:'L4'}];
+  if (pay.length) regions.push({n:st.payName || 'Data', s:H + l4.length, e:bytes.length, c:'pay', L:'L7'});
+  const rng = v6 ? {ethDst:[0, 6], ethSrc:[6, 12], ipSrc:[22, 38], ipDst:[38, 54], ttl:[21, 22]} : {ethDst:[0, 6], ethSrc:[6, 12], ipSrc:[26, 30], ipDst:[30, 34], ttl:[22, 23], ipCk:[24, 26]};
+  const v = {ethDst:st.ethDst, ethSrc:st.ethSrc, ipSrc:st.ipSrc, ipDst:st.ipDst, ttl:String(st.ttl), outer:st.outer || ''}; if (!v6) v.ipCk = hx4(ic);
+  if (proto === 'tcp'){ Object.assign(rng, {sport:[H, H + 2], dport:[H + 2, H + 4], flags:[H + 13, H + 14], tcpCk:[H + 16, H + 18]}); Object.assign(v, {sport:String(st.sport), dport:String(st.dport), flags:flagsStr(st.flags), tcpCk:hx4(ck)}); }
+  else if (proto === 'udp'){ Object.assign(rng, {sport:[H, H + 2], dport:[H + 2, H + 4], udpCk:[H + 6, H + 8]}); Object.assign(v, {sport:String(st.sport), dport:String(st.dport), udpCk:hx4(ck)}); }
+  else { Object.assign(rng, {icmpType:[H, H + 1], icmpCk:[H + 2, H + 4], icmpId:[H + 4, H + 6]}); Object.assign(v, {icmpType:`${st.type} (${ICMPN[st.type] || '?'})`, icmpId:hx4(st.id || 0), icmpCk:hx4(ck)}); }
+  return {bytes, regions, rng, v, ipLen:total, ipCk:ic, l4Ck:ck, v6};
 }
 
 function view(s){
@@ -1893,8 +1986,8 @@ function view(s){
   CACHE.set(key, o); return o;
 }
 
-function groupsFor(proto){
-  const gr = [{k:'eth', n:'Ethernet II', L:'L2', f:['ethDst','ethSrc']}, {k:'ip', n:'IPv4', L:'L3', f:['ipSrc','ipDst','ttl','ipCk']}];
+function groupsFor(proto, v6){
+  const gr = [{k:'eth', n:'Ethernet II', L:'L2', f:['ethDst','ethSrc']}, v6 ? {k:'ip', n:'IPv6', L:'L3', f:['ipSrc','ipDst','ttl']} : {k:'ip', n:'IPv4', L:'L3', f:['ipSrc','ipDst','ttl','ipCk']}];
   if (proto === 'tcp') gr.push({k:'l4', n:'TCP', L:'L4', f:['sport','dport','flags','tcpCk']});
   else if (proto === 'udp') gr.push({k:'l4', n:'UDP', L:'L4', f:['sport','dport','udpCk']});
   else gr.push({k:'l4', n:'ICMP', L:'L4', f:['icmpType','icmpId','icmpCk']});
@@ -1902,6 +1995,8 @@ function groupsFor(proto){
 }
 
 /* ================= text for tables, tags and narration ================= */
+const FINFO6 = {ttl:{l:'Hop limit', n:'IPv6 renamed TTL to hop limit. Same job: each router subtracts 1, and at 0 the packet is dropped and ICMPv6 Time Exceeded is sent.', d:['rfc8200', 'rfc4443']}, ipSrc:{l:'Source IPv6', n:'The sender, as a 128-bit address.', d:['rfc8200']}, ipDst:{l:'Destination IPv6', n:'The destination, as a 128-bit address. 64:ff9b::/96 is the well-known prefix that embeds an IPv4 address for NAT64.', d:['rfc8200', 'rfc6052']}};
+const FI = (k, o) => (o && o.st && o.st.v6 && FINFO6[k]) || FINFO[k];
 function whatText(o){
   const S = o.g.S, st = o.st, d = o.info.dir === 'f' ? 'f' : 'r';
   if (st.proto === 'icmp' && st.type === 11) return 'ICMP Time exceeded (TTL expired in transit)';
@@ -1984,6 +2079,7 @@ function l7Diff(s){
 
 /* ================= how it was computed (auto + authored) ================= */
 function cksumBlock(o, p){
+  if (o.st.v6) return {t:'No IPv6 header checksum', d:['rfc8200'], c:'IPv4 protected its header with a checksum that every router had to recompute.\nIPv6 dropped it: link layers and the transport checksum already catch errors.\nThe TCP/UDP checksum now covers a pseudo-header with both 128-bit addresses.'};
   const b = o.pk.bytes.slice(14, 34); b[10] = 0; b[11] = 0;
   const words = []; for (let i = 0; i < 20; i += 2) words.push((b[i] << 8) | b[i + 1]);
   const sum = words.reduce((a, c) => a + c, 0); let fold = sum; while (fold >>> 16) fold = (fold & 0xffff) + (fold >>> 16);
@@ -2013,7 +2109,7 @@ function docsFor(s){
   const o = view(s), nd = o.g.S.nodes[o.info.j], ids = [...(nd.docs || [])];
   if (o.g.f && s >= o.g.F) ids.push(...(o.g.f.d || []));
   ids.push(...(o.g.S.docs || []));
-  groupsFor(o.st.proto).forEach(gr => gr.f.forEach(k => ids.push(...((FINFO[k] || {}).d || []))));
+  groupsFor(o.st.proto, o.st.v6).forEach(gr => gr.f.forEach(k => ids.push(...((FI(k, o) || {}).d || []))));
   return [...new Set(ids)].filter(id => DOCS[id]);
 }
 const docChip = id => { const d = DOCS[id]; return d ? `<a class="doc ${d.k === 'Vendor' ? 'v' : d.k === 'Tool' ? 't' : ''}" href="${d.u}" target="_blank" rel="noopener" title="${esc(d.s || d.k)}"><em>${d.k === 'Standard' ? 'RFC' : d.k}</em>${esc(d.l.replace(/^RFC \d+ · /, ''))} ↗</a>` : ''; };
@@ -2027,6 +2123,56 @@ function markProg(){
   if (!g.f && app.s >= g.count - 1) p.done = true;
   app.prog[app.j] = p; saveProg();
 }
+
+"use strict";
+/* ============ v5: IPv6 and NAT64 (the first journey that changes IP version mid-path) ============ */
+Object.assign(DOCS, {
+  rfc8200:{l:'RFC 8200 · IPv6 specification',u:R(8200),k:'Standard',s:'Internet Standard'},
+  rfc6146:{l:'RFC 6146 · Stateful NAT64',u:R(6146),k:'Standard',s:'Proposed Standard'},
+  rfc6052:{l:'RFC 6052 · IPv6 addressing of IPv4/IPv6 translators',u:R(6052),k:'Standard',s:'Proposed Standard'},
+  rfc6147:{l:'RFC 6147 · DNS64',u:R(6147),k:'Standard',s:'Proposed Standard'},
+  rfc4443:{l:'RFC 4443 · ICMPv6',u:R(4443),k:'Standard',s:'Internet Standard'},
+  rfc8201:{l:'RFC 8201 · Path MTU discovery for IPv6',u:R(8201),k:'Standard',s:'Internet Standard'}
+});
+const MK6 = i => MKM(40 + i);
+Object.assign(SC, {
+nat64: J('Routing & naming', 'IPv6 to IPv4 (NAT64)', 'v6-only client · DNS64 · header translation', 'IPv6-only phone → NAT64 gateway → IPv4-only server', ['rfc8200', 'rfc6146', 'rfc6052', 'rfc6147'], [
+  N('IPv6 client', 'PC', 'host', 'Home (IPv6 only)', 'ORIGIN · IPv6', 0, '2001:db8:1::10', 'The phone only has an IPv6 address. The server only has IPv4, so DNS64 invented an IPv6 address for it: the IPv4 address 198.51.100.7 written inside the well-known prefix 64:ff9b::/96, which is 64:ff9b::c633:6407. The client has no idea; it just sends IPv6 to that address.',
+    {set:{ethSrc:MK6(1), ethDst:MK6(2), ipSrc:'2001:db8:1::10', ipDst:'64:ff9b::c633:6407', sport:51234, dport:443}, docs:['rfc8200', 'rfc6147'],
+     how:[{t:'Where 64:ff9b::c633:6407 comes from', c:'DNS64 saw only an A record: 198.51.100.7\nIt synthesises an AAAA record by placing the IPv4 address in the last 32 bits:\n64:ff9b::/96 + c6.33.64.07\n= 64:ff9b::c633:6407\n198 = 0xc6, 51 = 0x33, 100 = 0x64, 7 = 0x07', d:['rfc6052', 'rfc6147']}],
+     x:[TBL('Routing table (IPv6)', ['Prefix', 'Next hop'], [['2001:db8:1::/64', 'connected'], ['::/0', 'fe80::1 (home router)']], [1], 'The synthesised address is not special to the client: it follows the default route.')]}),
+  N('Home router', 'R', 'router', 'Home (IPv6 only)', 'L3 FORWARD', 2, '2001:db8:1::1', 'A plain IPv6 router. No NAT is needed because every device has a public address. The hop limit drops by one and the MACs change.',
+    {router:true, set:{ethSrc:MK6(3), ethDst:MK6(4)}, docs:['rfc8200']}),
+  N('ISP IPv6 core', 'R', 'router', 'ISP', 'L3 FORWARD', 9, '2001:db8:ffff::1', 'The ISP core routes 64:ff9b::/96 toward the NAT64 gateway, like any other prefix. If this route is missing the packet has nowhere to go.',
+    {router:true, set:{ethSrc:MK6(5), ethDst:MK6(6)}, docs:['rfc8200'],
+     x:[TBL('Routing table (IPv6)', ['Prefix', 'Next hop'], [['2001:db8:1::/48', 'customer'], ['64:ff9b::/96', 'NAT64 gateway'], ['::/0', 'upstream']], [1], 'Without the 64:ff9b::/96 route the synthesised address is unreachable.', {noroute:[2]})]}),
+  N('NAT64 gateway', 'NAT64', 'nat', 'ISP', 'IPv6 → IPv4 TRANSLATION', 12, '192.0.2.64', 'The gateway rebuilds the packet as IPv4. The 40-byte IPv6 header becomes a 20-byte IPv4 header, the source becomes a shared IPv4 address from its pool, and the destination is the IPv4 address extracted from the last 32 bits. It also keeps a table so replies can be translated back.',
+    {router:true, set:{ethSrc:MK6(7), ethDst:MKM(60), v6:false, ipSrc:'192.0.2.64', ipDst:'198.51.100.7', sport:30112}, nat:{mode:'src', a:'[2001:db8:1::10]:51234', b:'192.0.2.64:30112'}, docs:['rfc6146', 'rfc6052'],
+     how:[{t:'What translation does to the header', c:'IPv6 (40 B)                     IPv4 (20 B)\nsrc 2001:db8:1::10      →      192.0.2.64 (pool address)\ndst 64:ff9b::c633:6407  →      198.51.100.7 (last 32 bits)\nhop limit 62            →      TTL 61\nno header checksum      →      IPv4 checksum computed\nTCP port 51234          →      30112 (pool port)\nTCP checksum recomputed for the new pseudo-header', d:['rfc6146']}],
+     x:[TBL('NAT64 session table', ['IPv6 side', 'IPv4 side', 'State'], [['[2001:db8:1::10]:51234', '192.0.2.64:30112', 'SYN_SENT']], [0], 'One entry per connection, like a normal NAT.', {pool:[0]})]}),
+  N('IPv4 backbone', 'R', 'router', 'IPv4 internet', 'L3 FORWARD', 20, '198.51.100.1', 'From here it is an ordinary IPv4 packet. Nothing downstream knows an IPv6 client started it.',
+    {router:true, set:{ethSrc:MKM(61), ethDst:MKM(62)}, docs:['rfc1812']}),
+  N('IPv4-only server', 'SRV', 'server', 'IPv4 internet', 'DELIVERED', 24, '198.51.100.7', 'The server sees a normal IPv4 connection from 192.0.2.64. Its reply goes to the NAT64 gateway, which looks up the session and rebuilds an IPv6 packet for the phone.',
+    {set:{}, docs:['rfc9293']})
+], [
+  {id:'noroute', at:2, type:'drop', label:'No route to 64:ff9b::/96', short:'NO ROUTE', title:'The ISP core has no route to the NAT64 prefix', body:'DNS64 handed the client an address inside 64:ff9b::/96, but the ISP never advertised that prefix toward the NAT64 gateway. The first router that does not know the prefix drops the packet, so the connection times out while IPv4-only sites fail and dual-stack sites work.', user:'curl: (28) Connection timed out\nOnly IPv4-only sites are affected', d:['rfc6052', 'rfc6146']},
+  {id:'pool', at:3, type:'drop', label:'NAT64 pool exhausted', short:'POOL FULL', title:'The NAT64 gateway has no free IPv4 port to give', body:'Every IPv4 address and port pair in the gateway\'s pool is in use, so a new session cannot be created and the SYN is dropped. A larger pool, shorter timeouts or fewer chatty clients fixes it.', user:'Intermittent timeouts to IPv4-only sites at busy hours', d:['rfc6146']},
+  {id:'ptb', at:3, type:'mtu', label:'Packet Too Big is filtered', short:'PMTUD', title:'The translated packet does not fit and the ICMPv6 message is lost', body:'IPv6 routers never fragment. When a packet is too big the router must send ICMPv6 Packet Too Big, and the sender then shrinks its packets. If a firewall drops that ICMPv6, large transfers hang while small ones work.', user:'Pages start loading, then stall', d:['rfc8201', 'rfc4443']}
+], {base:{proto:'tcp', flags:0x02, seq:0x1a2b3c4d, ack:0, v6:true}, reply:{flags:0x12, seq:0x5e6f7a8b, ack:0x1a2b3c4e}, l7:HTTPQ([['Host', 'ipv4only.example.com'], ['Accept', '*/*']])}),
+});
+Object.assign(FMETA, {
+  'nat64/noroute':{sym:['timeout', 'scope'], cmd:['ip -6 route get 64:ff9b::c633:6407', 'traceroute6 64:ff9b::c633:6407', 'dig AAAA ipv4only.arpa']},
+  'nat64/pool':{sym:['timeout'], cmd:['jool session display --tcp', 'jool stats display', 'conntrack -L -f ipv4 | wc -l']},
+  'nat64/ptb':{sym:['big', 'timeout'], cmd:['ping6 -M do -s 1400 64:ff9b::c633:6407', 'tracepath -6 64:ff9b::c633:6407', 'ip -6 route get 64:ff9b::c633:6407']}
+});
+Object.assign(STORY, {nat64:[
+  ['A phone that only speaks IPv6','The phone has no IPv4 at all. The website does. DNS64 bridged the gap by inventing an IPv6 address that secretly contains the website\'s IPv4 address.'],
+  ['An ordinary IPv6 router','No address swapping needed: IPv6 gives everyone a public address. The router just forwards and lowers the hop limit.'],
+  ['The road to the translator','The ISP routes the special 64:ff9b:: prefix to its translator box. If it forgot to, this is where things die.'],
+  ['Translation: IPv6 becomes IPv4','The translator rewrites the packet in a different format. Watch the header shrink from 40 bytes to 20 and the addresses become IPv4.'],
+  ['Now it is plain IPv4','From here the packet looks like any other. The internet cannot tell an IPv6 phone started it.'],
+  ['The IPv4-only server','It answers a normal IPv4 client. The reply returns to the translator, which turns it back into IPv6 for the phone.']
+]});
 
 "use strict";
 /* ================= Why is it failing? + fault library ================= */
@@ -2360,14 +2506,14 @@ function bindPcap(){
 
 "use strict";
 /* ================= fx.js: motion, sound, tour, overlays, empty states ================= */
-const FXD = {lat:1, q:1, cam:1, atm:1, snd:0, amb:0};
+const FXD = {lat:1, q:1, cam:1, atm:1, chr:1, snd:0, amb:0};
 function loadFx(){ app.fx = Object.assign({}, FXD); try{ Object.assign(app.fx, JSON.parse(localStorage.getItem('hbh-fx') || '{}')); }catch(_){} app.fx.amb = 0; }
 function saveFx(){ try{ const o = Object.assign({}, app.fx); delete o.amb; localStorage.setItem('hbh-fx', JSON.stringify(o)); }catch(_){} }
 function fxUI(){ $$('#fxPop [data-fx]').forEach(c => { c.checked = !!app.fx[c.dataset.fx]; }); }
 
 /* ---------- sound (opt-in, WebAudio, no files) ---------- */
 let AC = null;
-function sfx(k){
+function sfx(k, a){
   if (!app.fx.snd) return;
   try{ AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); }catch(_){ return; }
   const t0 = AC.currentTime;
@@ -2377,9 +2523,9 @@ function sfx(k){
     g.gain.setValueAtTime(0.0001, t0 + dl); g.gain.exponentialRampToValueAtTime(v, t0 + dl + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dl + d);
     o.connect(g); g.connect(AC.destination); o.start(t0 + dl); o.stop(t0 + dl + d + 0.03);
   };
-  if (k === 'tick') tone(720, 0.06);
+  if (k === 'tick') tone(a || 720, 0.06);
   else if (k === 'rewrite'){ tone(520, 0.09, 'triangle', 0.05); tone(780, 0.13, 'triangle', 0.05, 0.08); }
-  else if (k === 'drop') tone(190, 0.38, 'sawtooth', 0.05, 0, 55);
+  else if (k === 'drop'){ tone(190, 0.38, 'sawtooth', 0.05, 0, 55); tone(62, 0.4, 'sine', 0.14); }
   else if (k === 'done') [523, 659, 784].forEach((f, i) => tone(f, 0.28, 'sine', 0.05, i * 0.09));
   else if (k === 'syn') tone(440, 0.12);
   else if (k === 'synack') tone(587, 0.12);
@@ -2428,7 +2574,11 @@ function fxOnStep(g, o, prev, pos){
   const dead = !!(g.f && app.s === g.F), sig = !!tagText(app.s);
   scene.slow = !!(app.fx.cam && (dead || sig));
   if (prev){ const pp = nodePos(app.s - 1, g); if (scene.zoneOf[pp] !== scene.zoneOf[pos]) zoneSweep(scene.zoneOf[pos], g.S.nodes[pos].zone); }
-  sfx(dead ? 'drop' : app.s === g.count - 1 ? 'done' : sig ? 'rewrite' : 'tick');
+  dirStop();
+  if (prev){ const pp0 = nodePos(app.s - 1, g); if (scene.zoneOf[pp0] !== scene.zoneOf[pos]) zoneWipe(pp0, pos); }
+  pktLaunch();
+  const dm = prev ? Math.abs(g.S.nodes[pos].ms - g.S.nodes[nodePos(app.s - 1, g)].ms) : 0;
+  sfx(dead ? 'drop' : app.s === g.count - 1 ? 'done' : sig ? 'rewrite' : 'tick', 880 - 520 * Math.sqrt(Math.min(1, dm / (scene.maxD || 1))));
 }
 
 /* ---------- camera: eased fly + bullet time ---------- */
@@ -2462,7 +2612,7 @@ const OV = {tok:0};
 function ovStop(){
   OV.tok++; const o = $('#ov'); if (o) o.innerHTML = '';
   const m = $('#ovmsg'); if (m) m.classList.remove('on');
-  $$('#map .node.est, #map .node.rcv, #map .node.lock').forEach(n => n.classList.remove('est', 'rcv', 'lock'));
+  $$('#map .node.est, #map .node.rcv, #map .node.lock, #map .node.chk, #map .node.culprit').forEach(n => n.classList.remove('est', 'rcv', 'lock', 'chk', 'culprit'));
 }
 function ovPt(u){ const S = scene.scr, i = Math.max(0, Math.min(S.length - 1, Math.floor(u))), j = Math.min(S.length - 1, i + 1), f = u - i; return [S[i][0] + (S[j][0] - S[i][0]) * f, S[i][1] + (S[j][1] - S[i][1]) * f - 40]; }
 function mkDot(label, cls){ const g = SV('g', {class:'od ' + cls}, $('#ov')); SV('circle', {r:7, class:'odc'}, g); const t = SV('text', {y:-12, class:'odt'}, g); t.textContent = label; return g; }
@@ -2478,7 +2628,7 @@ function ovGate(){
 }
 async function playHandshake(){
   const g = ovGate(); if (!g) return; stopPlay(); ovStop();
-  const tok = OV.tok, alive = () => tok === OV.tok, N = g.S.nodes.length, dead = !!(g.f && g.f.type !== 'l7'), end = dead ? g.F : N - 1, tls = view(0).pk.v.dport === 443;
+  const tok = OV.tok, alive = () => tok === OV.tok, N = g.S.nodes.length, dead = !!(g.f && g.f.type !== 'l7'), end = dead ? g.F : N - 1, tls = view(0).st.dport === 443;
   const sleep = ms => new Promise(r => setTimeout(r, ms / app.speed));
   const leg = (label, cls, a, b, ms) => new Promise(res => {
     const d = mkDot(label, cls), t0 = performance.now(), D = ms / app.speed;
@@ -2879,9 +3029,11 @@ function drawWhatIf(){
     <div class="wcard"><h4>A firewall says no</h4><div id="wiFw">${wiFwHtml()}</div></div>`;
 }
 function wiUpdate(which){
+  const tg = which === 'ttl' ? ['#wiTtl'] : which === 'mtu' || which === 'size' || which === 'df' ? ['#wiMtu'] : ['#wiMtu', '#wiFw'], prev = tg.map(t => { const e = $(t + ' .wo'); return e ? e.textContent : ''; });
   if (which === 'ttl'){ $('#wiTtlV').textContent = WI.ttl; $('#wiTtl').innerHTML = wiTtlHtml(); }
   else if (which === 'mtu' || which === 'size' || which === 'df'){ $('#wiMtu').innerHTML = wiMtuHtml(); if (which !== 'df'){ const e = $(`[data-wi=${which}]`); if (e) e.focus(); } }
   else { $('#wiMtu').innerHTML = wiMtuHtml(); $('#wiFw').innerHTML = wiFwHtml(); }
+  tg.forEach((t, i) => { const n = $(t + ' .wo'); if (n && prev[i] && prev[i] !== n.textContent && !reduced) n.insertAdjacentHTML('afterend', `<div class="wghost">was: ${esc(prev[i].length > 80 ? prev[i].slice(0, 79) + '…' : prev[i])}</div>`); });
 }
 function wiReplay(kind){
   const S = SCN(); let f;
@@ -2952,7 +3104,7 @@ function layerLabel(l, v, o){
   const st = o.st;
   if (l.c === 'sl-out') return 'Tunnel · ' + ((v.outer || '').split(' · ')[1] || 'outer header');
   if (l.c === 'sl-eth') return 'Ethernet · ' + String(v.ethDst || '').slice(-8);
-  if (l.c === 'sl-ip') return `IPv4 · ${v.ipSrc} → ${v.ipDst}`;
+  if (l.c === 'sl-ip') return `${st.v6 ? 'IPv6' : 'IPv4'} · ${v.ipSrc} → ${v.ipDst}`;
   if (l.c === 'sl-l4') return st.proto === 'icmp' ? 'ICMP · type ' + st.type : `${st.proto.toUpperCase()} · ${v.sport} → ${v.dport}`;
   return 'Payload · ' + (o.st.payName || 'data');
 }
@@ -2964,6 +3116,563 @@ function bindFx2(){
 function toggleExplode(v){
   app.explode = v == null ? !app.explode : !!v; $('#bExplode').classList.toggle('on', app.explode); scene.ex = app.explode;
   if (app.page === 'journey' && app.view === 'map'){ const o = view(app.s), prev = app.s > 0 ? view(app.s - 1) : null; drawPacketBody(o, prev, true); placePacket(); }
+}
+
+"use strict";
+/* ================= fx3.js: packet character, data motion, camera links, teaching views, polish =================
+   Motion language (also in CSS as --ease-* and --d-*): fast 140 ms for feedback, med 280 ms for UI movement,
+   slow 520 ms for story beats. Springy easing for things that land, ease-out for things that arrive, ease-in for things that leave. */
+app.watch = null; app.lab = 'tcp';
+const MO = {fast:140, med:280, slow:520};
+const DIR = {tok:0};
+const sleep3 = ms => new Promise(r => setTimeout(r, ms / app.speed));
+function tween(ms, fn, tok){
+  return new Promise(res => { const t0 = performance.now(); (function f(now){
+    if (tok != null && tok !== DIR.tok){ res(false); return; }
+    const k = Math.min(1, (now - t0) / ms); fn(k); if (k < 1) requestAnimationFrame(f); else res(true);
+  })(t0); });
+}
+const FX3 = () => $('#fx3');
+const chrOn = () => !!(app.fx.chr) && !reduced && app.page === 'journey' && app.view === 'map' && !!scene;
+function dirStop(){ DIR.tok++; const g = FX3(); if (g) g.innerHTML = ''; const pb = $('#pbody'); if (pb) pb.classList.remove('crack'); const t = $('#ptxt'); if (t) t.classList.remove('ttl0'); }
+function fxEl(tag, a, parent, life){ const e = SV(tag, a, parent || FX3()); if (life) setTimeout(() => { if (e.parentNode) e.remove(); }, life); return e; }
+function fxText(x, y, cls, txt, life){ const e = fxEl('text', {x, y, class:cls}, null, life); e.textContent = txt; return e; }
+function ring(x, y, cls){ return fxEl('ellipse', {cx:x, cy:y, rx:34, ry:19.5, class:'rx ' + cls}, null, 1400); }
+
+/* ---------- 1. the packet as a character ---------- */
+function pbAnim(kf, ms){ const e = $('#pbody'); if (!e || !e.animate) return; e.style.transformBox = 'fill-box'; e.style.transformOrigin = '50% 100%'; e.animate(kf, {duration:ms}); }
+const WT = {nat:1.5, tunnel:1.6, lb:1.4, proxy:1.4, router:1, switch:.8, host:.9, server:1.1, pod:.9};
+function pktLaunch(){
+  if (!chrOn()) return; const g = geom(), nd = g.S.nodes[nodePos(Math.max(0, app.s - 1), g)], w = WT[nd.type] || 1;
+  pbAnim([{transform:`scale(${1 + .08 * w},${1 - .18 * w})`}, {transform:`scale(${1 - .05 * w},${1 + .12 * w})`, offset:.45}, {transform:'scale(1,1)'}], 320);
+}
+function pktSettle(g, pos){
+  const w = WT[g.S.nodes[pos].type] || 1;
+  pbAnim([{transform:'scale(1,1)'}, {transform:`scale(${1 + .1 * w},${1 - .2 * w})`, offset:.35}, {transform:`scale(${1 - .03 * w},${1 + .05 * w})`, offset:.7}, {transform:'scale(1,1)'}], 380);
+}
+function flipText(x, y, a, b){
+  const g = fxEl('g', {class:'flip', transform:`translate(${x},${y})`}, null, 2700), w = Math.max(a.length, b.length) * 5.4 + 16;
+  SV('rect', {x:-w / 2, y:-11, width:w, height:17, rx:3, class:'flipbg'}, g);
+  const t1 = SV('text', {class:'flipt old', y:2}, g); t1.textContent = a; const t2 = SV('text', {class:'flipt new', y:2}, g); t2.textContent = b;
+}
+const isGate = nd => /^(FW|SG|NACL|NSG|WAF|POL|FWD|DFW)$/.test(nd.code) || /firewall|nacl|security group|\bnsg\b|waf/i.test(nd.name);
+function gateScan(x, y, nd, g){
+  const f = g.f, xr = (nd.x || []).find(t => t.kind === 'table'); let row = '';
+  if (xr){ const hit = (xr.hitF && f && xr.hitF[f.id]) || xr.hit || []; if (hit.length) row = (xr.rows[hit[0]] || []).join(' · '); }
+  fxEl('rect', {x:x - 28, y:y - 38, width:56, height:3, rx:1.5, class:'rx-scan'}, null, 1300); ring(x, y, 'rx-pass');
+  if (row){ if (row.length > 38) row = row.slice(0, 37) + '…'; flipText(x, y + 66, 'rule check', row); }
+}
+function reactAt(k, g){
+  const nd = g.S.nodes[k], o = view(app.s), [x, y] = scene.scr[k];
+  if (nd.nat){ const a = o.info.dir === 'f' ? nd.nat.a : nd.nat.b, b = o.info.dir === 'f' ? nd.nat.b : nd.nat.a; flipText(x, y + 66, a, b); ring(x, y, 'rx-nat'); }
+  else if (isGate(nd)) gateScan(x, y, nd, g);
+  else if (['router', 'switch', 'tunnel'].includes(nd.type)) ring(x, y, 'rx-route');
+  else if (nd.type === 'lb' || nd.type === 'proxy'){ const tk = DIR.tok; ring(x, y, 'rx-term'); setTimeout(() => { if (DIR.tok === tk) ring(x, y, 'rx-term'); }, 160); }
+  else ring(x, y, 'rx-end');
+}
+function shards(x, y, n){
+  for (let i = 0; i < n; i++){
+    const a = i * 2 * Math.PI / n + .3, d = 26 + (i % 3) * 9, g = fxEl('g', {transform:`translate(${x},${y})`}, null, 1100);
+    const p = SV('polygon', {points:'-4,-3 4,-2 0,4', class:'shard', style:`--dx:${(Math.cos(a) * d).toFixed(1)}px;--dy:${(Math.sin(a) * d * .6 + 6).toFixed(1)}px;--rot:${i * 70 + 40}deg`}, g);
+  }
+}
+async function icmpSpark(k){
+  const tok = DIR.tok, a = scene.scr[k], b = scene.scr[Math.max(0, k - 1)], g = fxEl('g', {class:'spark'}); SV('circle', {r:6, class:'sparkc'}, g);
+  const t = SV('text', {y:-11, class:'sparkt'}, g); t.textContent = 'ICMP 11';
+  await tween(900, u => { const e = 1 - Math.pow(1 - u, 3); g.setAttribute('transform', `translate(${a[0] + (b[0] - a[0]) * e},${a[1] + (b[1] - a[1]) * e - PZ + 10})`); g.style.opacity = 1 - u * u; }, tok);
+  if (g.parentNode) g.remove();
+}
+async function retransEcho(k, g){
+  if (!g.S.base || g.S.base.proto !== 'tcp' || k < 1) return;
+  const tok = DIR.tok, a = scene.scr[k - 1], b = scene.scr[k], lab = ['retry +1 s', 'retry +3 s', 'retry +7 s'];
+  await sleep3(900);
+  for (let i = 0; i < 3; i++){
+    if (tok !== DIR.tok) return;
+    const gg = fxEl('g', {class:'ghostp'}); SV('circle', {r:4 + i, class:'ghc', style:`opacity:${(.35 + .25 * i).toFixed(2)}`}, gg); const t = SV('text', {y:-10, class:'ght'}, gg); t.textContent = lab[i];
+    const ok = await tween(700 / app.speed, u => { gg.setAttribute('transform', `translate(${a[0] + (b[0] - a[0]) * u},${a[1] + (b[1] - a[1]) * u - PZ + 14})`); gg.style.opacity = u < .85 ? 1 : (1 - u) * 6; }, tok);
+    if (gg.parentNode) gg.remove(); if (!ok) return;
+    ring(b[0], b[1], 'rx-bad'); await sleep3(350 * (i + 1));
+  }
+}
+function dropFx(k, g){
+  const [x, y] = scene.scr[k], f = g.f, py = y - PZ;
+  if (f.type === 'drop' || f.type === 'mtu'){
+    pbAnim([{transform:'translateX(0)'}, {transform:'translateX(-5px)'}, {transform:'translateX(5px)'}, {transform:'translateX(-4px)'}, {transform:'translateX(3px)'}, {transform:'translateX(0)'}], 360);
+    const pb = $('#pbody'), tk = DIR.tok; setTimeout(() => { if (pb && tk === DIR.tok) pb.classList.add('crack'); }, 260);
+    shards(x, py, 9); ring(x, y, 'rx-bad'); fxText(x, py - 26, 'dx', '✕', 1700); retransEcho(k, g);
+  } else if (f.type === 'ttl'){
+    const el = $('#ptxt'), tk = DIR.tok; setTimeout(() => { if (tk === DIR.tok){ el.classList.add('ttl0'); tweenNum(el, 1, 0, 'TTL ', 480); } }, 120);
+    ring(x, y, 'rx-bad'); icmpSpark(k);
+  } else { ring(x, y, 'rx-bad'); fxText(x, py - 26, 'dx', g.f.short || '!', 1700); }
+}
+function onArrive(){
+  if (app.page !== 'journey' || !scene) return;
+  if (chrOn()){ const g = geom(), pos = nodePos(app.s, g); pktSettle(g, pos); if (g.f && app.s === g.F) dropFx(pos, g); else reactAt(pos, g); }
+  changeLink();
+}
+function e_rchg(g, pos){
+  $$('#map .node.rchg').forEach(n => n.classList.remove('rchg'));
+  if (reduced && tagText(app.s)){ const n = $('#nd' + pos); if (n) n.classList.add('rchg'); }
+}
+
+/* ---------- 2. data in motion ---------- */
+const TR = {on:false, raf:null, ps:[]};
+function trafSync(){
+  cancelAnimationFrame(TR.raf); TR.raf = null; const gr = $('#traf'), bt = $('#bTraffic'); if (bt) bt.classList.toggle('on', TR.on);
+  if (!gr) return; gr.innerHTML = ''; TR.ps = [];
+  if (!TR.on || !scene || app.view !== 'map' || app.page !== 'journey') return;
+  const G = geom(), N = G.S.nodes, mx = scene.maxD || 1, big = ['router', 'tunnel', 'switch', 'lb'], med = ['nat', 'proxy'];
+  for (let k = 0; k < N.length - 1; k++){
+    if (G.f && G.kind === null && k >= G.F) continue;
+    const a = scene.scr[k], b = scene.scr[k + 1], dm = Math.abs(N[k + 1].ms - N[k].ms) / mx;
+    const isBig = big.includes(N[k].type) || big.includes(N[k + 1].type), isMed = med.includes(N[k].type) || med.includes(N[k + 1].type);
+    const cnt = isBig ? 13 : isMed ? 9 : 6, jam = !!(G.f && (G.f.type === 'drop' || G.f.type === 'mtu') && k === G.F - 1);
+    for (let i = 0; i < cnt; i++){ const c = SV('circle', {r:2, class:'tp' + (jam ? ' jam' : '')}, gr); TR.ps.push({c, a, b, ph:i / cnt, sp:.2 / (.45 + dm * 1.6), jam}); }
+  }
+  trafPlace(0); if (!reduced) TR.raf = requestAnimationFrame(trafLoop);
+}
+function trafPlace(t){
+  TR.ps.forEach(p => { let u = (p.ph + t * p.sp * .5) % 1; if (p.jam) u = 1 - Math.pow(1 - u, 2.4); p.c.setAttribute('cx', (p.a[0] + (p.b[0] - p.a[0]) * u).toFixed(1)); p.c.setAttribute('cy', (p.a[1] + (p.b[1] - p.a[1]) * u - 3).toFixed(1)); });
+}
+function trafLoop(now){
+  TR.raf = null; if (!TR.on || document.hidden || app.page !== 'journey' || app.view !== 'map') return;
+  trafPlace(now / 1000 * app.speed); TR.raf = requestAnimationFrame(trafLoop);
+}
+const fdots = (items, a, b, ms, tok, ease) => new Promise(res => {
+  const t0 = performance.now(), D = ms / app.speed, mxd = Math.max(...items.map(i => i.delay || 0));
+  (function f(now){
+    if (tok !== OV.tok){ res(false); return; }
+    const el = now - t0; let done = true;
+    items.forEach(it => { const k = Math.max(0, Math.min(1, (el - (it.delay || 0) / app.speed) / D)), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; if (k < 1) done = false; const [x, y] = ovPt(a + (b - a) * e), dy = it.dy0 + (it.dy1 - it.dy0) * e; it.d.setAttribute('transform', `translate(${x.toFixed(1)},${(y + dy).toFixed(1)})`); });
+    if (!done) requestAnimationFrame(f); else res(true);
+  })(t0);
+});
+async function playFragments(){
+  if (app.page !== 'journey' || app.view !== 'map'){ toast('Switch to the Map view'); return; }
+  const G = geom(), S = G.S, N = S.nodes.length, dead = !!(G.f && G.kind === null), end = dead ? G.F : N - 1;
+  stopPlay(); ovStop(); const tok = OV.tok, alive = () => tok === OV.tok;
+  let nk = G.f && G.f.type === 'mtu' ? G.f.at : S.nodes.findIndex((n, i) => i > 0 && i < end && (n.type === 'tunnel' || (fwdState(S, null, i).outer || '') !== ''));
+  if (nk < 1) nk = Math.max(1, Math.min(end - 1, Math.floor(end / 2)));
+  const over = +((fwdState(S, null, nk).outer || '').match(/\+(\d+) B/) || [0, 0])[1], mtu = over ? 1500 - over : 1400, per = Math.floor((mtu - 20) / 8) * 8, n = Math.max(2, Math.ceil(1480 / per));
+  const big = mkDot('1500 B', 'syn'); ovMsg(`A 1500-byte packet heads for the narrow link at ${S.nodes[nk].name} (MTU ${mtu}${over ? ', after ' + over + ' bytes of encapsulation' : ', illustrative'})`);
+  if (!await fdots([{d:big, dy0:0, dy1:0}], 0, nk, 1500, tok)) return; big.remove();
+  const df = !!(G.f && G.f.type === 'mtu');
+  if (df){
+    burst(nk); sfx('drop'); ovMsg(`Too big for MTU ${mtu} and Don't Fragment is set: dropped. The router should answer ICMP "fragmentation needed".`);
+    await sleep3(3200); if (alive()) ovStop(); return;
+  }
+  ovMsg(`MTU ${mtu}: the router splits it into ${n} fragments. Each one travels on its own and every piece must arrive.`); sfx('rewrite');
+  const fr = Array.from({length:n}, (_, i) => ({d:mkDot(`${i + 1}/${n}`, 'tls sm'), dy0:0, dy1:(i - (n - 1) / 2) * 11, delay:i * 140}));
+  if (!await fdots(fr, nk, end, 2200, tok)) return; sfx('ack');
+  ovMsg(`The far end holds the pieces until all ${n} arrive, then reassembles the packet. Lose one fragment and the whole packet is lost.`);
+  await fdots(fr.map(f => ({d:f.d, dy0:f.dy1, dy1:0, delay:0})), end, end, 500, tok); fr.forEach(f => f.d.remove());
+  const ok = mkDot('1500 B ✓', 'ack'); fdots([{d:ok, dy0:0, dy1:0}], end, end, 1, tok); sfx('done');
+  await sleep3(2800); if (alive()) ovStop();
+}
+async function playTLS(){
+  if (app.page !== 'journey' || app.view !== 'map'){ toast('Switch to the Map view'); return; }
+  const G = geom(), b = G.S.base;
+  if (!b || b.proto !== 'tcp' || view(0).st.dport !== 443){ toast('TLS applies to HTTPS journeys (TCP port 443)'); return; }
+  stopPlay(); ovStop(); const tok = OV.tok, alive = () => tok === OV.tok, N = G.S.nodes.length, dead = !!(G.f && G.kind === null), end = dead ? G.F : N - 1;
+  const leg = (label, cls, a, bb, ms) => { const d = mkDot(label, cls); return fdots([{d, dy0:0, dy1:0}], a, bb, ms, tok).then(r => { d.remove(); return r; }); };
+  const mark = (k, c) => { const n = $('#nd' + k); if (n) n.classList.add(c); };
+  ovMsg('TLS 1.3 · ClientHello: supported ciphers, a key share and the server name (SNI)'); sfx('syn');
+  if (!await leg('ClientHello', 'tls', 0, end, 1500)) return;
+  if (dead){ burst(end); sfx('drop'); ovMsg('The ClientHello never gets an answer: the path is broken before TLS can start.'); await sleep3(3000); if (alive()) ovStop(); return; }
+  mark(end, 'rcv'); ovMsg('ServerHello: the server picks a cipher and sends its key share. Both sides can now derive keys.'); sfx('synack');
+  if (!await leg('ServerHello', 'tls', end, 0, 1400)) return;
+  ovMsg('Encrypted from here on: certificate, proof it owns the key, and Finished'); sfx('rewrite');
+  if (!await leg('Cert + Finished', 'synack', end, 0, 1500)) return;
+  mark(0, 'lock'); ovMsg('Client Finished: with TLS 1.3 this is one round trip, and the first request can ride along with it.'); sfx('ack');
+  if (!await leg('Finished', 'ack', 0, end, 1400)) return;
+  mark(0, 'lock'); mark(end, 'lock'); ovMsg('🔒 Secure channel up: everything after this point is encrypted'); sfx('done');
+  await sleep3(2600); if (alive()) ovStop();
+}
+async function detective(){
+  if (app.page !== 'journey'){ app.page = 'journey'; renderAll(false); }
+  const G = geom(); if (!G.f){ toast('Pick a fault first (Fault menu), then Investigate'); return; }
+  if (app.view !== 'map'){ app.view = 'map'; renderPanels(); updateMap(false); }
+  stopPlay(); ovStop(); const tok = OV.tok, alive = () => tok === OV.tok, F = G.F, S = G.S;
+  const d = mkDot('🔍', 'tls'); ovMsg('Walking the path hop by hop…');
+  for (let k = 0; k <= F; k++){
+    if (k > 0 && !await fdots([{d, dy0:0, dy1:0}], k - 1, k, 650, tok)) return; else if (k === 0) fdots([{d, dy0:0, dy1:0}], 0, 0, 1, tok);
+    if (k < F){ const n = $('#nd' + k); if (n) n.classList.add('chk'); ovMsg(`${S.nodes[k].name}: forwards correctly ✓`); await sleep3(380); if (!alive()) return; }
+  }
+  const n = $('#nd' + F); if (n) n.classList.add('culprit'); burst(F); sfx('drop'); ovMsg(`Found it at ${S.nodes[F].name}: ${G.f.title}`);
+  await sleep3(2200); if (!alive()) return; ovStop(); $$('#map .node.chk, #map .node.culprit').forEach(e => e.classList.remove('chk', 'culprit')); goto(F);
+}
+
+/* ---------- 3. camera and transitions ---------- */
+function zoneWipe(pp, pos){
+  if (!chrOn()) return; const a = scene.scr[pp], b = scene.scr[pos], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, z = $('#Z' + scene.zoneOf[pos]);
+  const zc = z ? getComputedStyle(z).getPropertyValue('--zc') : '';
+  const g = fxEl('g', {transform:`translate(${mx},${my})`, class:'zwipe', style:`--zc:${zc || 'var(--accent)'}`}, null, 1500);
+  SV('rect', {x:-2, y:-46, width:4, height:84, rx:2, class:'zwbar'}, g); SV('ellipse', {rx:46, ry:24, class:'zwring'}, g);
+}
+function changeLink(){
+  const svg = $('#lnk'); if (!svg) return; svg.innerHTML = '';
+  if (reduced || app.view !== 'map' || app.itab !== 'passport' || app.page !== 'journey' || app.story) return;
+  const row = $('#ibody .chg-item, #ibody .fr.chg, #ibody .fr.der'), pb = $('#pbody'); if (!row || !pb) return;
+  const r = row.getBoundingClientRect(), p = pb.getBoundingClientRect(); if (!r.width || !p.width || r.top < 0 || r.bottom > innerHeight) return;
+  const x1 = p.left + p.width / 2, y1 = p.top + p.height / 2, x2 = r.left, y2 = r.top + Math.min(18, r.height / 2), cx = (x1 + x2) / 2;
+  SV('path', {d:`M${x1.toFixed(0)} ${y1.toFixed(0)} C${cx.toFixed(0)} ${y1.toFixed(0)},${cx.toFixed(0)} ${y2.toFixed(0)},${x2.toFixed(0)} ${y2.toFixed(0)}`, class:'lnkp', pathLength:1}, svg); SV('circle', {cx:x2, cy:y2, r:4, class:'lnkd'}, svg);
+  svg.classList.remove('on'); void svg.getBoundingClientRect(); svg.classList.add('on'); row.classList.add('lk');
+  clearTimeout(changeLink._t); changeLink._t = setTimeout(() => { svg.innerHTML = ''; svg.classList.remove('on'); row.classList.remove('lk'); }, 1700);
+}
+function morphSnap(){
+  const m = $('#map'); if (reduced || !m || !m.firstChild || app.page !== 'journey' || app.view !== 'map') return null;
+  const c = m.cloneNode(true); c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); c.classList.add('morph-old'); $('#stage').appendChild(c); return c;
+}
+function morphRun(c){
+  if (!c) return; const done = () => { if (c.parentNode) c.remove(); };
+  if (!c.animate){ done(); return; }
+  c.animate([{opacity:1, transform:'translateX(0)'}, {opacity:0, transform:'translateX(-48px)'}], {duration:MO.med, easing:'cubic-bezier(.4,0,1,1)', fill:'forwards'}).onfinish = done; setTimeout(done, 700);
+  const iso = $('#map .iso'); if (iso && iso.animate) iso.animate([{opacity:0, transform:'translateX(48px)'}, {opacity:1, transform:'none'}], {duration:MO.slow, easing:'cubic-bezier(.22,1,.36,1)'});
+}
+function vt(fn){ if (reduced || !document.startViewTransition){ fn(); return; } try{ document.startViewTransition(fn); }catch(_){ fn(); } }
+
+/* ---------- 4. teaching moments ---------- */
+const watchVals = key => { const g = geom(); return Array.from({length:g.count}, (_, s) => { const o = view(s); return {s, v:o.pk.v[key], dir:o.info.dir}; }); };
+function watchBar(){
+  if (!app.watch) return ''; const F = FI(app.watch, view(app.s)), vs = watchVals(app.watch); let prev;
+  return `<div class="wbar"><div class="wbh"><b>◎ Watching ${esc(F ? F.l : app.watch)}</b><button class="btn" data-w="">Stop</button></div><div class="wchips">${vs.map(x => { const ch = prev !== undefined && x.v !== prev; prev = x.v; return `<button class="wch ${ch ? 'chg' : ''} ${x.s === app.s ? 'cur' : ''} ${x.s > app.s ? 'fut' : ''} ${x.dir === 'r' ? 'r' : ''}" data-s="${x.s}" title="Step ${x.s + 1}">${esc(String(x.v === undefined ? '—' : x.v))}</button>`; }).join('')}</div></div>`;
+}
+function drawWatch(){
+  const g = $('#watch'); if (!g || !scene) return; g.innerHTML = ''; if (!app.watch || app.view !== 'map') return;
+  const G = geom(), pos = nodePos(app.s, G); let prev;
+  for (let k = 0; k <= G.F; k++){
+    const v = view(k).pk.v[app.watch], txt = String(v === undefined ? '—' : v), ch = prev !== undefined && v !== prev; prev = v;
+    const [x, y] = scene.scr[k], w = txt.length * 5.6 + 12, on = k <= pos || app.s > G.F;
+    const c = SV('g', {class:'wchip' + (ch ? ' chg' : '') + (on ? ' on' : '')}, g); SV('rect', {x:x - w / 2, y:y + 54, width:w, height:16, rx:3}, c); const t = SV('text', {x, y:y + 65.5}, c); t.textContent = txt;
+  }
+}
+const RACE = {tok:0, key:''};
+function raceStop(){ RACE.tok++; }
+const tup = v => `${v.ipSrc}${v.sport ? ':' + v.sport : ''} → ${v.ipDst}${v.dport ? ':' + v.dport : ''}`;
+function drawRace(){
+  const g = geom(), el = $('#race'), key = [app.j, app.f, app.lang].join('|'); if (key === RACE.key && el.firstChild) return; RACE.key = key;
+  const S = g.S, F = g.F; let h = `<div class="rhead"><h4>Request and reply, side by side</h4><button class="btn" id="raceGo">Replay</button></div><div class="lgrid rgrid" style="--n:${F + 1}"><div class="lc lh"></div>`;
+  for (let i = 0; i <= F; i++) h += `<div class="lc lh" data-i="${i}"><b>${i + 1}</b><span>${esc(S.nodes[i].code)}</span></div>`;
+  h += `<div class="lc ll"><span class="lay L3">→</span><small>Request</small></div>`;
+  for (let i = 0; i <= F; i++) h += `<div class="lc rcell q" data-q="${i}" title="${esc(tup(view(i).pk.v))}"><span>${esc(tup(view(i).pk.v))}</span></div>`;
+  h += `<div class="lc ll"><span class="lay L4">←</span><small>${g.kind === null ? 'No reply' : 'Reply'}</small></div>`;
+  for (let i = 0; i <= F; i++){
+    if (g.kind === null){ h += `<div class="lc rcell lost" data-r="${i}"><span>${i === F ? 'lost here' : '—'}</span></div>`; continue; }
+    const v = view(2 * F + 1 - i).pk.v, nd = S.nodes[i];
+    h += `<div class="lc rcell r" data-r="${i}" title="${esc(tup(v))}"><span>${esc(tup(v))}</span>${nd.nat ? '<em>↺ undoes the translation</em>' : ''}</div>`;
+  }
+  el.innerHTML = h + '</div><p class="hint rnote">Each reply cell is the request cell with its addresses swapped, except where a NAT or load balancer rewrote them on the way out and has to undo that on the way back.</p>';
+  $('#raceGo').addEventListener('click', raceRun); raceRun();
+}
+async function raceRun(){
+  const g = geom(), F = g.F; RACE.tok++; const tok = RACE.tok;
+  $$('#race .rcell, #race .lh').forEach(e => e.classList.remove('on', 'past'));
+  for (let t = 0; t <= F; t++){
+    if (tok !== RACE.tok) return;
+    $$('#race .q').forEach(e => { const i = +e.dataset.q; e.classList.toggle('on', i === t); e.classList.toggle('past', i < t); });
+    $$('#race [data-r]').forEach(e => { const i = +e.dataset.r, at = F - t; e.classList.toggle('on', i === at); e.classList.toggle('past', i > at); });
+    $$('#race .lh[data-i]').forEach(e => e.classList.toggle('on', +e.dataset.i === t));
+    await new Promise(r => setTimeout(r, reduced ? 0 : 650 / app.speed));
+  }
+  if (tok === RACE.tok) $$('#race .rcell').forEach(e => { e.classList.remove('on'); e.classList.add('past'); });
+}
+const CMP = {tok:0, key:'', b:null, raf:null, done:false};
+const COMPARE_NOTE = {web:'TCP handshake plus TLS 1.3: 2 round trips before the first request.', quic:'QUIC merges transport and TLS: 1 round trip (0-RTT when resuming).'};
+function cmpStop(){ CMP.tok++; cancelAnimationFrame(CMP.raf); }
+function pathFor(S, f){
+  const N = S.nodes, F = f ? f.at : N.length - 1, kind = !f ? 'normal' : f.type === 'ttl' ? 'icmp' : f.type === 'l7' ? 'normal' : null, cnt = kind ? 2 * (F + 1) : F + 1;
+  return {F, kind, steps:Array.from({length:cnt}, (_, s) => { const j = s <= F ? s : 2 * F + 1 - s; return {pos:j, ms:s <= F ? N[j].ms : N[F].ms * 2 - N[j].ms}; }), n:N.length};
+}
+function pathPos(P, m){
+  const st = P.steps; if (m >= st[st.length - 1].ms) return st[st.length - 1].pos;
+  for (let i = 0; i < st.length - 1; i++){ if (m >= st[i].ms && m < st[i + 1].ms){ const d = st[i + 1].ms - st[i].ms; return st[i].pos + (st[i + 1].pos - st[i].pos) * (d ? (m - st[i].ms) / d : 1); } }
+  return st[0].pos;
+}
+function cmpDefault(){ const J = SC[app.j]; return app.j === 'web' ? 'j:quic' : app.j === 'quic' ? 'j:web' : J.faults[0] ? 'f:' + J.faults[0].id : 'j:dns'; }
+function cmpRows(){
+  const a = SC[app.j], fa = app.f === 'none' ? null : a.faults.find(f => f.id === app.f) || null; let b = a, fb = null, lb = '';
+  if (CMP.b && CMP.b.startsWith('j:') && SC[CMP.b.slice(2)]){ b = SC[CMP.b.slice(2)]; lb = b.short; }
+  else { const id = CMP.b && CMP.b.slice(2); fb = a.faults.find(f => f.id === id) || a.faults[0] || null; lb = fb ? 'With fault: ' + fb.label : 'Healthy'; }
+  return [{S:a, f:fa, label:a.short + (fa ? ' · ' + fa.label : ' · healthy'), id:app.j}, {S:b, f:fb, label:lb, id:b === a ? app.j : CMP.b.slice(2)}];
+}
+function drawCompare(){
+  const el = $('#compare'); if (!CMP.b || (CMP.b.startsWith('f:') && !SC[app.j].faults.some(f => f.id === CMP.b.slice(2))) || (CMP.b.startsWith('j:') && !SC[CMP.b.slice(2)])) CMP.b = cmpDefault();
+  const key = [app.j, app.f, CMP.b, app.lang].join('|'); if (key === CMP.key && el.firstChild) return; CMP.key = key; cmpStop();
+  const rows = cmpRows(), opts = Object.keys(SC).filter(k => k !== 'pcap' && k !== app.j).map(k => `<option value="j:${k}" ${CMP.b === 'j:' + k ? 'selected' : ''}>${esc(SC[k].short)}</option>`).join('')
+    + SC[app.j].faults.map(f => `<option value="f:${f.id}" ${CMP.b === 'f:' + f.id ? 'selected' : ''}>Same journey, fault: ${esc(f.label)}</option>`).join('');
+  let h = `<div class="rhead"><h4>Compare</h4><label>Against <select id="cmpSel">${opts}</select></label><button class="btn" id="cmpGo">Replay</button></div>`;
+  rows.forEach((r, i) => {
+    const P = pathFor(r.S, r.f); r.P = P; const tot = P.steps[P.steps.length - 1].ms;
+    h += `<div class="crow" data-i="${i}"><div class="ct"><b>${esc(r.label)}</b><span class="cms" data-ms="${i}">0 ms</span></div><div class="ctrack">${r.S.nodes.map((n, k) => `<i class="cst ${r.f && k === P.F ? 'bad' : ''}" style="left:${(k / (P.n - 1) * 100).toFixed(2)}%" title="${esc(n.name)}"><u>${esc(n.code)}</u></i>`).join('')}<b class="cmk" data-mk="${i}" style="left:0"></b></div><div class="csum" data-sum="${i}"></div></div>`;
+  });
+  CMP.rows = rows; el.innerHTML = h + '<p class="hint rnote" id="cmpNote"></p>';
+  $('#cmpSel').addEventListener('change', e => { CMP.b = e.target.value; CMP.key = ''; drawCompare(); });
+  $('#cmpGo').addEventListener('click', cmpRun); cmpRun();
+}
+function cmpSummary(r){
+  const P = r.P, last = P.steps[P.steps.length - 1].ms, hops = P.F, out = [];
+  out.push(r.f && P.kind === null ? `Lost at ${r.S.nodes[P.F].name} after ${hops} hops` : `${hops} hops, ${(last).toFixed(0)} ms round trip`);
+  if (COMPARE_NOTE[r.id] && !r.f) out.push(COMPARE_NOTE[r.id]); return out.join(' · ');
+}
+function cmpRun(){
+  cmpStop(); const tok = CMP.tok, rows = CMP.rows, T = Math.max(1, ...rows.map(r => r.P.steps[r.P.steps.length - 1].ms)), D = reduced ? 1 : 6500 / app.speed, t0 = performance.now();
+  $$('#compare [data-sum]').forEach(e => { e.textContent = ''; }); const note = $('#cmpNote'); if (note) note.textContent = '';
+  (function f(now){
+    if (tok !== CMP.tok) return; const k = Math.min(1, (now - t0) / D), m = k * T;
+    rows.forEach((r, i) => { const x = pathPos(r.P, m) / (r.P.n - 1) * 100, mk = $(`[data-mk="${i}"]`), ms = $(`[data-ms="${i}"]`); if (mk) mk.style.left = x.toFixed(2) + '%'; if (ms) ms.textContent = Math.min(m, r.P.steps[r.P.steps.length - 1].ms).toFixed(0) + ' ms'; });
+    if (k < 1) CMP.raf = requestAnimationFrame(f);
+    else { rows.forEach((r, i) => { const s = $(`[data-sum="${i}"]`); if (s) s.textContent = cmpSummary(r); });
+      const [a, b] = rows, ta = a.P.steps[a.P.steps.length - 1].ms, tb = b.P.steps[b.P.steps.length - 1].ms;
+      if (note) note.textContent = Math.abs(ta - tb) < 1 ? 'Both paths take the same time here. The difference is in what happens along the way.' : `${ta < tb ? 'Top' : 'Bottom'} row finishes first, ${Math.abs(ta - tb).toFixed(0)} ms ahead.`; CMP.done = true; }
+  })(t0);
+}
+
+/* ---------- 5. polish ---------- */
+function rollNum(el, to, suf){
+  if (!el) return; const from = parseInt(el.textContent) || 0;
+  if (reduced || from === to){ el.textContent = to + suf; return; }
+  const t0 = performance.now(); el._rn = t0;
+  (function f(now){ if (el._rn !== t0) return; const k = Math.min(1, (now - t0) / 500); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))) + suf; if (k < 1) requestAnimationFrame(f); })(t0);
+}
+const IND = {l:0, w:0};
+function moveInd(){
+  const bar = $('#itabs'), on = bar && $('#itabs button.on'); if (!on || !on.offsetWidth) return;
+  let ind = $('#itInd'); if (!ind){ ind = document.createElement('i'); ind.id = 'itInd'; bar.appendChild(ind); }
+  const l = on.offsetLeft, w = on.offsetWidth; if (!IND.w){ IND.l = l; IND.w = w; }
+  ind.style.left = IND.l + 'px'; ind.style.width = IND.w + 'px';
+  requestAnimationFrame(() => requestAnimationFrame(() => { ind.style.left = l + 'px'; ind.style.width = w + 'px'; IND.l = l; IND.w = w; }));
+}
+function introBuild(){
+  const m = $('#map'); if (reduced || !m || !scene) return; m.classList.add('building');
+  setTimeout(() => m.classList.remove('building'), 1500 + scene.scr.length * 110);
+}
+
+/* ---------- record the journey as WebM ---------- */
+const REC_PROPS = ['fill', 'stroke', 'stroke-width', 'opacity', 'fill-opacity', 'stroke-opacity', 'font-family', 'font-size', 'font-weight', 'letter-spacing', 'text-anchor', 'stroke-dasharray', 'stroke-dashoffset', 'stroke-linecap', 'stroke-linejoin', 'display', 'visibility'];
+function svgFrame(w, h){
+  const src = $('#map'), c = src.cloneNode(true), A = [src, ...src.querySelectorAll('*')], B = [c, ...c.querySelectorAll('*')];
+  A.forEach((e, i) => { const cs = getComputedStyle(e); let s = ''; REC_PROPS.forEach(p => { const v = cs.getPropertyValue(p); if (v) s += p + ':' + v.replace(/"/g, "'") + ';'; }); B[i].setAttribute('style', s); B[i].removeAttribute('class'); B[i].removeAttribute('id'); });
+  c.setAttribute('xmlns', NS); c.setAttribute('width', w); c.setAttribute('height', h); c.removeAttribute('style');
+  return new XMLSerializer().serializeToString(c);
+}
+async function recordJourney(){
+  if (app.page !== 'journey' || app.view !== 'map'){ toast('Switch to the Map view to record'); return; }
+  if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream){ toast('Recording is not supported in this browser'); return; }
+  const btn = $('#bRec'); if (btn.classList.contains('on')) return; btn.classList.add('on'); btn.textContent = 'Recording…';
+  const W = 960, H = 540, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d'), stream = cv.captureStream(12), chunks = [];
+  const mime = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find(m => MediaRecorder.isTypeSupported(m)); const rec = new MediaRecorder(stream, mime ? {mimeType:mime} : {});
+  rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  const bg = getComputedStyle(document.documentElement).getPropertyValue('--panel').trim() || '#151a29', fin = new Promise(r => { rec.onstop = r; });
+  stopPlay(); ovStop(); const wasZoom = app.zoom; app.zoom = 'fit'; app.s = 0; app.t = 0; renderAll(false); rec.start(); startPlay();
+  let frames = 0, alive = true; const T0 = performance.now();
+  while (alive && performance.now() - T0 < 90000){
+    const img = new Image(); const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgFrame(W, H));
+    await new Promise(r => { img.onload = r; img.onerror = r; img.src = url; });
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H); ctx.drawImage(img, 0, 0, W, H); frames++;
+    ctx.fillStyle = 'rgba(128,128,128,.7)'; ctx.font = '12px sans-serif'; ctx.fillText('hopbyhop.eknathalabs.com', 12, H - 12);
+    await new Promise(r => setTimeout(r, 60)); alive = app.playing || app.t !== app.s;
+  }
+  await new Promise(r => setTimeout(r, 400)); rec.stop(); await fin; app.zoom = wasZoom; renderAll(false);
+  const blob = new Blob(chunks, {type:'video/webm'}), a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `hopbyhop-${app.j}.webm`; document.body.appendChild(a); a.click(); setTimeout(() => { a.remove(); URL.revokeObjectURL(a.href); }, 1500);
+  btn.classList.remove('on'); btn.textContent = 'Record'; REC.last = {size:blob.size, frames}; toast('Saved ' + a.download);
+}
+const REC = {last:null};
+
+function bindFx3(){
+  $('#bTraffic').addEventListener('click', () => { TR.on = !TR.on; trafSync(); });
+  $('#bTls').addEventListener('click', playTLS); $('#bFrag').addEventListener('click', playFragments); $('#bDetect').addEventListener('click', detective); $('#bRec').addEventListener('click', recordJourney);
+  document.addEventListener('click', e => {
+    const w = e.target.closest('[data-w]');
+    if (w && w.closest('#ibody')){ const k = w.dataset.w; app.watch = (!k || app.watch === k) ? null : k; drawInspector(); drawWatch(); e.stopPropagation(); return; }
+    const c = e.target.closest('.wch'); if (c){ stopPlay(); goto(+c.dataset.s); }
+  }, true);
+  document.addEventListener('visibilitychange', () => trafSync());
+}
+
+"use strict";
+/* ================= labs.js: protocol labs (TCP window, MAC learning, anycast and BGP, load balancing) =================
+   Every lab has a pure logic function (tcpSim, macSwitch, bgpConverge, lbPick) that the animation only draws. */
+const LABS = [['tcp', 'TCP window', 'Slow start, congestion, sliding window'], ['mac', 'MAC learning', 'Learn, flood, forward'], ['bgp', 'Anycast and BGP', 'A withdrawal ripples, traffic reroutes'], ['lb', 'Load balancing', 'Four ways to pick a backend']];
+const LAB = {tok:0, t:null, raf:null};
+function labStop(){ LAB.tok++; clearTimeout(LAB.t); cancelAnimationFrame(LAB.raf); }
+const labWait = ms => new Promise(r => { LAB.t = setTimeout(r, reduced ? 0 : ms / app.speed); });
+function drawLabs(){
+  labStop(); const el = $('#labspane');
+  el.innerHTML = `<h2>Protocol labs</h2><p class="hint">Small interactive models. Change a setting and watch what the protocol does. Simplified on purpose: real stacks add many more details.</p><div class="labtabs">${LABS.map(([k, n, d]) => `<button data-lab="${k}" class="${app.lab === k ? 'on' : ''}"><b>${n}</b><span>${d}</span></button>`).join('')}</div><div id="labbody" class="labbody"></div>`;
+  ({tcp:labTcp, mac:labMac, bgp:labBgp, lb:labLb})[app.lab]();
+}
+function bindLabs(){ $('#labspane').addEventListener('click', e => { const t = e.target.closest('[data-lab]'); if (t){ app.lab = t.dataset.lab; app.touched = true; drawLabs(); syncHash(); } }); }
+
+/* ---------- TCP: slow start, congestion avoidance, loss ---------- */
+function tcpSim(o){
+  const R = o.rounds || 24, rwnd = o.rwnd || 64, out = []; let cw = o.iw || 1, ss = o.ssthresh || 16;
+  for (let r = 0; r < R; r++){
+    const row = {r, cw:Math.min(cw, rwnd), ss, phase:cw < ss ? 'slow start' : 'congestion avoidance', event:null};
+    if ((o.timeoutAt || []).includes(r)){ ss = Math.max(2, Math.floor(cw / 2)); row.event = 'timeout'; out.push(row); cw = 1; continue; }
+    if ((o.lossAt || []).includes(r)){ ss = Math.max(2, Math.floor(cw / 2)); row.event = '3 duplicate ACKs'; out.push(row); cw = ss; continue; }
+    out.push(row); cw = cw < ss ? Math.min(cw * 2, ss) : cw + 1;
+  }
+  return out;
+}
+const TCPL = {ss:16, ev:'dup', at:12};
+function labTcp(){
+  const b = $('#labbody');
+  b.innerHTML = `<div class="labctl"><label>Starting threshold <b id="tcSsV">${TCPL.ss}</b><input type="range" id="tcSs" min="4" max="40" value="${TCPL.ss}"></label>
+    <label>Loss event <select id="tcEv"><option value="none">none</option><option value="dup" ${TCPL.ev === 'dup' ? 'selected' : ''}>3 duplicate ACKs (fast retransmit)</option><option value="to" ${TCPL.ev === 'to' ? 'selected' : ''}>timeout</option></select></label>
+    <label>At round <b id="tcAtV">${TCPL.at}</b><input type="range" id="tcAt" min="5" max="20" value="${TCPL.at}"></label><button class="btn" id="tcGo">Replay</button></div>
+    <div class="labread" id="tcRead"></div><svg id="tcChart" class="labchart" viewBox="0 0 680 270" role="img" aria-label="Congestion window over time"></svg>
+    <div class="strip" id="tcStrip" aria-label="Sliding window"></div><p class="hint" id="tcNote"></p>`;
+  const run = () => { TCPL.ss = +$('#tcSs').value; TCPL.ev = $('#tcEv').value; TCPL.at = +$('#tcAt').value; $('#tcSsV').textContent = TCPL.ss; $('#tcAtV').textContent = TCPL.at; tcpPlay(); };
+  ['tcSs', 'tcEv', 'tcAt'].forEach(i => $('#' + i).addEventListener('input', run)); $('#tcGo').addEventListener('click', run); run();
+}
+function tcpData(){ return tcpSim({rounds:26, ssthresh:TCPL.ss, lossAt:TCPL.ev === 'dup' ? [TCPL.at] : [], timeoutAt:TCPL.ev === 'to' ? [TCPL.at] : []}); }
+function tcpChart(d, upto){
+  const W = 680, H = 270, L = 40, B = 28, T = 14, mx = Math.max(10, ...d.map(x => x.cw + 2)), X = r => L + r * (W - L - 12) / (d.length - 1), Y = v => H - B - v * (H - B - T) / mx;
+  let h = '';
+  for (let v = 0; v <= mx; v += Math.ceil(mx / 5)) h += `<line x1="${L}" x2="${W - 8}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${L - 6}" y="${Y(v) + 3}" class="gt r">${v}</text>`;
+  for (let r = 0; r < d.length; r += 5) h += `<text x="${X(r)}" y="${H - 10}" class="gt c">${r}</text>`;
+  h += `<text x="${W / 2}" y="${H - 0}" class="gt c">round trips</text>`;
+  let pts = ''; d.slice(0, upto + 1).forEach((x, i) => { pts += `${i ? 'L' : 'M'}${X(x.r).toFixed(1)} ${Y(x.cw).toFixed(1)} `; });
+  const ssp = d.slice(0, upto + 1).map((x, i) => `${i ? 'L' : 'M'}${X(x.r).toFixed(1)} ${Y(x.ss).toFixed(1)}`).join(' ');
+  h += `<path d="${ssp}" class="tcs"/><path d="${pts}" class="tcl"/>`;
+  d.slice(0, upto + 1).forEach(x => { if (x.event) h += `<g transform="translate(${X(x.r)},${Y(x.cw)})"><circle r="6" class="tce"/><text y="-11" class="gt c bad">${x.event}</text></g>`; });
+  const c = d[upto]; if (c) h += `<circle cx="${X(c.r)}" cy="${Y(c.cw)}" r="5" class="tcd"/>`;
+  return h;
+}
+function tcpStrip(d, i){
+  const acked = d.slice(0, i).reduce((s, x) => s + x.cw, 0), cw = d[i].cw, base = Math.max(0, acked - 6), N = 60; let h = '';
+  for (let k = 0; k < N; k++){ const n = base + k, cls = n < acked ? 'ack' : n < acked + cw ? 'fly' : 'uns'; h += `<i class="${cls}" title="packet ${n + 1}"></i>`; }
+  return h;
+}
+async function tcpPlay(){
+  labStop(); const tok = LAB.tok, d = tcpData();
+  for (let i = 0; i < d.length; i++){
+    if (tok !== LAB.tok) return; const x = d[i];
+    $('#tcChart').innerHTML = tcpChart(d, i); $('#tcStrip').innerHTML = tcpStrip(d, i);
+    $('#tcRead').innerHTML = `Round <b>${x.r}</b> · window <b id="tcCw">${x.cw}</b> packets · threshold ${x.ss} · <em class="ph ${x.phase === 'slow start' ? 'ss' : 'ca'}">${x.phase}</em>${x.event ? ` · <em class="bad">${x.event}</em>` : ''}`;
+    $('#tcNote').textContent = x.event === 'timeout' ? 'A timeout is the worst case: no ACKs at all, so TCP restarts from a window of 1 and halves the threshold.' : x.event ? 'Duplicate ACKs say one packet was lost but the rest arrived. TCP halves the window and keeps going without starting over.' : x.phase === 'slow start' ? 'Slow start: the window doubles every round trip until it reaches the threshold.' : 'Congestion avoidance: the window grows by one packet per round trip, probing gently for more bandwidth.';
+    await labWait(i === 0 ? 400 : 360);
+  }
+}
+
+/* ---------- MAC learning ---------- */
+const BCAST = 'FF:FF:FF:FF:FF:FF', MACH = [{n:'A', mac:'AA:AA:AA:00:00:01', port:1}, {n:'B', mac:'AA:AA:AA:00:00:02', port:2}, {n:'C', mac:'AA:AA:AA:00:00:03', port:3}, {n:'D', mac:'AA:AA:AA:00:00:04', port:4}];
+function macSwitch(table, inPort, srcMac, dstMac, ports){
+  ports = ports || [1, 2, 3, 4]; const learned = table[srcMac] !== inPort; table[srcMac] = inPort; const others = ports.filter(p => p !== inPort);
+  if (dstMac === BCAST) return {learned, out:others, kind:'broadcast: flooded to every other port'};
+  if (table[dstMac] === undefined) return {learned, out:others, kind:'unknown destination: flooded to every other port'};
+  if (table[dstMac] === inPort) return {learned, out:[], kind:'destination is on the same port: filtered'};
+  return {learned, out:[table[dstMac]], kind:'known destination: forwarded out one port only'};
+}
+const MACT = {table:{}, log:[]};
+const MAC_XY = [[70, 52], [70, 218], [490, 52], [490, 218]], SW_XY = [280, 135];
+function labMac(){
+  const b = $('#labbody'); MACT.table = {}; MACT.log = [];
+  b.innerHTML = `<div class="labctl"><button class="btn" data-ms="0,2">A → C</button><button class="btn" data-ms="2,0">C → A</button><button class="btn" data-ms="1,3">B → D</button><button class="btn" data-ms="0,bc">A → everyone (ARP request)</button><button class="btn" data-ms="arp">Full ARP exchange A ↔ D</button><button class="btn" id="macReset">Reset table</button></div>
+    <div class="macwrap"><svg id="macSvg" class="labchart" viewBox="0 0 560 270" role="img" aria-label="A switch with four hosts"></svg><div class="mactbl"><h4>Switch MAC table</h4><table id="macTable"></table><p class="hint" id="macNote">Empty: the switch starts knowing nothing. Send a frame.</p></div></div>`;
+  macDraw(); b.querySelectorAll('[data-ms]').forEach(e => e.addEventListener('click', () => macRun(e.dataset.ms)));
+  $('#macReset').addEventListener('click', () => { labStop(); MACT.table = {}; macDraw(); $('#macNote').textContent = 'Table cleared. The switch has forgotten everything.'; });
+}
+function macDraw(hl, accepted){
+  let h = '';
+  MACH.forEach((H, i) => { const [x, y] = MAC_XY[i]; h += `<line x1="${x}" y1="${y}" x2="${SW_XY[0]}" y2="${SW_XY[1]}" class="ml"/><text x="${(x + SW_XY[0]) / 2 + (x < 280 ? -14 : 14)}" y="${(y + SW_XY[1]) / 2 + (y < 135 ? -6 : 14)}" class="gt c">port ${H.port}</text>`; });
+  h += `<rect x="${SW_XY[0] - 44}" y="${SW_XY[1] - 22}" width="88" height="44" rx="6" class="msw"/><text x="${SW_XY[0]}" y="${SW_XY[1] + 4}" class="gt c b">SWITCH</text>`;
+  MACH.forEach((H, i) => { const [x, y] = MAC_XY[i], st = accepted && accepted[i]; h += `<g class="mh ${st || ''}"><rect x="${x - 34}" y="${y - 22}" width="68" height="44" rx="6"/><text x="${x}" y="${y - 3}" class="gt c b">${H.n}</text><text x="${x}" y="${y + 12}" class="gt c s">…:${H.mac.slice(-2)}</text></g>`; });
+  $('#macSvg').innerHTML = h + '<g id="macDots"></g>';
+  const rows = Object.entries(MACT.table); $('#macTable').innerHTML = '<tr><th>MAC</th><th>Port</th></tr>' + (rows.length ? rows.map(([m, p]) => `<tr class="${hl === m ? 'new' : ''}"><td>${m}</td><td>${p}</td></tr>`).join('') : '<tr><td colspan="2" class="dim">(empty)</td></tr>');
+}
+async function macMove(a, b, tok, label){
+  const g = $('#macDots'), c = SV('g', {}, g); SV('circle', {r:7, class:'md'}, c); const t = SV('text', {y:-11, class:'gt c s'}, c); t.textContent = label || '';
+  const ok = await tween2(520, u => { c.setAttribute('transform', `translate(${a[0] + (b[0] - a[0]) * u},${a[1] + (b[1] - a[1]) * u})`); }, tok); if (c.parentNode) c.remove(); return ok;
+}
+const tween2 = (ms, fn, tok) => new Promise(res => { const t0 = performance.now(); (function f(now){ if (tok !== LAB.tok){ res(false); return; } const k = reduced ? 1 : Math.min(1, (now - t0) / (ms / app.speed)); fn(k); if (k < 1) LAB.raf = requestAnimationFrame(f); else res(true); })(t0); });
+async function macFrame(si, dstMac, label, tok){
+  const S = MACH[si], r = macSwitch(MACT.table, S.port, S.mac, dstMac);
+  $('#macNote').textContent = `${S.n} sends a frame to ${dstMac === BCAST ? 'broadcast' : MACH.find(h => h.mac === dstMac).n}. ${r.learned ? 'The switch learns that ' + S.n + ' lives on port ' + S.port + '. ' : ''}${r.kind}.`;
+  if (!await macMove(MAC_XY[si], SW_XY, tok, label)) return false; macDraw(S.mac);
+  const acc = {}; r.out.forEach(p => { const hi = MACH.findIndex(h => h.port === p); acc[hi] = dstMac === BCAST || MACH[hi].mac === dstMac ? 'ok' : 'ign'; });
+  await Promise.all(r.out.map(p => macMove(SW_XY, MAC_XY[MACH.findIndex(h => h.port === p)], tok, label)));
+  if (tok !== LAB.tok) return false; macDraw(S.mac, acc); await labWait(900); return tok === LAB.tok;
+}
+async function macRun(spec){
+  labStop(); const tok = LAB.tok;
+  if (spec === 'arp'){ if (!await macFrame(0, BCAST, 'ARP who-has D?', tok)) return; await macFrame(3, MACH[0].mac, 'ARP reply', tok); await macFrame(0, MACH[3].mac, 'data', tok); return; }
+  const [a, b] = spec.split(','); await macFrame(+a, b === 'bc' ? BCAST : MACH[+b].mac, b === 'bc' ? 'ARP' : 'frame', tok);
+}
+
+/* ---------- anycast and BGP ---------- */
+const BGPN = {C1:{x:50, y:130, l:'Client (Asia)', t:'c'}, T1:{x:170, y:130, l:'Transit 1', t:'t'}, T2:{x:290, y:60, l:'Transit 2', t:'t'}, T3:{x:410, y:130, l:'Transit 3', t:'t'}, SA:{x:170, y:225, l:'Site A · Mumbai', t:'s'}, SB:{x:530, y:225, l:'Site B · Frankfurt', t:'s'}, C2:{x:530, y:60, l:'Client (Europe)', t:'c'}};
+const BGPE = [['C1', 'T1'], ['T1', 'SA'], ['T1', 'T2'], ['T2', 'T3'], ['T3', 'SB'], ['C2', 'T3']];
+function bgpStep(st, ann){
+  const ids = Object.keys(BGPN), nx = {};
+  ids.forEach(n => {
+    if (ann.includes(n)){ nx[n] = [n]; return; } let best = null;
+    BGPE.forEach(([a, b]) => { const m = a === n ? b : b === n ? a : null; if (!m) return; const r = st[m]; if (!r || r.includes(n)) return; const c = [n, ...r]; if (!best || c.length < best.length || (c.length === best.length && c[1] < best[1])) best = c; });
+    nx[n] = best;
+  });
+  return nx;
+}
+function bgpConverge(st, ann){ const frames = [st]; for (let i = 0; i < 30; i++){ const nx = bgpStep(st, ann); if (JSON.stringify(nx) === JSON.stringify(st)) break; frames.push(nx); st = nx; } return frames; }
+const BGPL = {ann:['SA', 'SB'], st:null};
+function labBgp(){
+  const b = $('#labbody'); if (!BGPL.st){ const e = {}; Object.keys(BGPN).forEach(k => { e[k] = null; }); BGPL.st = bgpConverge(e, BGPL.ann).pop(); }
+  b.innerHTML = `<div class="labctl"><label><input type="checkbox" id="bgA" ${BGPL.ann.includes('SA') ? 'checked' : ''}> Site A announces the prefix</label><label><input type="checkbox" id="bgB" ${BGPL.ann.includes('SB') ? 'checked' : ''}> Site B announces the prefix</label><span id="bgRound" class="labread"></span></div>
+    <svg id="bgSvg" class="labchart" viewBox="0 0 580 270" role="img" aria-label="Anycast network"></svg><table class="bgt" id="bgTable"></table><p class="hint" id="bgNote">Both sites announce the same address (anycast). Each client follows the shortest AS path to whichever site is closest. Untick a site to withdraw it.</p>`;
+  bgpDraw(BGPL.st, []); ['bgA', 'bgB'].forEach(i => $('#' + i).addEventListener('change', bgpToggle));
+}
+function bgpDraw(st, changed){
+  const col = n => { const r = st[n]; if (!r) return 'none'; return r[r.length - 1] === 'SA' ? 'sa' : 'sb'; };
+  const used = new Set(); ['C1', 'C2'].forEach(c => { const r = st[c]; if (r) for (let i = 0; i < r.length - 1; i++) used.add([r[i], r[i + 1]].sort().join('-')); });
+  let h = ''; BGPE.forEach(([a, b]) => { h += `<line x1="${BGPN[a].x}" y1="${BGPN[a].y}" x2="${BGPN[b].x}" y2="${BGPN[b].y}" class="bl ${used.has([a, b].sort().join('-')) ? 'use' : ''}"/>`; });
+  Object.entries(BGPN).forEach(([k, n]) => { h += `<g class="bn ${col(k)} ${changed.includes(k) ? 'chg' : ''} ${n.t}"><circle cx="${n.x}" cy="${n.y}" r="${n.t === 's' ? 20 : 17}"/><text x="${n.x}" y="${n.y + 4}" class="gt c b">${k}</text><text x="${n.x}" y="${n.y + 34}" class="gt c s">${n.l}</text></g>`; });
+  $('#bgSvg').innerHTML = h;
+  $('#bgTable').innerHTML = '<tr><th>Client</th><th>Best AS path</th><th>Reaches</th></tr>' + ['C1', 'C2'].map(c => { const r = st[c]; return `<tr><td>${BGPN[c].l}</td><td>${r ? r.join(' → ') : 'no route'}</td><td class="${r ? 'ok' : 'bad'}">${r ? (r[r.length - 1] === 'SA' ? 'Site A' : 'Site B') : 'unreachable'}</td></tr>`; }).join('');
+}
+async function bgpToggle(){
+  labStop(); const tok = LAB.tok, ann = [$('#bgA').checked ? 'SA' : null, $('#bgB').checked ? 'SB' : null].filter(Boolean); BGPL.ann = ann;
+  const frames = bgpConverge(BGPL.st, ann);
+  for (let i = 1; i < frames.length; i++){
+    if (tok !== LAB.tok) return; const ch = Object.keys(BGPN).filter(k => JSON.stringify(frames[i][k]) !== JSON.stringify(frames[i - 1][k]));
+    bgpDraw(frames[i], ch); $('#bgRound').innerHTML = `Update round <b>${i}</b> of ${frames.length - 1}`;
+    const lost = ['C1', 'C2'].filter(c => !frames[i][c]).length; $('#bgNote').textContent = i < frames.length - 1 ? `Routing updates spread one hop per round. Until they arrive, some routers still use the old path${lost ? ', and ' + lost + ' client(s) briefly have no route' : ''}.` : 'Converged: every router agrees on the best path again.';
+    await labWait(900);
+  }
+  BGPL.st = frames[frames.length - 1]; if (tok === LAB.tok){ bgpDraw(BGPL.st, []); if (frames.length === 1) $('#bgNote').textContent = 'No change: the routes are already the best available.'; }
+}
+
+/* ---------- load balancing ---------- */
+function lbPick(alg, st, req){
+  const n = st.conns.length, ups = [...Array(n).keys()].filter(i => st.up[i]); if (!ups.length) return -1;
+  if (alg === 'rr'){ for (let t = 0; t < n; t++){ const i = (st.rr + t) % n; if (st.up[i]){ st.rr = (i + 1) % n; return i; } } }
+  if (alg === 'lc') return ups.reduce((b, i) => st.conns[i] < st.conns[b] ? i : b, ups[0]);
+  if (alg === 'wrr'){ let tot = 0; ups.forEach(i => { st.cur[i] += st.w[i]; tot += st.w[i]; }); let b = ups[0]; ups.forEach(i => { if (st.cur[i] > st.cur[b]) b = i; }); st.cur[b] -= tot; return b; }
+  let h = 0; for (const c of req.ip) h = (h * 31 + c.charCodeAt(0)) >>> 0; return ups[h % ups.length];
+}
+const LBN = {alg:'rr', st:null, seq:0, run:true, gen:0};
+const LB_ALG = {rr:['Round robin', 'Take turns, one request each. Fair when requests cost the same.'], lc:['Least connections', 'Send to whoever has the fewest active connections. Adapts when requests take different times.'], wrr:['Weighted round robin', 'Like round robin but bigger servers (weight 4, 2, 1, 1) get proportionally more.'], hash:['IP hash', 'The same client IP always lands on the same backend: simple stickiness without cookies.']};
+function lbFresh(){ return {rr:0, conns:[0, 0, 0, 0], up:[1, 1, 1, 1], w:[4, 2, 1, 1], cur:[0, 0, 0, 0], served:[0, 0, 0, 0]}; }
+function labLb(){
+  const b = $('#labbody'); LBN.st = lbFresh(); LBN.seq = 0;
+  b.innerHTML = `<div class="labctl">${Object.entries(LB_ALG).map(([k, [n]]) => `<button class="btn ${LBN.alg === k ? 'on' : ''}" data-alg="${k}">${n}</button>`).join('')}<button class="btn" id="lbPause">${LBN.run ? 'Pause' : 'Resume'}</button></div>
+    <p class="hint" id="lbDesc">${LB_ALG[LBN.alg][1]}</p><div class="lbwrap"><div class="lbbox"><b>Load balancer</b><small>VIP 203.0.113.10:443</small><div id="lbLast" class="lbl">waiting…</div></div><div class="lbbacks" id="lbBacks"></div></div>`;
+  lbDraw(); b.querySelectorAll('[data-alg]').forEach(e => e.addEventListener('click', () => { LBN.alg = e.dataset.alg; LBN.st.rr = 0; LBN.st.cur = [0, 0, 0, 0]; b.querySelectorAll('[data-alg]').forEach(x => x.classList.toggle('on', x === e)); $('#lbDesc').textContent = LB_ALG[LBN.alg][1]; }));
+  $('#lbPause').addEventListener('click', () => { LBN.run = !LBN.run; $('#lbPause').textContent = LBN.run ? 'Pause' : 'Resume'; if (LBN.run) lbLoop(LAB.tok); });
+  $('#lbBacks').addEventListener('click', e => { const t = e.target.closest('[data-bk]'); if (t){ const i = +t.dataset.bk; LBN.st.up[i] = LBN.st.up[i] ? 0 : 1; lbDraw(); } });
+  lbLoop(LAB.tok);
+}
+function lbDraw(){
+  const st = LBN.st, mx = Math.max(4, ...st.conns);
+  const el = $('#lbBacks'); if (!el) return;
+  el.innerHTML = st.conns.map((c, i) => `<div class="bk ${st.up[i] ? '' : 'down'}" id="bk${i}"><div class="bh"><b>Backend ${i + 1}</b><small>weight ${st.w[i]}</small><button class="btn" data-bk="${i}">${st.up[i] ? 'Fail it' : 'Recover'}</button></div><div class="bbar"><i style="width:${(c / mx * 100).toFixed(0)}%"></i></div><div class="bs"><span>active <b>${c}</b></span><span>served <b>${st.served[i]}</b></span></div></div>`).join('');
+}
+async function lbLoop(tok){
+  const gen = ++LBN.gen;
+  while (gen === LBN.gen && tok === LAB.tok && LBN.run && app.page === 'labs' && app.lab === 'lb'){
+    const r = LBN.seq++, pool = ['10.0.1.7', '10.0.2.33', '10.0.3.91', '10.0.4.12', '10.0.5.58', '10.0.6.140'], req = {ip:pool[(r * 5 + (r >> 2)) % pool.length]}, i = lbPick(LBN.alg, LBN.st, req);
+    if (i >= 0){ LBN.st.conns[i]++; LBN.st.served[i]++; const last = $('#lbLast'); if (last) last.textContent = `${req.ip} → Backend ${i + 1}`; lbDraw(); const dur = 1800 + ((r * 677) % 2400); setTimeout(() => { if (LBN.st.conns[i] > 0) LBN.st.conns[i]--; if (app.page === 'labs' && app.lab === 'lb') lbDraw(); }, reduced ? 200 : dur / app.speed); }
+    else { const last = $('#lbLast'); if (last) last.textContent = 'No healthy backend: 503'; }
+    await labWait(520);
+  }
 }
 
 "use strict";
@@ -3028,8 +3737,9 @@ function drawMap(){
     SV('line', {x1:x0, y1:y0 - 2, x2:x1, y2:y1 - 2, class:'lnk flow', id:'F' + k, style:'display:none'}, root);
     const lb = SV('text', {x:(x0 + x1) / 2, y:(y0 + y1) / 2 - 8, class:'lbl', id:'LB' + k}, root); lb.textContent = '+' + (Math.round(dm * 10) / 10) + ' ms';
   }
+  SV('g', {id:'traf'}, root);
   S.nodes.forEach((nd, k) => {
-    const ng = SV('g', {class:'node', id:'nd' + k, tabindex:0, role:'button', 'aria-label':`Hop ${k}: ${nd.name}`}, root);
+    const ng = SV('g', {class:'node', style:`--bi:${k}`, id:'nd' + k, tabindex:0, role:'button', 'aria-label':`Hop ${k}: ${nd.name}`}, root);
     SV('ellipse', {cx:scr[k][0], cy:scr[k][1], rx:36, ry:20.5, class:'nglow'}, ng);
     device(ng, nd.type, pts[k].gx, pts[k].gy);
     const [sx, sy] = scr[k];
@@ -3040,7 +3750,7 @@ function drawMap(){
     ng.addEventListener('click', () => { devHide(); goto(nodeFirstStep(k)); });
     ng.addEventListener('keydown', e => { if (e.key === 'Enter') goto(nodeFirstStep(k)); });
   });
-  SV('g', {id:'fx'}, svg); SV('g', {id:'tag'}, svg); const tr = SV('g', {id:'trail'}, svg); for (let q = 0; q < TRAILN; q++) SV('circle', {r:3, class:'trl', cx:-999, cy:-999}, tr); trailPts = [];
+  SV('g', {id:'watch'}, svg); SV('g', {id:'fx'}, svg); SV('g', {id:'fx3'}, svg); SV('g', {id:'tag'}, svg); const tr = SV('g', {id:'trail'}, svg); for (let q = 0; q < TRAILN; q++) SV('circle', {r:3, class:'trl', cx:-999, cy:-999}, tr); trailPts = [];
   SV('g', {id:'ov'}, svg);
   const pk = SV('g', {id:'pkt'}, svg); SV('g', {id:'pbody', class:'pk'}, pk); SV('text', {id:'ptxt', class:'ptxt', x:0, y:-4}, pk); SV('text', {id:'pms', class:'pms', x:0, y:15}, pk); PREV_LAYERS = [];
   const zoneOf = []; zones.forEach((z, zi) => { for (let k = z.i; k <= z.j; k++) zoneOf[k] = zi; });
@@ -3085,12 +3795,13 @@ function drawPacketBody(o, prev, animate){
       if (!old) gg.classList.add('enter');
       else if (Math.abs(z - old.z) > 0.1){ gg.style.setProperty('--dz', (z - old.z) + 'px'); gg.classList.add('mv'); }
     }
+    if (animate && prev && !old && l.c === 'sl-out') gg.classList.add('wrap');
     boxAt(gg, 0, 0, l.w, l.d, 4.5, z, 'sl ' + l.c + (l.f ? ' flash' : ''));
     if (animate && prev && old && l.f){ const gh = SV('g', {class:'slab ghost'}, pb); boxAt(gh, 0, 0, l.w, l.d, 4.5, z, 'sl ' + l.c); }
     if (app.explode){ const tx = SV('text', {x:l.w + 14, y:-(z + 3), class:'xl'}, gg); tx.textContent = layerLabel(l, v, o); }
     cur.push({c:l.c, w:l.w, d:l.d, z}); z += app.explode ? 17 : 5.5;
   });
-  PL.forEach(x => { if (!cur.find(y => y.c === x.c)){ const gh = SV('g', {class:'slab leave'}, pb); boxAt(gh, 0, 0, x.w, x.d, 4.5, x.z, 'sl ' + x.c); } });
+  PL.forEach(x => { if (!cur.find(y => y.c === x.c)){ const gh = SV('g', {class:'slab leave' + (x.c === 'sl-out' ? ' unwrap' : '')}, pb); boxAt(gh, 0, 0, x.w, x.d, 4.5, x.z, 'sl ' + x.c); } });
   PREV_LAYERS = cur;
   $('#ptxt').setAttribute('y', -(z + 8));
   const pt = (o.info.dir === 'r' ? '↩ ' : '') + 'TTL ', from = prev && prev.info.dir === o.info.dir ? +prev.pk.v.ttl : +v.ttl;
@@ -3170,17 +3881,18 @@ function updateMap(animate){
   }
   drawPacketBody(o, prev, animate); applyLod(); updateQueues(g, pos);
   if (animate) fxOnStep(g, o, prev, pos);
+  drawWatch(); trafSync(); e_rchg(g, pos);
   if (animate) celebrate();
   if (animate) kick(); else { app.t = app.s; placePacket(); }
 }
 function stepAnim(now){
   const dt = Math.min(50, now - (lastT || now)); lastT = now;
   const d = app.s - app.t;
-  if (Math.abs(d) < 0.002){ app.t = app.s; placePacket(); raf = null; lastT = 0; if (scene.slow){ clearTimeout(scene._st); scene._st = setTimeout(() => { scene.slow = false; placePacket(); }, 900); } return; }
+  if (Math.abs(d) < 0.002){ app.t = app.s; placePacket(); raf = null; lastT = 0; onArrive(); if (scene.slow){ clearTimeout(scene._st); scene._st = setTimeout(() => { scene.slow = false; placePacket(); }, 900); } return; }
   app.t += Math.sign(d) * Math.min(Math.abs(d), dt * Math.max(1, Math.abs(d)) * app.speed * latK(app.t) * (scene.slow ? 0.65 : 1) / 550);
   placePacket(); raf = requestAnimationFrame(stepAnim);
 }
-function kick(){ if (reduced){ scene.slow = false; app.t = app.s; placePacket(); return; } if (!raf){ lastT = 0; raf = requestAnimationFrame(stepAnim); } }
+function kick(){ if (reduced){ scene.slow = false; app.t = app.s; placePacket(); onArrive(); return; } if (!raf){ lastT = 0; raf = requestAnimationFrame(stepAnim); } }
 
 /* ================= sequence view ================= */
 function drawSeq(){
@@ -3229,13 +3941,13 @@ function drawPassportFull(){
   let h = `<div class="stamp ${dead ? 'bad' : ''}">${t('hop').toUpperCase()} ${o.info.j} · ${esc(nd.name.toUpperCase())}<small>${dir.toUpperCase()} · ${why}</small></div><p class="does">${esc(dead ? g.f.title : narration(app.s))}</p>`;
   const sizes = {}; o.pk.regions.forEach(r => { sizes[r.c] = r.e - r.s; });
   let shown = 0;
-  groupsFor(o.st.proto).forEach(gr => {
+  groupsFor(o.st.proto, o.st.v6).forEach(gr => {
     if (app.layer !== 'all' && app.layer !== gr.L) return; shown++;
     h += `<div class="grp"><div class="gh"><span class="lay ${gr.L}">${gr.L}</span>${gr.n}<small>${sizes[gr.k] || ''} bytes</small></div>`;
     gr.f.forEach(k => {
-      const F = FINFO[k], now = o.pk.v[k], was = p ? (p.pk.v[k] === undefined ? '—' : p.pk.v[k]) : '', ch = p && was !== now;
+      const F = FI(k, o), now = o.pk.v[k], was = p ? (p.pk.v[k] === undefined ? '—' : p.pk.v[k]) : '', ch = p && was !== now;
       const cls = ['fr']; if (ch) cls.push(F.der ? 'der' : 'chg'); if (app.sel === k) cls.push('sel');
-      h += `<div class="${cls.join(' ')}" data-k="${k}"><span class="f">${F.l}</span><span class="o">${ch ? esc(was) : ''}</span><span class="n">${esc(now)}</span>
+      h += `<div class="${cls.join(' ')}" data-k="${k}"><span class="f">${F.l}<button class="wbtn ${app.watch === k ? 'on' : ''}" data-w="${k}" title="Watch this field along the whole path">◎</button></span><span class="o">${ch ? esc(was) : ''}</span><span class="n">${esc(now)}</span>
         <div class="note">${esc(F.n)} ${F.eg ? badge('e', 'E.G.') : ''}${ch ? (F.der ? badge('d', t('recomputed')) : badge('', t('rewritten'))) : ''}${ch || app.sel === k ? F.d.map(docChip).join('') : ''}</div></div>`;
     });
     h += '</div>';
@@ -3251,7 +3963,7 @@ function drawPassportFull(){
 const firstSentence = x => { const i = x.search(/[.!?](\s|$)/); return i > 0 ? x.slice(0, i + 1) : x; };
 function changedList(o, p){
   const out = []; if (!p) return out;
-  groupsFor(o.st.proto).forEach(gr => gr.f.forEach(k => { const F = FINFO[k], now = o.pk.v[k], was = p.pk.v[k]; if (was !== undefined && was !== now) out.push({F, was, now, L:gr.L}); }));
+  groupsFor(o.st.proto, o.st.v6).forEach(gr => gr.f.forEach(k => { const F = FI(k, o), now = o.pk.v[k], was = p.pk.v[k]; if (was !== undefined && was !== now) out.push({F, was, now, L:gr.L, k}); }));
   if ((o.pk.v.outer || '') !== (p.pk.v.outer || '')) out.push({F:{l:'Tunnel header', n:'The whole original packet is wrapped inside a new one, or unwrapped again. The network in between only sees the outer addresses.', d:['rfc7348']}, was:p.pk.v.outer || 'none', now:o.pk.v.outer || 'none', L:'L2'});
   return out;
 }
@@ -3261,7 +3973,7 @@ function drawPassport(){
   let h = head + `<div class="gh">${p ? 'What changed here' : 'Where it starts'}</div>`;
   if (!p) h += `<p class="hint">This is the packet exactly as the sender builds it. Step forward to see what each device changes.</p>`;
   else if (!list.length) h += `<p class="hint">Nothing in the headers changed at this step: the device only passed the packet on.</p>`;
-  else h += list.map(c => `<div class="chg-item"><div class="ci-h"><span class="lay ${c.L}">${c.L}</span><b>${esc(c.F.l)}</b><span class="ci-v"><s>${esc(c.was)}</s> → <b>${esc(c.now)}</b></span></div><p>${esc(firstSentence(c.F.n))}</p>${(c.F.d || []).slice(0, 1).map(docChip).join('')}</div>`).join('');
+  else h += list.map(c => `<div class="chg-item"><div class="ci-h"><span class="lay ${c.L}">${c.L}</span><b>${esc(c.F.l)}</b>${c.k ? `<button class="wbtn ${app.watch === c.k ? 'on' : ''}" data-w="${c.k}" title="Watch this field along the whole path">◎</button>` : ''}<span class="ci-v"><s>${esc(c.was)}</s> → <b>${esc(c.now)}</b></span></div><p>${esc(firstSentence(c.F.n))}</p>${(c.F.d || []).slice(0, 1).map(docChip).join('')}</div>`).join('');
   return h + `<div class="moreb"><button class="btn" data-det="1">Show every header field</button><button class="btn" data-bytes>Show packet bytes</button></div>`;
 }
 function drawL7(){
@@ -3298,7 +4010,7 @@ function drawInspector(){
   const tabs = [['passport', t('passport')], ['l7', t('l7')], ['how', t('how')], ['xray', t('xray')], ['whatif', 'What if…'], ['docs', t('docs')]];
   $('#itabs').innerHTML = tabs.map(([k, l]) => `<button data-t="${k}" class="${app.itab === k ? 'on' : ''}">${esc(l)}</button>`).join('');
   const _h = app.itab === 'passport' ? drawPassport() : app.itab === 'l7' ? drawL7() : app.itab === 'how' ? drawHow() : app.itab === 'xray' ? drawXray() : app.itab === 'whatif' ? drawWhatIf() : drawDocsTab();
-  $('#ibody').innerHTML = _h;
+  $('#ibody').innerHTML = (app.itab === 'passport' ? watchBar() : '') + _h; moveInd();
   if (ROLL){ ROLL = false; $$('#ibody .fr.chg .n, #ibody .fr.der .n, #ibody .ci-v b').forEach(e => rollEl(e)); }
 }
 function drawHops(){
@@ -3320,7 +4032,7 @@ function drawBytes(){
   h += `<div class="lbl2">${pk.regions.map(r => `<span style="width:${(r.e - r.s) / tot * 100}%">${esc(r.n)} ${r.e - r.s}</span>`).join('')}</div>`;
   const F = FINFO[app.sel] && pk.rng[app.sel] ? pk.rng[app.sel] : null;
   const names = new Array(tot).fill(''); pk.regions.forEach(r => { for (let i = r.s; i < r.e; i++) names[i] = r.n; });
-  Object.entries(pk.rng).forEach(([k, [a, b]]) => { for (let i = a; i < b; i++) names[i] = (FINFO[k] || {}).l || k; });
+  Object.entries(pk.rng).forEach(([k, [a, b]]) => { for (let i = a; i < b; i++) names[i] = (FI(k, o) || {}).l || k; });
   h += '<div class="hexw">';
   for (let r = 0; r < tot; r += 16){
     h += `<div class="hrow"><span class="hoff">${r.toString(16).padStart(4, '0')}</span><span>`;
@@ -3331,7 +4043,7 @@ function drawBytes(){
     }
     h += `</span><span class="hasc">${esc(asc)}</span></div>`;
   }
-  h += `</div><div class="legend"><span style="color:var(--eth)">Ethernet</span><span style="color:var(--ipc)">IPv4</span><span style="color:var(--l4)">${pk.regions[2].n}</span>${pk.regions[3] ? `<span style="color:var(--pay)">${esc(pk.regions[3].n)}</span>` : ''}<span style="color:var(--accent)">bytes rewritten at this hop</span></div>`;
+  h += `</div><div class="legend"><span style="color:var(--eth)">Ethernet</span><span style="color:var(--ipc)">IPv4 / IPv6</span><span style="color:var(--l4)">${pk.regions[2].n}</span>${pk.regions[3] ? `<span style="color:var(--pay)">${esc(pk.regions[3].n)}</span>` : ''}<span style="color:var(--accent)">bytes rewritten at this hop</span></div>`;
   $('#bytes').innerHTML = h;
 }
 
@@ -3342,14 +4054,14 @@ function drawHeader(){
   $('#nowDots').innerHTML = g.S.nodes.map((_, i) => `<i class="${i <= pos ? 'on' : ''}"></i>`).join('');
   $('#layerSel').innerHTML = ['all', 'L2', 'L3', 'L4', 'L7'].map(l => `<button data-l="${l}" class="${app.layer === l ? 'on' : ''}">${l === 'all' ? t('all') : l}</button>`).join('');
   const keys = Object.keys(SC).filter(k => k !== 'pcap'), done = keys.filter(k => (app.prog[k] || {}).done).length, prog = keys.filter(k => !(app.prog[k] || {}).done && (app.prog[k] || {}).max > 0).length;
-  $('#progPct').textContent = Math.round(done / keys.length * 100) + '%';
+  rollNum($('#progPct'), Math.round(done / keys.length * 100), '%');
   $('#progBar').innerHTML = keys.map(k => `<i class="${(app.prog[k] || {}).done ? 'done' : (app.prog[k] || {}).max > 0 ? 'prog' : ''}"></i>`).join('');
   $('#progTxt').textContent = `${done}/${keys.length} ${t('complete')} · ${prog} ${t('inProgress')}`;
-  $('#viewSel').innerHTML = [['map', t('map')], ['seq', t('sequence')], ['lanes', 'Layers']].map(([k, l]) => `<button data-v="${k}" class="${app.view === k ? 'on' : ''}">${l}</button>`).join('');
+  $('#viewSel').innerHTML = [['map', t('map')], ['seq', t('sequence')], ['lanes', 'Layers'], ['race', 'Race'], ['compare', 'Compare']].map(([k, l]) => `<button data-v="${k}" class="${app.view === k ? 'on' : ''}">${l}</button>`).join('');
   $('#zoomSel').innerHTML = [['fit', t('fit')], ['follow', t('follow')]].map(([k, l]) => `<button data-z="${k}" class="${app.zoom === k ? 'on' : ''}">${l}</button>`).join('');
   $('#detSel').innerHTML = [[0, 'Simple'], [1, 'Detailed']].map(([k, l]) => `<button data-d="${k}" class="${(+app.detail) === k ? 'on' : ''}">${l}</button>`).join('');
   $('#zoomSel').style.visibility = app.view === 'map' ? 'visible' : 'hidden';
-  $('#stage').style.display = app.view === 'map' ? '' : 'none'; $('#seq').style.display = app.view === 'seq' ? 'block' : 'none'; $('#lanes').style.display = app.view === 'lanes' ? 'block' : 'none'; $('#bExplode').style.display = app.view === 'map' ? '' : 'none';
+  $('#stage').style.display = app.view === 'map' ? '' : 'none'; document.querySelector('.stagewrap').style.minHeight = app.view === 'map' ? '' : 'min(640px,calc(100vh - 330px))'; $('#seq').style.display = app.view === 'seq' ? 'block' : 'none'; $('#lanes').style.display = app.view === 'lanes' ? 'block' : 'none'; $('#race').style.display = app.view === 'race' ? 'block' : 'none'; $('#compare').style.display = app.view === 'compare' ? 'block' : 'none'; $('#bTraffic').style.display = $('#bFrag').style.display = $('#bTls').style.display = $('#bDetect').style.display = app.view === 'map' ? '' : 'none'; $('#bExplode').style.display = app.view === 'map' ? '' : 'none';
   $('#mini').style.display = app.view === 'map' && app.zoom === 'follow' ? '' : 'none';
   const sf = $('#selF'); sf.innerHTML = `<option value="none">${t('noFault')}</option>` + g.S.faults.map(f => `<option value="${f.id}">${esc(f.label)}</option>`).join(''); sf.value = app.f;
 }
@@ -3363,7 +4075,7 @@ function drawRail(){
       if (act) h += '<div class="steps">' + s.nodes.map((n, i) => `<button class="rs ${i === cur ? 'on' : ''}" data-n="${i}"><i>${i + 1}</i><b>${esc(n.name)}</b><span>${esc(n.tag)}</span></button>`).join('') + '</div>';
     });
   });
-  h += `<div class="rg">${t('tools')}</div>` + [['why', 'Why is it failing?', 'Symptom → fault, with commands'], ['pcap', 'PCAP viewer', 'Open a capture, decode locally'], ['trace', t('traceTool'), 'Paste output, get annotated hops']].map(([k, n, d]) => `<button class="ri ${app.page === k ? 'act' : ''}" data-page="${k}"><i class="dot"></i><b>${esc(n)}</b><span>${esc(d)}</span></button>`).join('');
+  h += `<div class="rg">${t('tools')}</div>` + [['labs', 'Protocol labs', 'TCP · MAC learning · BGP · load balancing'], ['why', 'Why is it failing?', 'Symptom → fault, with commands'], ['pcap', 'PCAP viewer', 'Open a capture, decode locally'], ['trace', t('traceTool'), 'Paste output, get annotated hops']].map(([k, n, d]) => `<button class="ri ${app.page === k ? 'act' : ''}" data-page="${k}"><i class="dot"></i><b>${esc(n)}</b><span>${esc(d)}</span></button>`).join('');
   $('#rail').innerHTML = h;
 }
 function applyI18n(){
@@ -3376,6 +4088,7 @@ function hashParams(full){
   const mob = matchMedia('(max-width:860px)').matches, dflt = {p:'journey', j:'web', s:'0', f:'none', v:'map', l:'all', i:'passport', z:mob ? 'follow' : 'fit', g:'en', d:'0'},
     cur = {p:app.page, j:app.j, s:String(app.s), f:app.f, v:app.view, l:app.layer, i:app.itab, z:app.zoom, g:app.lang, d:app.detail ? '1' : '0'}, o = new URLSearchParams();
   for (const k in cur) if (full || cur[k] !== dflt[k]) o.set(k, cur[k]);
+  if (app.page === 'labs') o.set('lab', app.lab);
   return o.toString();
 }
 /* the address bar stays clean until the visitor actually does something, and then shows only what differs from the defaults */
@@ -3383,19 +4096,19 @@ function syncHash(){ if (!app.touched) return; const h = hashParams(false); try{
 function shareURL(){ return location.href.split('#')[0] + '#' + hashParams(true); }
 function renderPanels(){
   drawHeader(); drawRail(); drawNarration(); drawFault(); drawInspector(); drawHops(); drawBytes();
-  if (app.view === 'seq') drawSeq(); if (app.view === 'lanes') drawLanes(); if (app.story) drawStory();
+  if (app.view === 'seq') drawSeq(); if (app.view === 'lanes') drawLanes(); if (app.view === 'race') drawRace(); if (app.view === 'compare') drawCompare(); if (app.view !== 'race') raceStop(); if (app.view !== 'compare') cmpStop(); if (app.story) drawStory();
   syncHash();
 }
-const PAGES = {why:'Why is it failing?', pcap:'PCAP viewer', trace:'Traceroute decoder'};
+const PAGES = {why:'Why is it failing?', pcap:'PCAP viewer', trace:'Traceroute decoder', labs:'Protocol labs'};
 function renderAll(animate){
   const pg = app.page, jr = pg === 'journey'; ROLL = !!animate;
   $('#app').classList.toggle('trace', !jr);
   $('#center').hidden = $('#right').hidden = !jr;
-  ['trace', 'why', 'pcap'].forEach(k => { $('#' + k + 'pane').hidden = pg !== k; });
+  ['trace', 'why', 'pcap', 'labs'].forEach(k => { $('#' + k + 'pane').hidden = pg !== k; }); if (pg !== 'labs') labStop();
   applyI18n();
   if (!jr){
     drawHeader(); drawRail(); $('#nowTitle').textContent = PAGES[pg];
-    if (pg === 'why') $('#whypane').innerHTML = drawWhy(); else if (pg === 'pcap') drawPcap(); else drawTrace(app._pg !== 'trace');
+    if (pg === 'why') $('#whypane').innerHTML = drawWhy(); else if (pg === 'labs') drawLabs(); else if (pg === 'pcap') drawPcap(); else drawTrace(app._pg !== 'trace');
     app._pg = pg; syncHash(); return;
   }
   app._pg = pg; renderPanels(); updateMap(animate);
@@ -3404,7 +4117,7 @@ function goto(s){ const g = geom(); app.s = Math.max(0, Math.min(g.count - 1, s)
 function stopPlay(){ app.playing = false; clearTimeout(playTimer); if (app.page === 'journey') drawNarration(); }
 function playTick(){ if (!app.playing) return; const g = geom(); if (app.s >= g.count - 1){ stopPlay(); return; } goto(app.s + 1); playTimer = setTimeout(playTick, app.story ? storyDelay() : 1800 / app.speed); }
 function startPlay(){ ovStop(); const g = geom(); if (app.s >= g.count - 1){ app.s = 0; app.t = 0; } app.playing = true; playTick(); }
-function setJourney(j){ stopPlay(); ovStop(); purgeWi(); devHide(); app.j = j; app.f = 'none'; app.s = 0; app.t = 0; app.sel = null; app.page = 'journey'; CACHE.clear(); drawMap(); markProg(); renderAll(false); }
+function setJourney(j){ const _m = morphSnap(); stopPlay(); ovStop(); dirStop(); purgeWi(); devHide(); app.watch = null; app.j = j; app.f = 'none'; app.s = 0; app.t = 0; app.sel = null; app.page = 'journey'; CACHE.clear(); drawMap(); markProg(); renderAll(false); morphRun(_m); }
 function setFault(f){ stopPlay(); app.f = f; const g = geom(); app.s = f === 'none' ? 0 : Math.min(g.F, app.s); CACHE.clear(); drawMap(); renderAll(false); if (f !== 'none') goto(g.F); }
 
 /* ================= export PNG ================= */
@@ -3502,7 +4215,7 @@ function bind(){
     else if (pg){ stopPlay(); app.page = pg.dataset.page; renderAll(false); closeMenu(); }
   });
   $('#layerSel').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (!b) return; app.layer = b.dataset.l; if (app.layer === 'L7') app.itab = 'l7'; else if (app.itab === 'l7' && app.layer !== 'all') app.itab = 'passport'; if (app.page === 'journey'){ renderPanels(); updateMap(false); } else renderAll(false); });
-  $('#viewSel').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; app.view = b.dataset.v; renderPanels(); if (app.view === 'map') updateMap(false); });
+  $('#viewSel').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; vt(() => { app.view = b.dataset.v; renderPanels(); if (app.view === 'map') updateMap(false); }); });
   $('#zoomSel').addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (!b) return; app.zoom = b.dataset.z; renderPanels(); placePacket(); });
   $('#selF').addEventListener('change', e => setFault(e.target.value));
   $('#itabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; app.itab = b.dataset.t; drawInspector(); syncHash(); });
@@ -3529,12 +4242,12 @@ function bind(){
   $('#detSel').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) setDetail(b.dataset.d === '1'); });
   $('#lang').addEventListener('change', e => { app.lang = e.target.value; try{ localStorage.setItem('hbh-lang', app.lang); }catch(_){} renderAll(false); });
   $('#tin').addEventListener('input', drawTrace);
-  bindPcap(); bindFx(); bindFx2();
+  bindPcap(); bindFx(); bindFx2(); bindFx3(); bindLabs();
   $('#bMenu').addEventListener('click', () => $('#rail').classList.toggle('open'));
   $('#whypane').addEventListener('click', e => {
     const sy = e.target.closest('[data-sym]'), rj = e.target.closest('[data-rj]');
     if (sy){ WHY.sym = sy.dataset.sym || null; $('#whypane').innerHTML = drawWhy(); }
-    else if (rj){ setJourney(rj.dataset.rj); setFault(rj.dataset.rf); closeMenu(); }
+    else if (rj){ setJourney(rj.dataset.rj); setFault(rj.dataset.rf); closeMenu(); setTimeout(detective, 700); }
   });
   document.addEventListener('click', e => { const c = e.target.closest('[data-cmd]'); if (!c) return; try{ navigator.clipboard.writeText(c.dataset.cmd); toast('Copied'); }catch(_){ toast('Copy not available'); } });
   $('#tsample').addEventListener('click', () => { $('#tin').value = SAMPLE_TR; drawTrace(true); });
@@ -3546,6 +4259,7 @@ function bind(){
     else if (e.key === ' '){ e.preventDefault(); if (app.playing) stopPlay(); else startPlay(); }
     else if (e.key.toLowerCase() === 'd'){ setDetail(!app.detail); }
     else if (e.key.toLowerCase() === 'a'){ if (app.fx.amb) ambStop(); else ambStart(); }
+    else if (e.key.toLowerCase() === 't'){ TR.on = !TR.on; trafSync(); }
     else if (e.key.toLowerCase() === 's'){ app.story ? storyOff() : storyOn(); }
     else if (e.key.toLowerCase() === 'e'){ toggleExplode(); }
     else if (e.key.toLowerCase() === 'x'){ app.itab = 'xray'; drawInspector(); }
@@ -3562,14 +4276,15 @@ function bind(){
   if (SC[q.get('j')]) app.j = q.get('j');
   if (I18N[q.get('g')]) app.lang = q.get('g');
   if (SCN().faults.some(f => f.id === q.get('f'))) app.f = q.get('f');
-  if (['map', 'seq', 'lanes'].includes(q.get('v'))) app.view = q.get('v');
+  if (['map', 'seq', 'lanes', 'race', 'compare'].includes(q.get('v'))) app.view = q.get('v');
   if (['all', 'L2', 'L3', 'L4', 'L7'].includes(q.get('l'))) app.layer = q.get('l');
   if (['passport', 'l7', 'how', 'xray', 'whatif', 'docs'].includes(q.get('i'))) app.itab = q.get('i');
   if (['fit', 'follow'].includes(q.get('z'))) app.zoom = q.get('z');
-  if (['trace', 'why', 'pcap'].includes(q.get('p'))) app.page = q.get('p');
+  if (['trace', 'why', 'pcap', 'labs'].includes(q.get('p'))) app.page = q.get('p');
+  if (['tcp', 'mac', 'bgp', 'lb'].includes(q.get('lab'))) app.lab = q.get('lab');
   if (!q.get('z') && matchMedia('(max-width:860px)').matches) app.zoom = 'follow';
   $('#lang').value = app.lang; $('#tin').value = SAMPLE_TR;
-  bind(); drawMap();
+  bind(); drawMap(); introBuild();
   app.s = Math.max(0, Math.min(geom().count - 1, parseInt(q.get('s') || '0', 10) || 0)); app.t = app.s;
   markProg(); renderAll(false);
   if (q.get('j') && !SC[q.get('j')]) toast('That link points to a journey that does not exist. Showing the default one.');

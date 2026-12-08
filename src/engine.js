@@ -7,9 +7,14 @@ const hx4 = n => '0x' + (n >>> 0).toString(16).padStart(4, '0');
 const h2 = n => n.toString(16).padStart(2, '0');
 const macB = s => s.split(':').map(x => parseInt(x, 16));
 const ipB = s => s.split('.').map(Number);
+function ipB6(s){
+  let h = s.split('::'), a = h[0] ? h[0].split(':') : [], b = h.length > 1 && h[1] ? h[1].split(':') : [];
+  const exp = parts => { const o = []; parts.forEach(x => { if (x.includes('.')){ const q = x.split('.').map(Number); o.push((q[0] << 8) | q[1], (q[2] << 8) | q[3]); } else o.push(parseInt(x || '0', 16)); }); return o; };
+  let A = exp(a), B = exp(b); while (A.length + B.length < 8) A.push(0); const w = [...A, ...B].slice(0, 8), out = []; w.forEach(x => out.push(x >> 8, x & 255)); return out;
+}
 const u32 = n => [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255];
 function cksum16(b){ let s = 0; for (let i = 0; i < b.length; i += 2) s += (b[i] << 8) | (b[i + 1] || 0); while (s >>> 16) s = (s & 0xffff) + (s >>> 16); return (~s) & 0xffff; }
-const PN = {tcp:6, udp:17, icmp:1};
+const PN = {tcp:6, udp:17, icmp:1}, PN6 = {tcp:6, udp:17, icmp:58};
 const ICMPN = {0:'Echo reply', 3:'Destination unreachable', 8:'Echo request', 11:'Time exceeded'};
 const LAYERS = {host:['L2','L3','L4','L7'], pod:['L2','L3','L4','L7'], server:['L2','L3','L4','L7'], router:['L2','L3'], switch:['L2'], nat:['L3','L4'], lb:['L3','L4','L7'], tunnel:['L2','L3'], proxy:['L3','L4','L7']};
 function flagsStr(f){ return [[1,'FIN'],[2,'SYN'],[4,'RST'],[8,'PSH'],[16,'ACK']].filter(x => f & x[0]).map(x => x[1]).join(',') || 'none'; }
@@ -62,32 +67,32 @@ function retState(S, f, g, j){
 
 /* ================= real packet bytes with real checksums ================= */
 function buildPacket(st){
-  const proto = st.proto, pay = st.payload || [];
-  const eth = [...macB(st.ethDst), ...macB(st.ethSrc), 0x08, 0x00];
-  const src = ipB(st.ipSrc), dst = ipB(st.ipDst);
+  const proto = st.proto, pay = st.payload || [], v6 = !!st.v6, H = v6 ? 54 : 34;
+  const eth = [...macB(st.ethDst), ...macB(st.ethSrc), v6 ? 0x86 : 0x08, v6 ? 0xdd : 0x00];
+  const src = v6 ? ipB6(st.ipSrc) : ipB(st.ipSrc), dst = v6 ? ipB6(st.ipDst) : ipB(st.ipDst);
   let l4;
   if (proto === 'tcp') l4 = [st.sport >> 8, st.sport & 255, st.dport >> 8, st.dport & 255, ...u32(st.seq), ...u32(st.ack), 0x50, st.flags, 0xfa, 0xf0, 0, 0, 0, 0];
   else if (proto === 'udp'){ const len = 8 + pay.length; l4 = [st.sport >> 8, st.sport & 255, st.dport >> 8, st.dport & 255, len >> 8, len & 255, 0, 0]; }
   else l4 = [st.type, st.code || 0, 0, 0, (st.id || 0) >> 8, (st.id || 0) & 255, (st.seq || 0) >> 8, (st.seq || 0) & 255];
-  const total = 20 + l4.length + pay.length;
-  const ip = [0x45, 0, total >> 8, total & 255, 0x1c, 0x46, 0x40, 0x00, st.ttl, PN[proto], 0, 0, ...src, ...dst];
-  const ic = cksum16(ip); ip[10] = ic >> 8; ip[11] = ic & 255;
   const l4len = l4.length + pay.length;
-  const pseudo = [...src, ...dst, 0, PN[proto], l4len >> 8, l4len & 255];
+  let ip, ic = 0, total;
+  if (v6){ total = 40 + l4len; ip = [0x60, 0, 0, 0, l4len >> 8, l4len & 255, PN6[proto], st.ttl, ...src, ...dst]; }
+  else { total = 20 + l4len; ip = [0x45, 0, total >> 8, total & 255, 0x1c, 0x46, 0x40, 0x00, st.ttl, PN[proto], 0, 0, ...src, ...dst]; ic = cksum16(ip); ip[10] = ic >> 8; ip[11] = ic & 255; }
+  const pseudo = v6 ? [...src, ...dst, 0, 0, l4len >> 8, l4len & 255, 0, 0, 0, PN6[proto]] : [...src, ...dst, 0, PN[proto], l4len >> 8, l4len & 255];
   let ck;
   if (proto === 'tcp'){ ck = cksum16([...pseudo, ...l4, ...pay]); l4[16] = ck >> 8; l4[17] = ck & 255; }
   else if (proto === 'udp'){ ck = cksum16([...pseudo, ...l4, ...pay]) || 0xffff; l4[6] = ck >> 8; l4[7] = ck & 255; }
-  else { ck = cksum16([...l4, ...pay]); l4[2] = ck >> 8; l4[3] = ck & 255; }
+  else { ck = cksum16(v6 ? [...pseudo, ...l4, ...pay] : [...l4, ...pay]); l4[2] = ck >> 8; l4[3] = ck & 255; }
   const bytes = [...eth, ...ip, ...l4, ...pay];
-  const l4n = proto === 'tcp' ? 'TCP' : proto === 'udp' ? 'UDP' : 'ICMP';
-  const regions = [{n:'Ethernet II', s:0, e:14, c:'eth', L:'L2'}, {n:'IPv4', s:14, e:34, c:'ip', L:'L3'}, {n:l4n, s:34, e:34 + l4.length, c:'l4', L:'L4'}];
-  if (pay.length) regions.push({n:st.payName || 'Data', s:34 + l4.length, e:bytes.length, c:'pay', L:'L7'});
-  const rng = {ethDst:[0,6], ethSrc:[6,12], ipSrc:[26,30], ipDst:[30,34], ttl:[22,23], ipCk:[24,26]};
-  const v = {ethDst:st.ethDst, ethSrc:st.ethSrc, ipSrc:st.ipSrc, ipDst:st.ipDst, ttl:String(st.ttl), ipCk:hx4(ic), outer:st.outer || ''};
-  if (proto === 'tcp'){ Object.assign(rng, {sport:[34,36], dport:[36,38], flags:[47,48], tcpCk:[50,52]}); Object.assign(v, {sport:String(st.sport), dport:String(st.dport), flags:flagsStr(st.flags), tcpCk:hx4(ck)}); }
-  else if (proto === 'udp'){ Object.assign(rng, {sport:[34,36], dport:[36,38], udpCk:[40,42]}); Object.assign(v, {sport:String(st.sport), dport:String(st.dport), udpCk:hx4(ck)}); }
-  else { Object.assign(rng, {icmpType:[34,35], icmpCk:[36,38], icmpId:[38,40]}); Object.assign(v, {icmpType:`${st.type} (${ICMPN[st.type] || '?'})`, icmpId:hx4(st.id || 0), icmpCk:hx4(ck)}); }
-  return {bytes, regions, rng, v, ipLen:total, ipCk:ic, l4Ck:ck};
+  const l4n = proto === 'tcp' ? 'TCP' : proto === 'udp' ? 'UDP' : v6 ? 'ICMPv6' : 'ICMP';
+  const regions = [{n:'Ethernet II', s:0, e:14, c:'eth', L:'L2'}, {n:v6 ? 'IPv6' : 'IPv4', s:14, e:H, c:'ip', L:'L3'}, {n:l4n, s:H, e:H + l4.length, c:'l4', L:'L4'}];
+  if (pay.length) regions.push({n:st.payName || 'Data', s:H + l4.length, e:bytes.length, c:'pay', L:'L7'});
+  const rng = v6 ? {ethDst:[0, 6], ethSrc:[6, 12], ipSrc:[22, 38], ipDst:[38, 54], ttl:[21, 22]} : {ethDst:[0, 6], ethSrc:[6, 12], ipSrc:[26, 30], ipDst:[30, 34], ttl:[22, 23], ipCk:[24, 26]};
+  const v = {ethDst:st.ethDst, ethSrc:st.ethSrc, ipSrc:st.ipSrc, ipDst:st.ipDst, ttl:String(st.ttl), outer:st.outer || ''}; if (!v6) v.ipCk = hx4(ic);
+  if (proto === 'tcp'){ Object.assign(rng, {sport:[H, H + 2], dport:[H + 2, H + 4], flags:[H + 13, H + 14], tcpCk:[H + 16, H + 18]}); Object.assign(v, {sport:String(st.sport), dport:String(st.dport), flags:flagsStr(st.flags), tcpCk:hx4(ck)}); }
+  else if (proto === 'udp'){ Object.assign(rng, {sport:[H, H + 2], dport:[H + 2, H + 4], udpCk:[H + 6, H + 8]}); Object.assign(v, {sport:String(st.sport), dport:String(st.dport), udpCk:hx4(ck)}); }
+  else { Object.assign(rng, {icmpType:[H, H + 1], icmpCk:[H + 2, H + 4], icmpId:[H + 4, H + 6]}); Object.assign(v, {icmpType:`${st.type} (${ICMPN[st.type] || '?'})`, icmpId:hx4(st.id || 0), icmpCk:hx4(ck)}); }
+  return {bytes, regions, rng, v, ipLen:total, ipCk:ic, l4Ck:ck, v6};
 }
 
 function view(s){
@@ -99,8 +104,8 @@ function view(s){
   CACHE.set(key, o); return o;
 }
 
-function groupsFor(proto){
-  const gr = [{k:'eth', n:'Ethernet II', L:'L2', f:['ethDst','ethSrc']}, {k:'ip', n:'IPv4', L:'L3', f:['ipSrc','ipDst','ttl','ipCk']}];
+function groupsFor(proto, v6){
+  const gr = [{k:'eth', n:'Ethernet II', L:'L2', f:['ethDst','ethSrc']}, v6 ? {k:'ip', n:'IPv6', L:'L3', f:['ipSrc','ipDst','ttl']} : {k:'ip', n:'IPv4', L:'L3', f:['ipSrc','ipDst','ttl','ipCk']}];
   if (proto === 'tcp') gr.push({k:'l4', n:'TCP', L:'L4', f:['sport','dport','flags','tcpCk']});
   else if (proto === 'udp') gr.push({k:'l4', n:'UDP', L:'L4', f:['sport','dport','udpCk']});
   else gr.push({k:'l4', n:'ICMP', L:'L4', f:['icmpType','icmpId','icmpCk']});
@@ -108,6 +113,8 @@ function groupsFor(proto){
 }
 
 /* ================= text for tables, tags and narration ================= */
+const FINFO6 = {ttl:{l:'Hop limit', n:'IPv6 renamed TTL to hop limit. Same job: each router subtracts 1, and at 0 the packet is dropped and ICMPv6 Time Exceeded is sent.', d:['rfc8200', 'rfc4443']}, ipSrc:{l:'Source IPv6', n:'The sender, as a 128-bit address.', d:['rfc8200']}, ipDst:{l:'Destination IPv6', n:'The destination, as a 128-bit address. 64:ff9b::/96 is the well-known prefix that embeds an IPv4 address for NAT64.', d:['rfc8200', 'rfc6052']}};
+const FI = (k, o) => (o && o.st && o.st.v6 && FINFO6[k]) || FINFO[k];
 function whatText(o){
   const S = o.g.S, st = o.st, d = o.info.dir === 'f' ? 'f' : 'r';
   if (st.proto === 'icmp' && st.type === 11) return 'ICMP Time exceeded (TTL expired in transit)';
@@ -190,6 +197,7 @@ function l7Diff(s){
 
 /* ================= how it was computed (auto + authored) ================= */
 function cksumBlock(o, p){
+  if (o.st.v6) return {t:'No IPv6 header checksum', d:['rfc8200'], c:'IPv4 protected its header with a checksum that every router had to recompute.\nIPv6 dropped it: link layers and the transport checksum already catch errors.\nThe TCP/UDP checksum now covers a pseudo-header with both 128-bit addresses.'};
   const b = o.pk.bytes.slice(14, 34); b[10] = 0; b[11] = 0;
   const words = []; for (let i = 0; i < 20; i += 2) words.push((b[i] << 8) | b[i + 1]);
   const sum = words.reduce((a, c) => a + c, 0); let fold = sum; while (fold >>> 16) fold = (fold & 0xffff) + (fold >>> 16);
@@ -219,7 +227,7 @@ function docsFor(s){
   const o = view(s), nd = o.g.S.nodes[o.info.j], ids = [...(nd.docs || [])];
   if (o.g.f && s >= o.g.F) ids.push(...(o.g.f.d || []));
   ids.push(...(o.g.S.docs || []));
-  groupsFor(o.st.proto).forEach(gr => gr.f.forEach(k => ids.push(...((FINFO[k] || {}).d || []))));
+  groupsFor(o.st.proto, o.st.v6).forEach(gr => gr.f.forEach(k => ids.push(...((FI(k, o) || {}).d || []))));
   return [...new Set(ids)].filter(id => DOCS[id]);
 }
 const docChip = id => { const d = DOCS[id]; return d ? `<a class="doc ${d.k === 'Vendor' ? 'v' : d.k === 'Tool' ? 't' : ''}" href="${d.u}" target="_blank" rel="noopener" title="${esc(d.s || d.k)}"><em>${d.k === 'Standard' ? 'RFC' : d.k}</em>${esc(d.l.replace(/^RFC \d+ · /, ''))} ↗</a>` : ''; };

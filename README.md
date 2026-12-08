@@ -41,3 +41,16 @@ Docs links must come from official sources only (see `DOCS`).
 - **World view**: dot-matrix map with live day/night shading, the packet's path and a time-of-day slider (web, dns, ping, cftun, cdn).
 - Zone atmosphere (FX menu), confetti-free completion bloom.
 - 11 new journeys: QUIC, WireGuard, BGP flap, DoH, DHCP, service mesh, GCP Cloud NAT, GCP external LB, Cloudflare Tunnel, CDN cache, Linux netfilter.
+
+
+## v5 — animation pass
+
+- **Packet character**: squash/stretch by device weight, NAT split-flap, firewall rule scan, shatter-on-drop, retransmit echoes (TCP), TTL countdown + ICMP spark. FX toggle `chr`.
+- **Data in motion**: ambient traffic (`t`), MTU fragmentation (Frag), TLS 1.3 choreography (Handshake on :443), failure detective (why page).
+- **Camera & transitions**: zone wipes, change-link line to the inspector, journey morph, View Transitions where supported.
+- **Teaching**: watch-a-field chips, Race (request vs reply), Compare (web vs QUIC, etc.).
+- **Polish**: motion tokens `--ease-out/--ease-spring/--ease-in`, `--d-fast/med/slow` (140/280/520 ms), number roll, sliding tab underline, intro build, WebM recording (Record).
+- **Protocol labs**: TCP window, MAC learning + ARP, BGP convergence, load balancing. Logic is pure; animation only draws it.
+- **IPv6 / NAT64** journey: header flips 40 B -> 20 B mid-path; v6 pseudo-header checksums verified.
+- Reduced motion: static markers, no fx3 elements, instant labs.
+- Tests: 40 journeys / 796 packets, 0 bad checksums.
