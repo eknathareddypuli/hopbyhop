@@ -1,0 +1,25 @@
+{
+  "name": "Hop by Hop · EknathaLabs",
+  "short_name": "Hop by Hop",
+  "description": "Follow one packet and see every hop. Free, offline-first network explorer.",
+  "id": "./",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0f1a",
+  "theme_color": "#0b0f1a",
+  "categories": ["education", "developer", "utilities"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Challenge mode", "short_name": "Challenge", "url": "./?p=ch&source=shortcut", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Protocol labs", "short_name": "Labs", "url": "./?p=labs&source=shortcut", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Build your own path", "short_name": "Build", "url": "./?p=build&source=shortcut", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Import traceroute or tcpdump", "short_name": "Import", "url": "./?p=import&source=shortcut", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+  ],
+  "share_target": {"action": "./", "method": "GET", "params": {"title": "title", "text": "text", "url": "url"}}
+}

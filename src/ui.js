@@ -398,7 +398,7 @@ function drawRail(){
       if (act) h += '<div class="steps">' + s.nodes.map((n, i) => `<button class="rs ${i === cur ? 'on' : ''}" data-n="${i}"><i>${i + 1}</i><b>${esc(n.name)}</b><span>${esc(n.tag)}</span></button>`).join('') + '</div>';
     });
   });
-  h += `<div class="rg">${t('tools')}</div>` + [['labs', 'Protocol labs', 'TCP · MAC learning · BGP · load balancing'], ['why', 'Why is it failing?', 'Symptom → fault, with commands'], ['pcap', 'PCAP viewer', 'Open a capture, decode locally'], ['trace', t('traceTool'), 'Paste output, get annotated hops']].map(([k, n, d]) => `<button class="ri ${app.page === k ? 'act' : ''}" data-page="${k}"><i class="dot"></i><b>${esc(n)}</b><span>${esc(d)}</span></button>`).join('');
+  h += `<div class="rg">${t('tools')}</div>` + [['ch', 'Challenge mode', 'Find the broken hop, score points'], ['build', 'Build your own path', 'Drag devices, run a packet, share by link'], ['import', 'Import real data', 'traceroute, mtr, tcpdump or firewall config'], ['live', 'Live network', 'Pull the cable, many flows, time-scrub'], ['labs', 'Protocol labs', 'TCP · MAC · BGP · LB · DNS · TLS · OSPF · CIDR · QoS'], ['why', 'Why is it failing?', 'Symptom → fault, with commands'], ['pcap', 'PCAP viewer', 'Open a capture, decode locally'], ['trace', t('traceTool'), 'Paste output, get annotated hops']].map(([k, n, d]) => `<button class="ri ${app.page === k ? 'act' : ''}" data-page="${k}"><i class="dot"></i><b>${esc(n)}</b><span>${esc(d)}</span></button>`).join('');
   $('#rail').innerHTML = h;
 }
 function applyI18n(){
@@ -422,16 +422,16 @@ function renderPanels(){
   if (app.view === 'seq') drawSeq(); if (app.view === 'lanes') drawLanes(); if (app.view === 'race') drawRace(); if (app.view === 'compare') drawCompare(); if (app.view !== 'race') raceStop(); if (app.view !== 'compare') cmpStop(); if (app.story) drawStory();
   syncHash();
 }
-const PAGES = {why:'Why is it failing?', pcap:'PCAP viewer', trace:'Traceroute decoder', labs:'Protocol labs'};
+const PAGES = {why:'Why is it failing?', pcap:'PCAP viewer', trace:'Traceroute decoder', labs:'Protocol labs', ch:'Challenge mode', build:'Build your own path', import:'Import real data', live:'Live network'};
 function renderAll(animate){
   const pg = app.page, jr = pg === 'journey'; ROLL = !!animate;
   $('#app').classList.toggle('trace', !jr);
   $('#center').hidden = $('#right').hidden = !jr;
-  ['trace', 'why', 'pcap', 'labs'].forEach(k => { $('#' + k + 'pane').hidden = pg !== k; }); if (pg !== 'labs') labStop();
+  ['trace', 'why', 'pcap', 'labs', 'ch', 'build', 'import', 'live'].forEach(k => { $('#' + k + 'pane').hidden = pg !== k; }); if (pg !== 'labs') labStop(); if (pg !== 'live') lvStop();
   applyI18n();
   if (!jr){
     drawHeader(); drawRail(); $('#nowTitle').textContent = PAGES[pg];
-    if (pg === 'why') $('#whypane').innerHTML = drawWhy(); else if (pg === 'labs') drawLabs(); else if (pg === 'pcap') drawPcap(); else drawTrace(app._pg !== 'trace');
+    if (pg === 'why') $('#whypane').innerHTML = drawWhy(); else if (pg === 'labs') drawLabs(); else if (pg === 'ch') drawChallenge(); else if (pg === 'build') drawBuilder(); else if (pg === 'import') drawImport(); else if (pg === 'live') drawLive(); else if (pg === 'pcap') drawPcap(); else drawTrace(app._pg !== 'trace');
     app._pg = pg; syncHash(); return;
   }
   app._pg = pg; renderPanels(); updateMap(animate);
@@ -565,7 +565,7 @@ function bind(){
   $('#detSel').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) setDetail(b.dataset.d === '1'); });
   $('#lang').addEventListener('change', e => { app.lang = e.target.value; try{ localStorage.setItem('hbh-lang', app.lang); }catch(_){} renderAll(false); });
   $('#tin').addEventListener('input', drawTrace);
-  bindPcap(); bindFx(); bindFx2(); bindFx3(); bindLabs();
+  bindPcap(); bindFx(); bindFx2(); bindFx3(); bindFx4(); bindLabs(); bindCh(); bindCustom(); bindPwa(); bindMobile();
   $('#bMenu').addEventListener('click', () => $('#rail').classList.toggle('open'));
   $('#whypane').addEventListener('click', e => {
     const sy = e.target.closest('[data-sym]'), rj = e.target.closest('[data-rj]');
@@ -591,11 +591,12 @@ function bind(){
 
 /* ================= boot ================= */
 (function init(){
-  const q = new URLSearchParams(location.hash.slice(1));
+  const q = new URLSearchParams(location.hash.slice(1)); new URLSearchParams(location.search).forEach((v, k) => { if (!q.has(k)) q.set(k, v); });
   try{ const st = localStorage.getItem('hbh-theme'); app.theme = THEMES.includes(st) ? st : matchMedia('(prefers-contrast: more)').matches ? 'hc' : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; app.lang = localStorage.getItem('hbh-lang') || 'en'; app.detail = localStorage.getItem('hbh-detail') === '1'; }catch(_){}
   if (q.get('d')) app.detail = q.get('d') === '1';
   setTheme(app.theme); applyDetail(); loadFx();
   loadProg();
+  if (q.get('b')) customFromHash(q.get('b'));
   if (SC[q.get('j')]) app.j = q.get('j');
   if (I18N[q.get('g')]) app.lang = q.get('g');
   if (SCN().faults.some(f => f.id === q.get('f'))) app.f = q.get('f');
@@ -603,8 +604,8 @@ function bind(){
   if (['all', 'L2', 'L3', 'L4', 'L7'].includes(q.get('l'))) app.layer = q.get('l');
   if (['passport', 'l7', 'how', 'xray', 'whatif', 'docs'].includes(q.get('i'))) app.itab = q.get('i');
   if (['fit', 'follow'].includes(q.get('z'))) app.zoom = q.get('z');
-  if (['trace', 'why', 'pcap', 'labs'].includes(q.get('p'))) app.page = q.get('p');
-  if (['tcp', 'mac', 'bgp', 'lb'].includes(q.get('lab'))) app.lab = q.get('lab');
+  if (['trace', 'why', 'pcap', 'labs', 'ch', 'build', 'import', 'live'].includes(q.get('p'))) app.page = q.get('p');
+  if (LABS.some(l => l[0] === q.get('lab'))) app.lab = q.get('lab');
   if (!q.get('z') && matchMedia('(max-width:860px)').matches) app.zoom = 'follow';
   $('#lang').value = app.lang; $('#tin').value = SAMPLE_TR;
   bind(); drawMap(); introBuild();

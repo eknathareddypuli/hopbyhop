@@ -87,6 +87,7 @@ function dropFx(k, g){
 }
 function onArrive(){
   if (app.page !== 'journey' || !scene) return;
+  arriveSfx();
   if (chrOn()){ const g = geom(), pos = nodePos(app.s, g); pktSettle(g, pos); if (g.f && app.s === g.F) dropFx(pos, g); else reactAt(pos, g); }
   changeLink();
 }
@@ -335,27 +336,7 @@ function svgFrame(w, h){
   c.setAttribute('xmlns', NS); c.setAttribute('width', w); c.setAttribute('height', h); c.removeAttribute('style');
   return new XMLSerializer().serializeToString(c);
 }
-async function recordJourney(){
-  if (app.page !== 'journey' || app.view !== 'map'){ toast('Switch to the Map view to record'); return; }
-  if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream){ toast('Recording is not supported in this browser'); return; }
-  const btn = $('#bRec'); if (btn.classList.contains('on')) return; btn.classList.add('on'); btn.textContent = 'Recording…';
-  const W = 960, H = 540, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d'), stream = cv.captureStream(12), chunks = [];
-  const mime = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find(m => MediaRecorder.isTypeSupported(m)); const rec = new MediaRecorder(stream, mime ? {mimeType:mime} : {});
-  rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
-  const bg = getComputedStyle(document.documentElement).getPropertyValue('--panel').trim() || '#151a29', fin = new Promise(r => { rec.onstop = r; });
-  stopPlay(); ovStop(); const wasZoom = app.zoom; app.zoom = 'fit'; app.s = 0; app.t = 0; renderAll(false); rec.start(); startPlay();
-  let frames = 0, alive = true; const T0 = performance.now();
-  while (alive && performance.now() - T0 < 90000){
-    const img = new Image(); const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgFrame(W, H));
-    await new Promise(r => { img.onload = r; img.onerror = r; img.src = url; });
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H); ctx.drawImage(img, 0, 0, W, H); frames++;
-    ctx.fillStyle = 'rgba(128,128,128,.7)'; ctx.font = '12px sans-serif'; ctx.fillText('hopbyhop.eknathalabs.com', 12, H - 12);
-    await new Promise(r => setTimeout(r, 60)); alive = app.playing || app.t !== app.s;
-  }
-  await new Promise(r => setTimeout(r, 400)); rec.stop(); await fin; app.zoom = wasZoom; renderAll(false);
-  const blob = new Blob(chunks, {type:'video/webm'}), a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `hopbyhop-${app.j}.webm`; document.body.appendChild(a); a.click(); setTimeout(() => { a.remove(); URL.revokeObjectURL(a.href); }, 1500);
-  btn.classList.remove('on'); btn.textContent = 'Record'; REC.last = {size:blob.size, frames}; toast('Saved ' + a.download);
-}
+function recordJourney(){ return recordMedia('webm', false); }
 const REC = {last:null};
 
 function bindFx3(){

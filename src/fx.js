@@ -1,6 +1,6 @@
 "use strict";
 /* ================= fx.js: motion, sound, tour, overlays, empty states ================= */
-const FXD = {lat:1, q:1, cam:1, atm:1, chr:1, snd:0, amb:0};
+const FXD = {lat:1, q:1, cam:1, atm:1, chr:1, rib:1, vol:0.7, snd:0, amb:0};
 function loadFx(){ app.fx = Object.assign({}, FXD); try{ Object.assign(app.fx, JSON.parse(localStorage.getItem('hbh-fx') || '{}')); }catch(_){} app.fx.amb = 0; }
 function saveFx(){ try{ const o = Object.assign({}, app.fx); delete o.amb; localStorage.setItem('hbh-fx', JSON.stringify(o)); }catch(_){} }
 function fxUI(){ $$('#fxPop [data-fx]').forEach(c => { c.checked = !!app.fx[c.dataset.fx]; }); }
@@ -9,21 +9,38 @@ function fxUI(){ $$('#fxPop [data-fx]').forEach(c => { c.checked = !!app.fx[c.da
 let AC = null;
 function sfx(k, a){
   if (!app.fx.snd) return;
+  const vol = app.fx.vol == null ? 0.7 : app.fx.vol; if (vol <= 0) return;
   try{ AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); }catch(_){ return; }
-  const t0 = AC.currentTime;
+  const t0 = AC.currentTime, VV = vol * 1.4;
   const tone = (f, d, ty = 'sine', v = 0.045, dl = 0, f2) => {
     const o = AC.createOscillator(), g = AC.createGain(); o.type = ty; o.frequency.setValueAtTime(f, t0 + dl);
     if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + dl + d);
-    g.gain.setValueAtTime(0.0001, t0 + dl); g.gain.exponentialRampToValueAtTime(v, t0 + dl + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dl + d);
+    g.gain.setValueAtTime(0.0001, t0 + dl); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, v * VV), t0 + dl + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dl + d);
     o.connect(g); g.connect(AC.destination); o.start(t0 + dl); o.stop(t0 + dl + d + 0.03);
+  };
+  const noise = (d, f0, f1, v = 0.05, dl = 0) => {
+    const n = Math.max(1, Math.floor(AC.sampleRate * d)), buf = AC.createBuffer(1, n, AC.sampleRate), ch = buf.getChannelData(0); for (let i = 0; i < n; i++) ch[i] = Math.random() * 2 - 1;
+    const src = AC.createBufferSource(), bp = AC.createBiquadFilter(), g = AC.createGain(); src.buffer = buf; bp.type = 'bandpass'; bp.Q.value = 2.2; bp.frequency.setValueAtTime(f0, t0 + dl); bp.frequency.exponentialRampToValueAtTime(f1, t0 + dl + d);
+    g.gain.setValueAtTime(0.0001, t0 + dl); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, v * VV), t0 + dl + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dl + d);
+    src.connect(bp); bp.connect(g); g.connect(AC.destination); src.start(t0 + dl); src.stop(t0 + dl + d + 0.03);
   };
   if (k === 'tick') tone(a || 720, 0.06);
   else if (k === 'rewrite'){ tone(520, 0.09, 'triangle', 0.05); tone(780, 0.13, 'triangle', 0.05, 0.08); }
-  else if (k === 'drop'){ tone(190, 0.38, 'sawtooth', 0.05, 0, 55); tone(62, 0.4, 'sine', 0.14); }
+  else if (k === 'drop'){ tone(190, 0.38, 'sawtooth', 0.05, 0, 55); tone(62, 0.4, 'sine', 0.14); noise(0.22, 2400, 500, 0.05); }
   else if (k === 'done') [523, 659, 784].forEach((f, i) => tone(f, 0.28, 'sine', 0.05, i * 0.09));
   else if (k === 'syn') tone(440, 0.12);
   else if (k === 'synack') tone(587, 0.12);
   else if (k === 'ack') tone(740, 0.14);
+  else if (k === 'd:router'){ tone(640, 0.05, 'square', 0.02); tone(480, 0.06, 'square', 0.02, 0.07); }
+  else if (k === 'd:nat'){ tone(1200, 0.03, 'square', 0.03); tone(900, 0.04, 'square', 0.03, 0.06); tone(1500, 0.03, 'square', 0.025, 0.12); }
+  else if (k === 'd:gate'){ tone(96, 0.22, 'sine', 0.1); noise(0.12, 900, 300, 0.03); }
+  else if (k === 'd:lb'){ tone(420, 0.09, 'triangle', 0.045, 0, 840); tone(840, 0.09, 'triangle', 0.035, 0.09); }
+  else if (k === 'd:tunnel') noise(0.34, 260, 2600, 0.05);
+  else if (k === 'd:end'){ tone(392, 0.16, 'sine', 0.04); tone(523, 0.2, 'sine', 0.035, 0.08); }
+}
+function arriveSfx(){
+  if (!app.fx.snd || !scene) return; const g = geom(); if (g.f && app.s === g.F) return; const nd = g.S.nodes[nodePos(app.s, g)]; if (!nd) return;
+  sfx(nd.nat ? 'd:nat' : isGate(nd) ? 'd:gate' : nd.type === 'tunnel' ? 'd:tunnel' : nd.type === 'lb' || nd.type === 'proxy' ? 'd:lb' : ['router', 'switch'].includes(nd.type) ? 'd:router' : 'd:end');
 }
 
 /* ---------- latency physics ---------- */

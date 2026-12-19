@@ -54,3 +54,36 @@ Docs links must come from official sources only (see `DOCS`).
 - **IPv6 / NAT64** journey: header flips 40 B -> 20 B mid-path; v6 pseudo-header checksums verified.
 - Reduced motion: static markers, no fx3 elements, instant labs.
 - Tests: 40 journeys / 796 packets, 0 bad checksums.
+
+
+## v6
+
+- **Header ribbon** (FX > Header ribbon): the packet as proportional byte segments under the map; segments rewritten at the current hop flash and name the fields.
+- **Present** (cinematic mode): hands-free story with title card, letterbox, spotlight on the active device, optional browser voice-over and a Tour toggle that rolls into the next journey. Esc exits.
+- **Sound**: per-device cues (router tick, NAT clack, firewall thud, LB blip, tunnel whoosh), volume slider, off by default.
+- **Export**: Record (WebM), GIF (560x315, 3-3-2 palette, own LZW encoder) and 9:16 (540x960 WebM with title and caption).
+- **New journeys**: VLAN trunk + inter-VLAN routing, MPLS L3VPN label swap, anycast DNS, VXLAN EVPN leaf-spine (44 total).
+- **New labs**: DNS resolution walk, TLS certificate validation, OSPF shortest path, CIDR/subnet calculator, QoS queues (FIFO vs priority vs WFQ).
+- **Challenge mode**: five faulted journeys per game, pick the broken hop then the cause, hints cost points, daily seeded game, best score saved locally.
+- Tests: 44 journeys / 868 packets with valid checksums; feature, reduced-motion, lab-logic and challenge suites.
+
+
+## v7
+
+- **PWA**: install button, offline cache (versioned by a hash of `index.html`), update toast, offline badge, app shortcuts (challenge, labs, build, import) and a share target (`?text=` opens Import). Deploy `index.html`, `sw.js`, `manifest.webmanifest` and `icons/` together. `index.html` still works alone from `file://`, without the service worker.
+- **Build your own path**: add, drag and edit devices (host, switch, router, firewall, NAT, load balancer, proxy, tunnel, server), pick TCP/UDP/ICMP and a port, optionally add a drop or MTU fault, run it as a real journey. Share by link (`#b=`) or save on this device.
+- **Import real data**: paste `traceroute`, `tracert`, `mtr -r` (replay as a journey, with an automatic "goes silent" fault) or `tcpdump -nn` (flow table, sequence diagram, SYN retransmit, RST, zero-window and retransmit flags). Parsed locally.
+- **8 new journeys**: BGP hijack/leak, DNSSEC, SD-WAN, GRE, CGNAT pool exhaustion, HTTP/2 head-of-line blocking, WebSocket, 5G GTP-U (52 total).
+- **6 new labs**: spanning tree, DHCP lease, ARP poisoning, loss recovery (SACK), bufferbloat (tail drop vs CoDel), loss vs throughput (Mathis).
+- Tests: 52 journeys / 988 packets with valid checksums; lab-logic, builder, import and PWA (offline, update, shortcuts) suites.
+
+
+## v8
+
+- **Config to journey** (Import): paste `iptables-save`, `nft list ruleset` or a Kubernetes NetworkPolicy. Set a test packet (or pod labels), see the verdict, the rule that decided it and every rule checked in order, then replay it as a journey with a fault at the firewall. Not modelled: NAT tables, interfaces, IPv6, named ports, nft sets by name.
+- **Live network**: twelve (up to 48) flows over an ECMP network. Click a link to pull its cable at the current moment; failure detection (BFD / OSPF fast hello / OSPF default) decides how long traffic is black-holed; then the survivor's queue fills. Drag the timeline to rewind; Packet, Router and Server perspectives show the state at that instant.
+- **Packet microscope** (lab): serialisation, propagation and bits in flight for a link, drawn to scale. **Cloud egress cost** (lab): NAT, cross-AZ and internet egress with editable list prices.
+- **Paths from my real network**: Import > "Use as my internet path" saves your traceroute on this device; the builder gets a "My internet" device that expands to your real hops. Share links carry only the device kind, never your hops.
+- **6 new journeys** (58 total): QUIC/HTTP3 (UDP block, MTU, NAT idle), Wi-Fi join, email (port 25, SPF, DMARC), CDN cache, mesh mTLS (authz, expired cert), LEO satellite.
+- **Mobile-first**: bottom navigation, compact header with a "..." panel, swipe the map to step, scrollable control chips and diagrams, 40+ px touch targets, safe-area insets.
+- Tests: 58 journeys / 1091 packets with valid checksums; plus lab, live, firewall-config, builder, import, PWA and mobile suites.
