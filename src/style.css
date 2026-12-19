@@ -861,3 +861,5 @@ body.cb .lv1::before{content:"● "}body.cb .lv2::before{content:"◆ "}body.cb 
 }
 
 @media(max-width:860px){header.top{position:relative;z-index:90}}
+
+.caution{margin:6px 0 0;padding:8px 10px;border-left:3px solid var(--chg);background:var(--panel2);border-radius:4px;font-size:13px;color:var(--text);line-height:1.45}.caution b{color:var(--chg-t)}

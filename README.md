@@ -113,3 +113,4 @@ Docs links must come from official sources only (see `DOCS`).
 ### v9.1
 - **Tools** (Challenge, Build, Import, Live, Labs, Why is it failing?, PCAP, Traceroute) moved from the bottom of the journey rail to a dropdown at the top right of the header; on phones it opens as a full-width sheet with 48 px rows. The active page is highlighted.
 - The old header "Tools" menu (TLS, Fragment, Traffic, ...) is now called **Probes**.
+- Removed the "Source on GitHub" link from the footer. Added caution notes (Import, Build, Why is it failing?, PCAP viewer, SYN-flood and DNS-poisoning labs, footer).

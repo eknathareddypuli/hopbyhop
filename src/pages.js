@@ -7,7 +7,7 @@ function cmdBlock(cmds){
 }
 function drawWhy(){
   const sy = WHY.sym;
-  let h = `<h2>Why is my request failing?</h2><p class="hint">Pick what you see. Each match is a fault you can replay hop by hop, with the real commands that confirm it. With nothing selected this is the full fault library.</p><div class="symrow">`
+  let h = `<h2>Why is my request failing?</h2><p class="hint">Pick what you see. Each match is a fault you can replay hop by hop, with the real commands that confirm it. With nothing selected this is the full fault library.</p><p class="caution"><b>Caution:</b> Commands shown here are for diagnosis. Run them only on systems you own or are authorised to test, and avoid active scans or heavy tests on production or on other people\'s networks.</p><div class="symrow">`
     + SYMPTOMS.map(s => `<button class="sym ${sy === s.id ? 'on' : ''}" data-sym="${s.id}">${esc(s.t)}</button>`).join('')
     + `<button class="sym ${!sy ? 'on' : ''}" data-sym="">All faults</button></div>`;
   if (sy) h += `<p class="symhint">${esc(SYMPTOMS.find(x => x.id === sy).h)}</p>`;

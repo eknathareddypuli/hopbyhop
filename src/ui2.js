@@ -1,6 +1,6 @@
 "use strict";
 /* ================= ui2.js (v9): home, command palette, header popovers, lab grid, footer, shortcuts ================= */
-const HBH_VERSION = '9.0', REPO_URL = 'https://github.com/eknatha/hopbyhop';
+const HBH_VERSION = '9.0';
 const lsGet = (k, d) => { try{ const v = localStorage.getItem(k); return v === null ? d : v; }catch(_){ return d; } };
 const lsSet = (k, v) => { try{ localStorage.setItem(k, v); }catch(_){} };
 const railOrder = () => { const gs = [...new Set(Object.values(SC).map(s => s.group))]; return gs.flatMap(g => Object.keys(SC).filter(k => SC[k].group === g)); };
@@ -126,7 +126,7 @@ function labGridPaint(){ const g = $('#labgrid'); if (!g) return; const r = labG
 function drawFooter(){
   const f = document.querySelector('footer.foot'); if (!f) return;
   const sw = ('serviceWorker' in navigator && navigator.serviceWorker.controller) ? 'Works offline: cached on this device' : (location.protocol === 'file:' ? 'Works offline: this is a single file' : 'Works offline once cached');
-  f.innerHTML = `<div class="fmeta"><b>Hop by Hop ${HBH_VERSION}</b><span>${sw}</span><span>Nothing is uploaded</span><span>No cookies or analytics</span><a href="${REPO_URL}" target="_blank" rel="noopener">Source on GitHub</a><span>EknathaLabs</span></div><div class="fnote">Only your theme, language, progress and settings are saved on this device. Journeys are simplified teaching models: real devices vary.</div>`;
+  f.innerHTML = `<div class="fmeta"><b>Hop by Hop ${HBH_VERSION}</b><span>${sw}</span><span>Nothing is uploaded</span><span>No cookies or analytics</span><span>EknathaLabs</span></div><div class="fnote">Only your theme, language, progress and settings are saved on this device. Journeys and labs are simplified teaching models: real devices, vendors and networks vary. Verify against your own environment, and never test attacks, scans or failures on networks you do not own or have permission to test.</div>`;
 }
 
 function bindUi2(){

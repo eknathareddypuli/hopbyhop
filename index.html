@@ -873,6 +873,8 @@ body.cb .lv1::before{content:"● "}body.cb .lv2::before{content:"◆ "}body.cb 
 }
 
 @media(max-width:860px){header.top{position:relative;z-index:90}}
+
+.caution{margin:6px 0 0;padding:8px 10px;border-left:3px solid var(--chg);background:var(--panel2);border-radius:4px;font-size:13px;color:var(--text);line-height:1.45}.caution b{color:var(--chg-t)}
 </style>
 </head>
 <body>
@@ -963,6 +965,7 @@ body.cb .lv1::before{content:"● "}body.cb .lv2::before{content:"◆ "}body.cb 
   <section class="tracepane" id="pcappane" hidden>
     <h2>PCAP viewer</h2>
     <p class="hint">Open one or more .pcap / .pcapng captures (Ethernet, up to 25 MB each). Load the same traffic captured at several points on the path to replay one packet as a journey. Decoding, checksum checks and the ladder diagram all run in your browser: the file is never uploaded.</p>
+    <p class="caution"><b>Caution:</b> captures can hold passwords, cookies and personal data in clear text. Open only captures you are allowed to analyse, and redact before sharing.</p>
     <div class="drop" id="pdrop"><label class="btn pri" for="pfile">Choose a capture</label><input type="file" id="pfile" accept=".pcap,.pcapng,.cap" multiple hidden><span>or drop one or more here</span><button class="btn" id="psample">Sample: one capture</button><button class="btn" id="psample6">Sample: 6 capture points</button><button class="btn" id="pclear">Clear</button></div>
     <div id="pcaps"></div>
     <div class="tiles" id="ptiles"></div>
@@ -2995,7 +2998,7 @@ function cmdBlock(cmds){
 }
 function drawWhy(){
   const sy = WHY.sym;
-  let h = `<h2>Why is my request failing?</h2><p class="hint">Pick what you see. Each match is a fault you can replay hop by hop, with the real commands that confirm it. With nothing selected this is the full fault library.</p><div class="symrow">`
+  let h = `<h2>Why is my request failing?</h2><p class="hint">Pick what you see. Each match is a fault you can replay hop by hop, with the real commands that confirm it. With nothing selected this is the full fault library.</p><p class="caution"><b>Caution:</b> Commands shown here are for diagnosis. Run them only on systems you own or are authorised to test, and avoid active scans or heavy tests on production or on other people\'s networks.</p><div class="symrow">`
     + SYMPTOMS.map(s => `<button class="sym ${sy === s.id ? 'on' : ''}" data-sym="${s.id}">${esc(s.t)}</button>`).join('')
     + `<button class="sym ${!sy ? 'on' : ''}" data-sym="">All faults</button></div>`;
   if (sy) h += `<p class="symhint">${esc(SYMPTOMS.find(x => x.id === sy).h)}</p>`;
@@ -5253,7 +5256,7 @@ function labMacmob(){
   view:r => `<ol class="labsteps">${r.events.map(e => `<li><b>${e[0]}</b> ${esc2(e[1])}</li>`).join('')}</ol><p>Estimated blackhole: <b>~${r.blackholeMs} ms</b>. ${esc2(r.note)}</p>`}); }
 function labDdos(){
   labForm({ctl:[{id:'rate', label:'Attack SYN rate', min:100, max:200000, step:100, val:20000, unit:'/s'}, {id:'backlog', label:'Backlog', min:128, max:65536, step:128, val:4096, unit:'entries'}, {id:'timeout', label:'Half-open timeout', min:1, max:63, val:30, unit:'s'}, {id:'limit', label:'Rate limit (0 = off)', min:0, max:50000, step:500, val:0, unit:'/s'}, {id:'cookies', label:'SYN cookies', chk:true, val:false}],
-  calc:v => synFlood(v), note:'Without cookies each SYN reserves a half-open entry until it times out; when the backlog fills, real clients are refused. Cookies encode the state in the sequence number and keep none. Amplification works differently: a small spoofed request makes a service send a much larger reply to the victim.',
+  calc:v => synFlood(v), note:'Caution: this is a model only. Never flood or test a network you do not own or have written permission to test. Without cookies each SYN reserves a half-open entry until it times out; when the backlog fills, real clients are refused. Cookies encode the state in the sequence number and keep none. Amplification works differently: a small spoofed request makes a service send a much larger reply to the victim.',
   view:r => `<p>Half-open entries: <b>${Math.round(r.halfOpen)}</b> · backlog ${r.full ? '<b style="color:var(--bad,#e5484d)">FULL</b>' : 'has room'} · real clients succeed: <b>${Math.round(r.legitOk * 100)}%</b></p><p class="hint">${esc2(r.cpuNote)}</p><table class="labtbl"><tr><th>Amplification vector</th><th>Request</th><th>Reply</th><th>Factor</th></tr>${AMP.map(a => `<tr><td>${a[0]}</td><td>${a[1]} B</td><td>${a[2]} B</td><td>×${(a[2] / a[1]).toFixed(1)}</td></tr>`).join('')}</table><p class="hint">Example sizes are typical, not exact. Defence: BCP 38 source address validation, response rate limiting, disabling open services.</p>`}); }
 function labScan(){
   labForm({ctl:[{id:'type', label:'Scan type', val:'syn', opts:[['syn', 'SYN (half-open)'], ['connect', 'TCP connect'], ['udp', 'UDP']]}, {id:'state', label:'Target port is', val:'open', opts:[['open', 'open'], ['closed', 'closed'], ['filtered', 'filtered by a firewall']]}],
@@ -5261,7 +5264,7 @@ function labScan(){
   view:r => `<table class="labtbl"><tr><th>Target answers</th><td>${esc2(r[0])}</td></tr><tr><th>Scanner reports</th><td><b>${esc2(r[1])}</b></td></tr><tr><th>Why</th><td>${esc2(r[2])}</td></tr></table>`}); }
 function labDnsatk(){
   labForm({ctl:[{id:'ports', label:'Source ports used', min:1, max:64000, step:1, val:1}, {id:'pps', label:'Forged replies per second', min:1000, max:100000, step:1000, val:20000}, {id:'window', label:'Race window', min:0.01, max:0.5, step:0.01, val:0.05, unit:'s'}, {id:'races', label:'Attempts (cache misses forced)', min:1, max:100000, step:1, val:5000}],
-  calc:v => poisonP(v), note:'An off-path attacker must guess the 16-bit transaction ID and, if ports are randomised, the source port too. The answer must arrive before the real one. Randomising the port multiplies the work by about 60,000. DNSSEC and DNS cookies close the hole properly.',
+  calc:v => poisonP(v), note:'Caution: a probability model for learning, not a how-to. Do not attempt poisoning against resolvers you do not operate. An off-path attacker must guess the 16-bit transaction ID and, if ports are randomised, the source port too. The answer must arrive before the real one. Randomising the port multiplies the work by about 60,000. DNSSEC and DNS cookies close the hole properly.',
   view:r => `<table class="labtbl"><tr><th>Guess space</th><td>${r.space.toLocaleString('en-US')} (${r.bits.toFixed(1)} bits)</td></tr><tr><th>Forged replies in the window</th><td>${r.tries.toLocaleString('en-US')}</td></tr><tr><th>Success per race</th><td>${(r.perRace * 100).toFixed(4)}%</td></tr><tr><th>Cumulative success</th><td><b>${(r.cum * 100).toFixed(1)}%</b></td></tr></table>`}); }
 function labIce(){
   const N = [['open', 'Public IP / open'], ['cone', 'Full-cone NAT'], ['restricted', 'Port-restricted NAT'], ['symmetric', 'Symmetric NAT'], ['blocked', 'UDP blocked']];
@@ -5354,7 +5357,7 @@ let CDRAG = -1;
 function drawBuilder(){
   if (!CB.nodes.length) Object.assign(CB, CDEFAULT());
   const P = $('#buildpane'), r = customBuild(CB), saved = cSaved();
-  P.innerHTML = `<h2>Build your own path</h2><p class="hint">Add devices, drag to reorder, edit names and addresses, then run one packet through your design. Nothing leaves your browser; the share link contains the whole design.</p>
+  P.innerHTML = `<h2>Build your own path</h2><p class="hint">Add devices, drag to reorder, edit names and addresses, then run one packet through your design. Nothing leaves your browser; the share link contains the whole design.</p><p class="caution"><b>Caution:</b> A share link carries your whole design in the URL. Do not put real hostnames, addresses or secrets in it if you will post it.</p>
   <div class="cpal">${Object.entries(CKINDS).filter(([k]) => k !== 'mynet' || mynetLoad()).map(([k, v]) => `<button class="btn" data-ca="${k}" title="${esc(v.d)}">+ ${v.n}${k === 'mynet' ? ' (' + mynetLoad().hops.length + ' hops)' : ''}</button>`).join('')}</div>
   <div class="clist" id="clist">${CB.nodes.map((n, i) => `<div class="crow" draggable="true" data-ci="${i}"><span class="cgrip" aria-hidden="true">⋮⋮</span><span class="chip pub">${CKINDS[n.k].n}</span><input data-cf="name" value="${esc(n.name)}" aria-label="Name" maxlength="40"><input data-cf="ip" value="${esc(n.ip)}" aria-label="IPv4 address" class="mono ${ipOk(n.ip) ? '' : 'bad'}" maxlength="15"><input data-cf="zone" value="${esc(n.zone)}" aria-label="Zone" maxlength="30"><button class="btn" data-cm="-1" aria-label="Move up" ${i ? '' : 'disabled'}>↑</button><button class="btn" data-cm="1" aria-label="Move down" ${i < CB.nodes.length - 1 ? '' : 'disabled'}>↓</button><button class="btn" data-cx="1" aria-label="Remove">✕</button></div>`).join('')}</div>
   <div class="cset"><label>Name <input id="cName" value="${esc(CB.name)}" maxlength="40"></label><label>Protocol <select id="cProto">${['tcp', 'udp', 'icmp'].map(p => `<option ${CB.proto === p ? 'selected' : ''}>${p}</option>`).join('')}</select></label><label>Port <input id="cPort" type="number" min="1" max="65535" value="${CB.dport}" ${CB.proto === 'icmp' ? 'disabled' : ''}></label><label>Fault <select id="cFault"><option value="none" ${CB.fault === 'none' ? 'selected' : ''}>none</option><option value="drop" ${CB.fault === 'drop' ? 'selected' : ''}>silent drop</option><option value="mtu" ${CB.fault === 'mtu' ? 'selected' : ''}>MTU black hole</option></select></label><label>at <select id="cAt" ${CB.fault === 'none' ? 'disabled' : ''}>${CB.nodes.slice(1).map((n, i) => `<option value="${i + 1}" ${CB.faultAt === i + 1 ? 'selected' : ''}>${esc(n.name)}</option>`).join('')}</select></label></div>
@@ -5448,7 +5451,7 @@ function flowAnalyze(pk){
 function drawImport(){
   const P = $('#importpane'); if (P.dataset.ready) { importRun(false); return; }
   P.dataset.ready = '1';
-  P.innerHTML = `<h2>Import real data</h2><p class="hint">Paste the output of <code>traceroute</code>, <code>tracert</code>, <code>mtr -r</code> or <code>tcpdump -nn</code>, or a firewall config (<code>iptables-save</code>, <code>nft list ruleset</code>, a Kubernetes NetworkPolicy). The format is detected automatically and parsed in this page: nothing is uploaded.</p>
+  P.innerHTML = `<h2>Import real data</h2><p class="hint">Paste the output of <code>traceroute</code>, <code>tracert</code>, <code>mtr -r</code> or <code>tcpdump -nn</code>, or a firewall config (<code>iptables-save</code>, <code>nft list ruleset</code>, a Kubernetes NetworkPolicy). The format is detected automatically and parsed in this page: nothing is uploaded.</p><p class="caution"><b>Caution:</b> Traceroutes, captures and firewall configs can contain private addresses, hostnames, passwords, keys and SNMP communities. Nothing is uploaded, but remove secrets before you share a screenshot or a link.</p>
   <textarea id="imTxt" spellcheck="false" aria-label="Pasted output" placeholder="Paste traceroute or tcpdump -nn output here"></textarea>
   <div class="cact"><button class="btn" id="imTr">Sample: traceroute</button><button class="btn" id="imTd">Sample: tcpdump</button><button class="btn" id="imTdBad">Sample: tcpdump (failing)</button><button class="btn" id="imIpt">Sample: iptables</button><button class="btn" id="imNft">Sample: nftables</button><button class="btn" id="imK8s">Sample: NetworkPolicy</button><button class="btn" id="imSs">Sample: ss</button><button class="btn" id="imIp">Sample: ip addr/route</button><button class="btn" id="imCt">Sample: conntrack</button><button class="btn" id="imClear">Clear</button><span class="hint" id="imFmt"></span></div><div id="imOut"></div>`;
   importPrefill(); importRun(false);
@@ -5956,7 +5959,7 @@ function bindPwa(){
 
 "use strict";
 /* ================= ui2.js (v9): home, command palette, header popovers, lab grid, footer, shortcuts ================= */
-const HBH_VERSION = '9.0', REPO_URL = 'https://github.com/eknatha/hopbyhop';
+const HBH_VERSION = '9.0';
 const lsGet = (k, d) => { try{ const v = localStorage.getItem(k); return v === null ? d : v; }catch(_){ return d; } };
 const lsSet = (k, v) => { try{ localStorage.setItem(k, v); }catch(_){} };
 const railOrder = () => { const gs = [...new Set(Object.values(SC).map(s => s.group))]; return gs.flatMap(g => Object.keys(SC).filter(k => SC[k].group === g)); };
@@ -6082,7 +6085,7 @@ function labGridPaint(){ const g = $('#labgrid'); if (!g) return; const r = labG
 function drawFooter(){
   const f = document.querySelector('footer.foot'); if (!f) return;
   const sw = ('serviceWorker' in navigator && navigator.serviceWorker.controller) ? 'Works offline: cached on this device' : (location.protocol === 'file:' ? 'Works offline: this is a single file' : 'Works offline once cached');
-  f.innerHTML = `<div class="fmeta"><b>Hop by Hop ${HBH_VERSION}</b><span>${sw}</span><span>Nothing is uploaded</span><span>No cookies or analytics</span><a href="${REPO_URL}" target="_blank" rel="noopener">Source on GitHub</a><span>EknathaLabs</span></div><div class="fnote">Only your theme, language, progress and settings are saved on this device. Journeys are simplified teaching models: real devices vary.</div>`;
+  f.innerHTML = `<div class="fmeta"><b>Hop by Hop ${HBH_VERSION}</b><span>${sw}</span><span>Nothing is uploaded</span><span>No cookies or analytics</span><span>EknathaLabs</span></div><div class="fnote">Only your theme, language, progress and settings are saved on this device. Journeys and labs are simplified teaching models: real devices, vendors and networks vary. Verify against your own environment, and never test attacks, scans or failures on networks you do not own or have permission to test.</div>`;
 }
 
 function bindUi2(){

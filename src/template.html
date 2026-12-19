@@ -100,6 +100,7 @@
   <section class="tracepane" id="pcappane" hidden>
     <h2>PCAP viewer</h2>
     <p class="hint">Open one or more .pcap / .pcapng captures (Ethernet, up to 25 MB each). Load the same traffic captured at several points on the path to replay one packet as a journey. Decoding, checksum checks and the ladder diagram all run in your browser: the file is never uploaded.</p>
+    <p class="caution"><b>Caution:</b> captures can hold passwords, cookies and personal data in clear text. Open only captures you are allowed to analyse, and redact before sharing.</p>
     <div class="drop" id="pdrop"><label class="btn pri" for="pfile">Choose a capture</label><input type="file" id="pfile" accept=".pcap,.pcapng,.cap" multiple hidden><span>or drop one or more here</span><button class="btn" id="psample">Sample: one capture</button><button class="btn" id="psample6">Sample: 6 capture points</button><button class="btn" id="pclear">Clear</button></div>
     <div id="pcaps"></div>
     <div class="tiles" id="ptiles"></div>
