@@ -73,6 +73,12 @@ function cbApply(on){ document.body.classList.toggle('cb', !!on); const b = $('#
 function cbToggle(){ const on = !document.body.classList.contains('cb'); lsSet('hbh-cb', on ? '1' : '0'); cbApply(on); toast(on ? 'Colour-blind safe mode on: patterns and icons now back up the colours.' : 'Colour-blind safe mode off.'); }
 
 /* ---------- header popovers ---------- */
+const TOOLPAGES = [['ch', 'Challenge mode', 'Find the broken hop, score points'], ['build', 'Build your own path', 'Drag devices, run a packet, share by link'], ['import', 'Import real data', 'traceroute, mtr, tcpdump or firewall config'], ['live', 'Live network', 'Pull the cable, many flows, time-scrub'], ['labs', 'Protocol labs', 'TCP, MAC, BGP, LB, DNS, TLS, OSPF, CIDR, QoS'], ['why', 'Why is it failing?', 'Symptom to fault, with commands'], ['pcap', 'PCAP viewer', 'Open a capture, decode locally'], ['trace', 'Traceroute decoder', 'Paste output, get annotated hops']];
+function paintTools(){
+  const w = document.querySelector('.hpop.pages'); if (!w) return; let on = false;
+  w.querySelectorAll('.tpg').forEach(b => { const a = b.dataset.page === app.page; b.classList.toggle('act', a); if (a){ b.setAttribute('aria-current', 'page'); on = true; } else b.removeAttribute('aria-current'); });
+  w.classList.toggle('has', on);
+}
 function regroupHeader(){
   const top = document.querySelector('header.top'); if (!top || top.querySelector('.hpop')) return;
   const g = id => document.getElementById(id), mk = (id, label, nodes) => { const w = document.createElement('span'); w.className = 'hpop'; w.innerHTML = `<button class="btn hpt" data-pop="${id}" aria-haspopup="true" aria-expanded="false">${label} <i aria-hidden="true">▾</i></button><div class="hdrop" id="pop_${id}" hidden></div>`; const d = w.querySelector('.hdrop'); nodes.forEach(n => n && d.appendChild(n)); return w; };
@@ -84,10 +90,12 @@ function regroupHeader(){
   const jn = mk('journey', 'Journey', [lab('What if…?'), g('selF'), lab('Presentation'), g('bStory'), g('bCine'), g('bExplode'), hm]);
   const vw = mk('view', 'View', [lab('Layer, view, zoom, detail'), top.querySelector('.hgrp'), lab('Appearance'), g('bTheme'), g('lang'), cb, sh]);
   const ex = mk('export', 'Export', [g('bShare'), g('bExport')]);
-  const anchor = g('bInstall'); [search, jn, vw, ex].forEach(n => top.insertBefore(n, anchor));
+  const tl = mk('probes', 'Probes', [top.parentElement.querySelector('.fxrow') || document.querySelector('.fxrow')]); tl.classList.add('probes');
+  const pgw = mk('tools', 'Tools', TOOLPAGES.map(([k, n, d]) => { const b = document.createElement('button'); b.className = 'btn tpg'; b.dataset.page = k; b.innerHTML = `<b>${n}</b><small>${d}</small>`; return b; })); pgw.classList.add('pages');
+  const anchor = g('bInstall'); [tl, search, jn, vw, ex, pgw].forEach(n => top.insertBefore(n, anchor)); paintTools();
 }
 function popClose(){ document.querySelectorAll('.hdrop').forEach(d => { d.hidden = true; }); document.querySelectorAll('.hpt').forEach(b => b.setAttribute('aria-expanded', 'false')); }
-function popToggle(id){ const d = document.getElementById('pop_' + id), was = d.hidden; popClose(); d.hidden = !was; const b = document.querySelector(`.hpt[data-pop="${id}"]`); if (b) b.setAttribute('aria-expanded', String(was)); }
+function popToggle(id){ const d = document.getElementById('pop_' + id), was = d.hidden; popClose(); d.hidden = !was; d.style.left = d.style.right = ''; if (was && innerWidth > 860){ const r = d.getBoundingClientRect(); if (r.left < 8){ d.style.right = 'auto'; d.style.left = '0'; } else if (r.right > innerWidth - 8){ d.style.left = 'auto'; d.style.right = '0'; } } const b = document.querySelector(`.hpt[data-pop="${id}"]`); if (b) b.setAttribute('aria-expanded', String(was)); }
 
 /* ---------- lab grid ---------- */
 const LABMETA = {
@@ -126,6 +134,7 @@ function bindUi2(){
   if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('controllerchange', drawFooter);
   document.addEventListener('click', e => {
     const pt = e.target.closest('.hpt'); if (pt){ popToggle(pt.dataset.pop); return; }
+    const tp = e.target.closest('.tpg'); if (tp){ stopPlay(); popClose(); app.page = tp.dataset.page; renderAll(false); window.scrollTo(0, 0); return; }
     if (!e.target.closest('.hpop')) popClose();
     if (e.target.id === 'bCmd' || e.target.id === 'hCmd'){ popClose(); cmdOpen(); }
     else if (e.target.id === 'bKeys'){ popClose(); shortOpen(); } else if (e.target.id === 'bCb') cbToggle();

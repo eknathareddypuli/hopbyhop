@@ -108,3 +108,8 @@ Docs links must come from official sources only (see `DOCS`).
 - Three-spot first-run tour (once), and a footer with version, offline status and the repository link.
 
 **Honest limits.** Not tested on real phones or with real screen-reader audio. English only. Models are simplified. Several vendor and RFC links are not link-checked.
+
+
+### v9.1
+- **Tools** (Challenge, Build, Import, Live, Labs, Why is it failing?, PCAP, Traceroute) moved from the bottom of the journey rail to a dropdown at the top right of the header; on phones it opens as a full-width sheet with 48 px rows. The active page is highlighted.
+- The old header "Tools" menu (TLS, Fragment, Traffic, ...) is now called **Probes**.

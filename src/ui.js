@@ -398,7 +398,7 @@ function drawRail(){
       if (act) h += '<div class="steps">' + s.nodes.map((n, i) => `<button class="rs ${i === cur ? 'on' : ''}" data-n="${i}"><i>${i + 1}</i><b>${esc(n.name)}</b><span>${esc(n.tag)}</span></button>`).join('') + '</div>';
     });
   });
-  h += `<div class="rg">${t('tools')}</div>` + [['ch', 'Challenge mode', 'Find the broken hop, score points'], ['build', 'Build your own path', 'Drag devices, run a packet, share by link'], ['import', 'Import real data', 'traceroute, mtr, tcpdump or firewall config'], ['live', 'Live network', 'Pull the cable, many flows, time-scrub'], ['labs', 'Protocol labs', 'TCP · MAC · BGP · LB · DNS · TLS · OSPF · CIDR · QoS'], ['why', 'Why is it failing?', 'Symptom → fault, with commands'], ['pcap', 'PCAP viewer', 'Open a capture, decode locally'], ['trace', t('traceTool'), 'Paste output, get annotated hops']].map(([k, n, d]) => `<button class="ri ${app.page === k ? 'act' : ''}" data-page="${k}"><i class="dot"></i><b>${esc(n)}</b><span>${esc(d)}</span></button>`).join('');
+  if (typeof paintTools === 'function') paintTools();
   $('#rail').innerHTML = h;
 }
 function applyI18n(){

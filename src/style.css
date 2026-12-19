@@ -839,3 +839,25 @@ body.cb .lv1::before{content:"● "}body.cb .lv2::before{content:"◆ "}body.cb 
 :root[data-theme=light] .tln.bad span{color:#b01f31}
 .labpick{border:1px solid var(--line);border-radius:8px;background:var(--panel2);margin:10px 0;padding:0 12px 10px}.labpick>summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;padding:10px 0}.labpick>summary::-webkit-details-marker{display:none}
 .labpick .lpn{font-weight:700;font-size:15px}.labpick .lpd{color:var(--dim);font-size:12.5px}.labpick>summary em{margin-left:auto;font-style:normal;color:var(--chg-t);font-size:12px}.labpick>summary em::after{content:" ▾"}.labpick[open]>summary em::after{content:" ▴"}
+
+.hpop.probes .hdrop{left:50%;transform:translateX(-50%);min-width:300px}.hdrop .fxrow{display:flex!important;flex-wrap:wrap;gap:6px}
+@media(min-width:1200px){.top{position:relative}.hpop.probes{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:41}.top .prog{flex:0 1 190px;min-width:150px}.top #bCmd{margin-left:auto}}
+@media(max-width:860px){.hpop.probes{display:contents}}
+.hdrop .fxrow{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px}.hpop.probes .hdrop{min-width:390px}
+@media(min-width:1200px){.top .prog{margin-left:12px!important;margin-right:0!important;flex:0 1 150px;min-width:120px}}
+
+/* Tools = page switcher, top right */
+.hpop.pages .hdrop{left:auto;right:0;min-width:320px;padding:6px;gap:2px}
+.hpop.pages .hpt{border-color:var(--accent)}.hpop.pages.has .hpt{background:var(--panel2)}
+.tpg{display:grid!important;width:100%;text-align:left;border:1px solid transparent;background:transparent;padding:8px 10px;min-height:44px;gap:1px}
+.tpg b{font-family:var(--mono);font-size:13px}.tpg small{color:var(--dim);font-size:12px}
+.tpg:hover{background:var(--panel2)}.tpg.act{background:var(--panel2);border-color:var(--accent)}
+@media(max-width:860px){
+  .hpop.pages{display:inline-block!important;position:static}
+  .hpop.pages .hpt{display:inline-block!important;min-height:40px}
+  .hpop.pages .hdrop{position:absolute;top:calc(100% + 2px);left:8px;right:8px;bottom:auto;min-width:0;max-height:calc(100vh - 130px - env(safe-area-inset-bottom));overflow:auto;display:flex!important;z-index:80}
+  .hpop.pages .hdrop[hidden]{display:none!important}
+  .hpop.pages .tpg{min-height:48px}
+}
+
+@media(max-width:860px){header.top{position:relative;z-index:90}}

@@ -851,6 +851,28 @@ body.cb .lv1::before{content:"● "}body.cb .lv2::before{content:"◆ "}body.cb 
 :root[data-theme=light] .tln.bad span{color:#b01f31}
 .labpick{border:1px solid var(--line);border-radius:8px;background:var(--panel2);margin:10px 0;padding:0 12px 10px}.labpick>summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;padding:10px 0}.labpick>summary::-webkit-details-marker{display:none}
 .labpick .lpn{font-weight:700;font-size:15px}.labpick .lpd{color:var(--dim);font-size:12.5px}.labpick>summary em{margin-left:auto;font-style:normal;color:var(--chg-t);font-size:12px}.labpick>summary em::after{content:" ▾"}.labpick[open]>summary em::after{content:" ▴"}
+
+.hpop.probes .hdrop{left:50%;transform:translateX(-50%);min-width:300px}.hdrop .fxrow{display:flex!important;flex-wrap:wrap;gap:6px}
+@media(min-width:1200px){.top{position:relative}.hpop.probes{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:41}.top .prog{flex:0 1 190px;min-width:150px}.top #bCmd{margin-left:auto}}
+@media(max-width:860px){.hpop.probes{display:contents}}
+.hdrop .fxrow{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px}.hpop.probes .hdrop{min-width:390px}
+@media(min-width:1200px){.top .prog{margin-left:12px!important;margin-right:0!important;flex:0 1 150px;min-width:120px}}
+
+/* Tools = page switcher, top right */
+.hpop.pages .hdrop{left:auto;right:0;min-width:320px;padding:6px;gap:2px}
+.hpop.pages .hpt{border-color:var(--accent)}.hpop.pages.has .hpt{background:var(--panel2)}
+.tpg{display:grid!important;width:100%;text-align:left;border:1px solid transparent;background:transparent;padding:8px 10px;min-height:44px;gap:1px}
+.tpg b{font-family:var(--mono);font-size:13px}.tpg small{color:var(--dim);font-size:12px}
+.tpg:hover{background:var(--panel2)}.tpg.act{background:var(--panel2);border-color:var(--accent)}
+@media(max-width:860px){
+  .hpop.pages{display:inline-block!important;position:static}
+  .hpop.pages .hpt{display:inline-block!important;min-height:40px}
+  .hpop.pages .hdrop{position:absolute;top:calc(100% + 2px);left:8px;right:8px;bottom:auto;min-width:0;max-height:calc(100vh - 130px - env(safe-area-inset-bottom));overflow:auto;display:flex!important;z-index:80}
+  .hpop.pages .hdrop[hidden]{display:none!important}
+  .hpop.pages .tpg{min-height:48px}
+}
+
+@media(max-width:860px){header.top{position:relative;z-index:90}}
 </style>
 </head>
 <body>
@@ -6007,6 +6029,12 @@ function cbApply(on){ document.body.classList.toggle('cb', !!on); const b = $('#
 function cbToggle(){ const on = !document.body.classList.contains('cb'); lsSet('hbh-cb', on ? '1' : '0'); cbApply(on); toast(on ? 'Colour-blind safe mode on: patterns and icons now back up the colours.' : 'Colour-blind safe mode off.'); }
 
 /* ---------- header popovers ---------- */
+const TOOLPAGES = [['ch', 'Challenge mode', 'Find the broken hop, score points'], ['build', 'Build your own path', 'Drag devices, run a packet, share by link'], ['import', 'Import real data', 'traceroute, mtr, tcpdump or firewall config'], ['live', 'Live network', 'Pull the cable, many flows, time-scrub'], ['labs', 'Protocol labs', 'TCP, MAC, BGP, LB, DNS, TLS, OSPF, CIDR, QoS'], ['why', 'Why is it failing?', 'Symptom to fault, with commands'], ['pcap', 'PCAP viewer', 'Open a capture, decode locally'], ['trace', 'Traceroute decoder', 'Paste output, get annotated hops']];
+function paintTools(){
+  const w = document.querySelector('.hpop.pages'); if (!w) return; let on = false;
+  w.querySelectorAll('.tpg').forEach(b => { const a = b.dataset.page === app.page; b.classList.toggle('act', a); if (a){ b.setAttribute('aria-current', 'page'); on = true; } else b.removeAttribute('aria-current'); });
+  w.classList.toggle('has', on);
+}
 function regroupHeader(){
   const top = document.querySelector('header.top'); if (!top || top.querySelector('.hpop')) return;
   const g = id => document.getElementById(id), mk = (id, label, nodes) => { const w = document.createElement('span'); w.className = 'hpop'; w.innerHTML = `<button class="btn hpt" data-pop="${id}" aria-haspopup="true" aria-expanded="false">${label} <i aria-hidden="true">▾</i></button><div class="hdrop" id="pop_${id}" hidden></div>`; const d = w.querySelector('.hdrop'); nodes.forEach(n => n && d.appendChild(n)); return w; };
@@ -6018,10 +6046,12 @@ function regroupHeader(){
   const jn = mk('journey', 'Journey', [lab('What if…?'), g('selF'), lab('Presentation'), g('bStory'), g('bCine'), g('bExplode'), hm]);
   const vw = mk('view', 'View', [lab('Layer, view, zoom, detail'), top.querySelector('.hgrp'), lab('Appearance'), g('bTheme'), g('lang'), cb, sh]);
   const ex = mk('export', 'Export', [g('bShare'), g('bExport')]);
-  const anchor = g('bInstall'); [search, jn, vw, ex].forEach(n => top.insertBefore(n, anchor));
+  const tl = mk('probes', 'Probes', [top.parentElement.querySelector('.fxrow') || document.querySelector('.fxrow')]); tl.classList.add('probes');
+  const pgw = mk('tools', 'Tools', TOOLPAGES.map(([k, n, d]) => { const b = document.createElement('button'); b.className = 'btn tpg'; b.dataset.page = k; b.innerHTML = `<b>${n}</b><small>${d}</small>`; return b; })); pgw.classList.add('pages');
+  const anchor = g('bInstall'); [tl, search, jn, vw, ex, pgw].forEach(n => top.insertBefore(n, anchor)); paintTools();
 }
 function popClose(){ document.querySelectorAll('.hdrop').forEach(d => { d.hidden = true; }); document.querySelectorAll('.hpt').forEach(b => b.setAttribute('aria-expanded', 'false')); }
-function popToggle(id){ const d = document.getElementById('pop_' + id), was = d.hidden; popClose(); d.hidden = !was; const b = document.querySelector(`.hpt[data-pop="${id}"]`); if (b) b.setAttribute('aria-expanded', String(was)); }
+function popToggle(id){ const d = document.getElementById('pop_' + id), was = d.hidden; popClose(); d.hidden = !was; d.style.left = d.style.right = ''; if (was && innerWidth > 860){ const r = d.getBoundingClientRect(); if (r.left < 8){ d.style.right = 'auto'; d.style.left = '0'; } else if (r.right > innerWidth - 8){ d.style.left = 'auto'; d.style.right = '0'; } } const b = document.querySelector(`.hpt[data-pop="${id}"]`); if (b) b.setAttribute('aria-expanded', String(was)); }
 
 /* ---------- lab grid ---------- */
 const LABMETA = {
@@ -6060,6 +6090,7 @@ function bindUi2(){
   if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('controllerchange', drawFooter);
   document.addEventListener('click', e => {
     const pt = e.target.closest('.hpt'); if (pt){ popToggle(pt.dataset.pop); return; }
+    const tp = e.target.closest('.tpg'); if (tp){ stopPlay(); popClose(); app.page = tp.dataset.page; renderAll(false); window.scrollTo(0, 0); return; }
     if (!e.target.closest('.hpop')) popClose();
     if (e.target.id === 'bCmd' || e.target.id === 'hCmd'){ popClose(); cmdOpen(); }
     else if (e.target.id === 'bKeys'){ popClose(); shortOpen(); } else if (e.target.id === 'bCb') cbToggle();
@@ -6557,7 +6588,7 @@ function drawRail(){
       if (act) h += '<div class="steps">' + s.nodes.map((n, i) => `<button class="rs ${i === cur ? 'on' : ''}" data-n="${i}"><i>${i + 1}</i><b>${esc(n.name)}</b><span>${esc(n.tag)}</span></button>`).join('') + '</div>';
     });
   });
-  h += `<div class="rg">${t('tools')}</div>` + [['ch', 'Challenge mode', 'Find the broken hop, score points'], ['build', 'Build your own path', 'Drag devices, run a packet, share by link'], ['import', 'Import real data', 'traceroute, mtr, tcpdump or firewall config'], ['live', 'Live network', 'Pull the cable, many flows, time-scrub'], ['labs', 'Protocol labs', 'TCP · MAC · BGP · LB · DNS · TLS · OSPF · CIDR · QoS'], ['why', 'Why is it failing?', 'Symptom → fault, with commands'], ['pcap', 'PCAP viewer', 'Open a capture, decode locally'], ['trace', t('traceTool'), 'Paste output, get annotated hops']].map(([k, n, d]) => `<button class="ri ${app.page === k ? 'act' : ''}" data-page="${k}"><i class="dot"></i><b>${esc(n)}</b><span>${esc(d)}</span></button>`).join('');
+  if (typeof paintTools === 'function') paintTools();
   $('#rail').innerHTML = h;
 }
 function applyI18n(){
