@@ -12,7 +12,7 @@ function ensureCore(){
 function crumbHtml(){
   const g = geom(), S = g.S, ord = railOrder(), i = ord.indexOf(app.j), grp = ord.filter(k => SC[k].group === S.group), gi = grp.indexOf(app.j), done = grp.filter(k => (app.prog[k] || {}).done).length, nxt = ord[i + 1];
   return `<nav class="crumbs" aria-label="Where you are"><button data-cr="home">Home</button><span>›</span><button data-cr="grp">${esc(S.group)}</button><span>›</span><b>${esc(S.short)}</b><span>›</span><span>step ${app.s + 1} of ${g.count}</span></nav>
-  <div class="pathbar" title="${done} of ${grp.length} in this topic completed"><span>${esc(S.group)}: journey ${gi + 1} of ${grp.length}</span><div class="pbar2" role="progressbar" aria-valuemin="0" aria-valuemax="${grp.length}" aria-valuenow="${done}"><i style="width:${Math.round(done / grp.length * 100)}%"></i></div><small>${done}/${grp.length} done</small>${nxt ? `<button class="btn pri" data-next="${nxt}" title="Next in the learning path">Next: ${esc(SC[nxt].short)} →</button>` : ''}</div>`;
+  <div class="pathbar" title="${done} of ${grp.length} in this topic completed"><span>${esc(S.group)}: journey ${gi + 1} of ${grp.length}</span><div class="pbar2" role="progressbar" aria-label="Topic progress" aria-valuemin="0" aria-valuemax="${grp.length}" aria-valuenow="${done}"><i style="width:${Math.round(done / grp.length * 100)}%"></i></div><small>${done}/${grp.length} done</small>${nxt ? `<button class="btn pri" data-next="${nxt}" title="Next in the learning path">Next: ${esc(SC[nxt].short)} →</button>` : ''}</div>`;
 }
 function whatifHtml(){
   const S = SCN(); if (!S.faults.length) return '';

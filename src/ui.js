@@ -62,7 +62,7 @@ function drawMap(){
   }
   SV('g', {id:'traf'}, root);
   S.nodes.forEach((nd, k) => {
-    const ng = SV('g', {class:'node', style:`--bi:${k}`, id:'nd' + k, tabindex:0, role:'button', 'aria-label':`Hop ${k}: ${nd.name}`}, root);
+    const ng = SV('g', {class:'node', style:`--bi:${k}`, id:'nd' + k, tabindex:0, role:'button', 'aria-label':`${nd.code} ${nd.name}, hop ${k}`}, root);
     SV('ellipse', {cx:scr[k][0], cy:scr[k][1], rx:36, ry:20.5, class:'nglow'}, ng);
     device(ng, nd.type, pts[k].gx, pts[k].gy);
     const [sx, sy] = scr[k];
@@ -73,6 +73,7 @@ function drawMap(){
     ng.addEventListener('click', () => { devHide(); goto(nodeFirstStep(k)); });
     ng.addEventListener('keydown', e => { if (e.key === 'Enter') goto(nodeFirstStep(k)); });
   });
+  root.querySelectorAll('.node').forEach((g, k) => { const tx = [...g.querySelectorAll('text')]; g.setAttribute('aria-label', tx.map(t => t.textContent.trim()).filter(Boolean).join(' ') + ', hop ' + k); tx.forEach(t => t.setAttribute('aria-hidden', 'true')); });
   SV('g', {id:'watch'}, svg); SV('g', {id:'fx'}, svg); SV('g', {id:'fx3'}, svg); SV('g', {id:'tag'}, svg); const tr = SV('g', {id:'trail'}, svg); for (let q = 0; q < TRAILN; q++) SV('circle', {r:3, class:'trl', cx:-999, cy:-999}, tr); trailPts = [];
   SV('g', {id:'ov'}, svg);
   const pk = SV('g', {id:'pkt'}, svg); SV('g', {id:'pbody', class:'pk'}, pk); SV('text', {id:'ptxt', class:'ptxt', x:0, y:-4}, pk); SV('text', {id:'pms', class:'pms', x:0, y:15}, pk); PREV_LAYERS = [];
@@ -565,7 +566,7 @@ function bind(){
   $('#detSel').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) setDetail(b.dataset.d === '1'); });
   $('#lang').addEventListener('change', e => { app.lang = e.target.value; try{ localStorage.setItem('hbh-lang', app.lang); }catch(_){} renderAll(false); });
   $('#tin').addEventListener('input', drawTrace);
-  bindPcap(); bindFx(); bindFx2(); bindFx3(); bindFx4(); bindLabs(); bindCh(); bindCustom(); bindPwa(); bindMobile(); bindUi2(); bindCore();
+  bindPcap(); bindFx(); bindFx2(); bindFx3(); bindFx4(); bindLabs(); bindCh(); bindCustom(); bindPwa(); bindMobile(); bindUi2(); bindCore(); bindLearn(); bindFx5();
   $('#bMenu').addEventListener('click', () => $('#rail').classList.toggle('open'));
   $('#whypane').addEventListener('click', e => {
     const sy = e.target.closest('[data-sym]'), rj = e.target.closest('[data-rj]');

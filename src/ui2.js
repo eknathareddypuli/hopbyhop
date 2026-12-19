@@ -1,6 +1,6 @@
 "use strict";
 /* ================= ui2.js (v9): home, command palette, header popovers, lab grid, footer, shortcuts ================= */
-const HBH_VERSION = '9.0';
+const HBH_VERSION = '10.0';
 const lsGet = (k, d) => { try{ const v = localStorage.getItem(k); return v === null ? d : v; }catch(_){ return d; } };
 const lsSet = (k, v) => { try{ localStorage.setItem(k, v); }catch(_){} };
 const railOrder = () => { const gs = [...new Set(Object.values(SC).map(s => s.group))]; return gs.flatMap(g => Object.keys(SC).filter(k => SC[k].group === g)); };
@@ -19,9 +19,9 @@ function drawHome(){
   const el = $('#homepane'), nJ = Object.keys(SC).length, nL = LABS.length, nD = Object.keys(DOCS).length, gs = [...new Set(Object.values(SC).map(s => s.group))];
   const cont = Object.keys(app.prog || {}).find(k => SC[k] && app.prog[k] && app.prog[k].max > 0 && !app.prog[k].done);
   const door = (k, ic, t, d) => `<button class="door" data-door="${k}"><span class="dic" aria-hidden="true">${ic}</span><b>${t}</b><span>${d}</span></button>`;
-  el.innerHTML = `<div class="home"><div class="hhero"><div class="htxt"><h1>Follow one packet.<br>See every hop.</h1><p>Real bytes, real checksums, and every rewrite explained. ${nJ} journeys and ${nL} interactive labs, free and offline.</p><div class="hcta"><button class="btn pri" data-door="follow">Follow a packet</button><button class="btn" id="hCmd">Search everything · Ctrl K</button></div></div>${heroSvg()}</div>
-  <div class="doors" role="list">${door('follow', '➜', 'Follow a packet', 'Pick a journey and step through every device. Watch each header change.')}${door('break', '✕', 'Break something', 'Switch on a real failure, such as a firewall drop or an MTU black hole, and see the symptoms.')}${door('learn', '◇', 'Learn a protocol', nL + ' small labs: TCP, BGP, DNS, BBR, ECMP, DDoS and more.')}${door('data', '▤', 'Use your own data', 'Paste a traceroute, tcpdump, ss, ip, conntrack or firewall rules.')}</div>
-  ${cont ? `<p class="hcont">Pick up where you left off: <button class="btn" data-j="${cont}">${esc(SC[cont].short)}</button></p>` : ''}
+  el.innerHTML = `<div class="home"><div class="hhero"><div class="htxt"><h1>Follow one packet.<br>See every hop.</h1><p>Real bytes, real checksums, and every rewrite explained. ${nJ} journeys and ${nL} interactive labs, free and offline.</p><div class="hcta"><button class="btn pri hstart" data-lp-start="start">Start here <small>2 min</small></button><button class="btn" data-door="follow">Follow a packet</button><button class="btn" id="hCmd">Search everything · Ctrl K</button></div></div>${heroSvg()}</div>
+  <div class="doors">${door('follow', '➜', 'Follow a packet', 'Pick a journey and step through every device. Watch each header change.')}${door('break', '✕', 'Break something', 'Switch on a real failure, such as a firewall drop or an MTU black hole, and see the symptoms.')}${door('learn', '◇', 'Learn a protocol', nL + ' small labs: TCP, BGP, DNS, BBR, ECMP, DDoS and more.')}${door('data', '▤', 'Use your own data', 'Paste a traceroute, tcpdump, ss, ip, conntrack or firewall rules.')}</div>
+  ${learnHomeHtml()}${cont && !LP.id ? `<p class="hcont">Pick up where you left off: <button class="btn" data-j="${cont}">${esc(SC[cont].short)}</button></p>` : ''}
   <h3>Browse by topic</h3><div class="chips hgroups">${gs.map(g => `<button class="chip" data-grp="${esc(g)}">${esc(g)} <small>${Object.values(SC).filter(s => s.group === g).length}</small></button>`).join('')}</div>
   <p class="hint">Simplified teaching models of real protocols. Everything runs in your browser and nothing is uploaded.</p></div>`;
 }
@@ -41,6 +41,8 @@ function cmdItems(){
   Object.entries(SC).forEach(([k, s]) => act('Journey', s.short, s.group + ' · ' + s.sub, () => { setJourney(k); }));
   const S = SCN(); S.faults.forEach(f => act('Fault', f.label, 'in ' + S.short, () => { if (app.page !== 'journey') app.page = 'journey'; setFault(f.id); }));
   LABS.forEach(([k, n, d]) => act('Lab', n, d + ' · ' + ((LABMETA[k] || [])[2] || ''), () => { app.lab = k; app.page = 'labs'; LABUI.keep = true; LABUI.open = false; renderAll(true); }));
+  PATHS.forEach(p => act('Path', p.title, p.outcome, () => pathStart(p.id)));
+  act('Action', 'Quiz me on this journey', 'Three quick questions', () => { app.page = 'journey'; renderAll(false); const q = $('#lquiz'); if (q){ q.open = true; q.scrollIntoView({block:'center'}); } });
   Object.entries(PAGES).forEach(([k, n]) => act('Page', n, '', () => { app.page = k; renderAll(true); }));
   act('Page', 'Home', 'The four doors', () => { app.page = 'home'; renderAll(true); });
   act('Action', 'Switch theme', 'Dark, light, high contrast', () => $('#bTheme').click()); act('Action', 'Colour-blind safe mode', 'Patterns and icons as well as colour', () => cbToggle());
@@ -85,10 +87,13 @@ function regroupHeader(){
   const lab = t => { const s = document.createElement('div'); s.className = 'hlab'; s.textContent = t; return s; };
   const cb = document.createElement('button'); cb.className = 'btn'; cb.id = 'bCb'; cb.textContent = 'Colour-blind safe'; cb.setAttribute('aria-pressed', 'false');
   const sh = document.createElement('button'); sh.className = 'btn'; sh.id = 'bKeys'; sh.textContent = 'Keyboard shortcuts (?)';
+  const gl = document.createElement('button'); gl.className = 'btn'; gl.id = 'bGl'; gl.setAttribute('aria-pressed', 'true'); gl.textContent = 'Explain terms on hover: on';
+  const snd = document.createElement('button'); snd.className = 'btn'; snd.id = 'bSnd'; snd.setAttribute('aria-pressed', 'false'); snd.textContent = 'Sound: off';
+  const lite = document.createElement('button'); lite.className = 'btn'; lite.id = 'bLite'; lite.textContent = 'Effects: auto';
   const hm = document.createElement('button'); hm.className = 'btn'; hm.id = 'bHome'; hm.textContent = 'Home';
   const search = document.createElement('button'); search.className = 'btn'; search.id = 'bCmd'; search.title = 'Search (Ctrl/Cmd K)'; search.innerHTML = 'Search <kbd>Ctrl K</kbd>';
   const jn = mk('journey', 'Journey', [lab('What if…?'), g('selF'), lab('Presentation'), g('bStory'), g('bCine'), g('bExplode'), hm]);
-  const vw = mk('view', 'View', [lab('Layer, view, zoom, detail'), top.querySelector('.hgrp'), lab('Appearance'), g('bTheme'), g('lang'), cb, sh]);
+  const vw = mk('view', 'View', [lab('Layer, view, zoom, detail'), top.querySelector('.hgrp'), lab('Appearance'), g('bTheme'), g('lang'), cb, gl, snd, lite, sh]);
   const ex = mk('export', 'Export', [g('bShare'), g('bExport')]);
   const tl = mk('probes', 'Probes', [top.parentElement.querySelector('.fxrow') || document.querySelector('.fxrow')]); tl.classList.add('probes');
   const pgw = mk('tools', 'Tools', TOOLPAGES.map(([k, n, d]) => { const b = document.createElement('button'); b.className = 'btn tpg'; b.dataset.page = k; b.innerHTML = `<b>${n}</b><small>${d}</small>`; return b; })); pgw.classList.add('pages');

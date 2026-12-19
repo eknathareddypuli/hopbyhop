@@ -114,3 +114,21 @@ Docs links must come from official sources only (see `DOCS`).
 - **Tools** (Challenge, Build, Import, Live, Labs, Why is it failing?, PCAP, Traceroute) moved from the bottom of the journey rail to a dropdown at the top right of the header; on phones it opens as a full-width sheet with 48 px rows. The active page is highlighted.
 - The old header "Tools" menu (TLS, Fragment, Traffic, ...) is now called **Probes**.
 - Removed the "Source on GitHub" link from the footer. Added caution notes (Import, Build, Why is it failing?, PCAP viewer, SYN-flood and DNS-poisoning labs, footer).
+
+## v10
+
+**Learning paths (10).** Start here (2 min), Troubleshoot like an SRE, AWS and hybrid, Azure and Google Cloud, Kubernetes, Security, Routing and WAN, Modern application protocols, Real incidents, Interview prep. Every one of the 84 journeys belongs to at least one path. Home shows a Continue card, a progress ring per path, and a path bar with Next appears over the journey. The "Start here" button is the first thing on the home screen.
+
+**Check yourself.** Each journey ends with a 3-question quiz (next hop, a device's job, where a fault stops), generated from the journey's own data, new questions on "Try new questions", best score remembered on the device. It opens once when you reach the last step.
+
+**Challenge coaching.** After 2 wrong guesses a hint appears (layer), after 3 the part of the path, after 4 two wrong hops are ruled out. Coaching is free and does not change the score.
+
+**Glossary on hover or focus.** About 85 terms, first occurrences only, never inside code, buttons or links. Keyboard focus shows the tip; Escape closes it. View menu: "Explain terms on hover".
+
+**Real incidents (10 postmortems).** Facebook 2021, YouTube/Pakistan 2008, Verizon leak 2019, Dyn 2016, Let's Encrypt root 2021, Rogers 2022, Microsoft WAN 2023, Slack 2021, Cloudflare 2020, CenturyLink 2018. Each is animated at 3 to 5 hops, with the failure switch and a link to the operator's own write-up. They are simplified models, not packet captures.
+
+**Feel.** Packets have a personality (TCP deliberate, UDP with a speed streak and no retry echo, ICMP pulsing). Nodes breathe gently while idle. View menu gets Sound on/off and Effects auto/full/lite; "auto" drops to lite on weak devices (measured frame rate, 2 cores or less, low memory). Reduced-motion users get none of the extra motion.
+
+**Accessibility.** Audited with axe-core in dark, light and high-contrast themes at desktop and phone width on five pages. Fixed: primary button contrast, missing h1, list/progressbar ARIA, map role, label names, heading order. One rule remains by design: "label in name" on SVG hops (the label contains all visible text but axe reads it without spaces). See docs/ACCESSIBILITY.md for the manual screen-reader script. axe cannot replace a real screen reader; none was available when this was built.
+
+**Link check.** `node tools/linkcheck.js` (Node 18+, internet needed) checks every external link in the built page and exits 1 on dead links.

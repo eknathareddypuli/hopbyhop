@@ -875,10 +875,55 @@ body.cb .lv1::before{content:"● "}body.cb .lv2::before{content:"◆ "}body.cb 
 @media(max-width:860px){header.top{position:relative;z-index:90}}
 
 .caution{margin:6px 0 0;padding:8px 10px;border-left:3px solid var(--chg);background:var(--panel2);border-radius:4px;font-size:13px;color:var(--text);line-height:1.45}.caution b{color:var(--chg-t)}
+
+/* ===== v10: learning paths, quiz, coach, glossary, personality, breathing, lite ===== */
+.hstart{font-size:15px;padding:10px 18px}.hstart small{opacity:.8;font-weight:400;margin-left:6px}
+.hcontc{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 4px;padding:12px 14px;border:1px solid var(--accent);border-radius:8px;background:var(--panel2)}
+.hcontc div{display:grid;gap:2px}.hcontc small{color:var(--dim);font-size:12px}.hcontc span{color:var(--dim);font-size:13px}
+.paths{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin:8px 0 18px}
+.pcard{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.pcard.cur{border-color:var(--accent)}
+.pcard h3{margin:0 0 3px;font-size:15px;font-weight:700}.pcard p{margin:0 0 4px;font-size:13px;color:var(--text)}.pcard small{color:var(--dim);font-size:12px}
+.pring{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--line) 0)}
+.pring b{width:40px;height:40px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-size:12px;font-family:var(--mono)}
+.lpath{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0;padding:8px 10px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;background:var(--panel);font-size:13px}
+.lpath[hidden]{display:none}.lpl{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}.lpc{color:var(--dim)}
+.lpath .btn{min-height:32px;padding:4px 10px}.lpath .btn:last-child{margin-left:auto}
+.lquiz{margin:8px 0;border:1px solid var(--line);border-radius:8px;background:var(--panel)}.lquiz[hidden]{display:none}
+.lquiz>summary{cursor:pointer;padding:10px 12px;font-weight:700;list-style:none;display:flex;gap:10px;align-items:baseline;min-height:44px;align-items:center}
+.lquiz>summary::-webkit-details-marker{display:none}.lquiz>summary::before{content:"▸";color:var(--dim)}.lquiz[open]>summary::before{content:"▾"}
+.lqs{font-weight:400;color:var(--dim);font-size:12px}.lquiz.pulse{animation:lqp 1.2s ease-in-out 2}@keyframes lqp{50%{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 40%,transparent)}}
+.lqb{padding:0 12px 12px}.lqh{margin:0;font-size:12px;color:var(--dim)}.lqt{margin:4px 0 8px;font-weight:700}.lqt:focus{outline:2px solid var(--accent);outline-offset:2px}
+.lqo{display:grid;gap:6px;margin-bottom:8px}.lqopt{text-align:left;border:1px solid var(--line);background:var(--panel2);border-radius:6px;padding:10px 12px;min-height:44px;color:var(--text)}
+.lqopt:hover:not(:disabled){border-color:var(--accent)}.lqopt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--panel2))}.lqopt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--panel2))}
+.lqopt.good::after{content:"  ✓"}.lqopt.bad::after{content:"  ✕"}.lqopt:disabled{opacity:1;cursor:default}
+.lqx{margin:0 0 8px;font-size:14px;line-height:1.5}.lqend{display:grid;gap:8px;padding-top:4px}.lqend b{font-size:18px}.lqend b:focus{outline:2px solid var(--accent)}
+.coach{margin:8px 0;padding:8px 12px;border-left:3px solid var(--chg);background:var(--panel2);border-radius:4px;font-size:14px}.coach b{color:var(--chg-t);margin-right:6px}
+abbr.gl{text-decoration:none;border-bottom:1px dotted var(--dim);cursor:help}abbr.gl:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-radius:2px}
+#gltip{position:fixed;z-index:120;background:var(--panel);color:var(--text);border:1px solid var(--accent);border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.45;box-shadow:0 10px 28px rgba(0,0,0,.35);pointer-events:none}
+#gltip[hidden]{display:none}#gltip b{font-family:var(--mono)}
+#pkt[data-proto=udp] #pbody:not(.crack){filter:drop-shadow(-7px 0 2px color-mix(in srgb,var(--accent) 40%,transparent)) drop-shadow(-15px 0 3px color-mix(in srgb,var(--accent) 18%,transparent))}
+#pkt[data-proto=icmp] #pbody:not(.crack){animation:icmpP 1.8s ease-in-out infinite}@keyframes icmpP{0%,100%{opacity:1}50%{opacity:.7}}
+@keyframes nbreath{0%,100%{filter:drop-shadow(0 0 0 transparent)}50%{filter:drop-shadow(0 3px 7px color-mix(in srgb,var(--accent) 32%,transparent))}}
+@media(prefers-reduced-motion:no-preference){body:not(.lite) #map:not(.building) .node:not(.cinecur){animation:nbreath 5.5s ease-in-out infinite;animation-delay:calc(var(--bi)*-.7s)}}
+body.lite *,body.lite *::before,body.lite *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.lite #map .node{animation:none!important}body.lite .hhsvg *{animation:none!important}
+@media(max-width:860px){.pcard{grid-template-columns:48px 1fr}.pcard .btn{grid-column:1/-1}.paths{grid-template-columns:1fr}.lpath .btn:last-child{margin-left:0}.hstart{width:100%}}
+
+.sronly{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.btn.pri{color:#0b1020}:root[data-theme=light] .btn.pri{color:#fff}
+
+.seg button.on{color:#0b1020}:root[data-theme=light] .seg button.on{color:#fff}
+.hstart small{opacity:1}
+:root[data-theme=light] #capDocs a em{color:#06668f}
+
+.hstart small{color:inherit!important}
+:root[data-theme=light] .stamp:not(.bad){color:#8a4f00;border-color:#8a4f00}:root[data-theme=light] .stamp small{opacity:1}
 </style>
 </head>
 <body>
 <header class="top">
+  <h1 class="sronly" id="pgh1">Hop by Hop</h1>
   <button class="btn menu" id="bMenu" aria-label="Journeys menu">☰ Journeys</button>
   <button class="btn more" id="bMore" aria-label="More controls" aria-expanded="false">⋯</button>
   <div class="brand"><b>Hop<span>by</span>Hop</b><small>EknathaLabs</small></div>
@@ -895,7 +940,7 @@ body.cb .lv1::before{content:"● "}body.cb .lv2::before{content:"◆ "}body.cb 
   <button class="btn" id="bTheme" aria-label="Change theme">Theme</button>
   <button class="btn" id="bStory" title="Story mode (S)">Story</button><button class="btn" id="bCine" title="Cinematic presentation: hands-free, with captions and optional voice-over">Present</button><button class="btn" id="bExplode" title="Explode the header stack (E)">Explode</button>
   <button class="btn pri" id="bInstall" hidden title="Install as an app: works offline">Install app</button><span id="netbadge" class="netbadge" hidden></span>
-  <span class="fxwrap"><button class="btn" id="bFx" aria-label="Effects" aria-haspopup="true">FX</button>
+  <span class="fxwrap"><button class="btn" id="bFx" aria-label="FX effects" aria-haspopup="true">FX</button>
     <div id="fxPop" class="fxpop" hidden>
       <label><input type="checkbox" data-fx="lat"><span>Latency physics<small>slow links look slow</small></span></label>
       <label><input type="checkbox" data-fx="q"><span>Queue view<small>buffers on routers and switches</small></span></label>
@@ -913,7 +958,7 @@ body.cb .lv1::before{content:"● "}body.cb .lv2::before{content:"◆ "}body.cb 
   <nav class="rail" id="rail" aria-label="Journeys"></nav>
   <section class="center" id="center">
     <div class="stagewrap">
-      <div id="stage"><svg id="map" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Isometric packet path"></svg></div>
+      <div id="stage"><svg id="map" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Isometric packet path"></svg></div>
       <div id="ztoast" class="ztoast" aria-hidden="true"></div><div id="ovmsg" class="ovmsg" aria-live="polite"></div>
       <div id="seq" class="seq" style="display:none"></div><div id="lanes" class="lanes" style="display:none"></div><div id="race" class="lanes" style="display:none"></div><div id="compare" class="lanes" style="display:none"></div><div id="devcard" class="devcard" aria-hidden="true"></div>
       <svg id="mini" class="mini" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
@@ -2987,6 +3032,142 @@ Object.assign(STORY, {
   sip:[['INVITE with SDP','Says where to send audio.'],['NAT can break the SDP','Signalling works, media does not.'],['The call is routed','Audio flows directly as RTP.']],
   kerberos:[['Ask the KDC for a ticket','Timestamps must agree.'],['The KDC issues tickets','Encrypted for the service.'],['The service trusts the ticket','No call back to the KDC.']],
   ipsec:[['A packet matching a policy','The selectors decide.'],['Encapsulated in ESP','Using the child SA.'],['Verified and decrypted','By the peer gateway.'],['Delivered','Transparent to hosts.']]
+});
+
+"use strict";
+/* ============ v10: ten real-incident postmortems, replayed hop by hop ============
+   Each journey is a simplified reconstruction of a public postmortem. Addresses are documentation
+   ranges, not the real ones. Facts follow the cited sources; mechanisms are shortened. */
+const IN = (n, src, dst, sp, dp) => ({ethSrc:MK10(300 + n * 2), ethDst:MK10(301 + n * 2), ipSrc:src, ipDst:dst, sport:sp, dport:dp});
+DV('pm_fb', 'Meta Engineering · More details about the Oct. 4 outage', 'https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/', 'Postmortem');
+DV('pm_ptcl', 'RIPE NCC · YouTube Hijacking: a RIS case study', 'https://www.ripe.net/publications/news/youtube-hijacking-a-ripe-ncc-ris-case-study/', 'Case study');
+DV('pm_vz', 'Cloudflare · How Verizon and a BGP optimizer knocked large parts of the Internet offline', 'https://blog.cloudflare.com/how-verizon-and-a-bgp-optimizer-knocked-large-parts-of-the-internet-offline-today/', 'Postmortem');
+DV('pm_dyn', 'ThousandEyes · The DDoS attack on Dyn\'s DNS infrastructure', 'https://www.thousandeyes.com/blog/dyn-dns-ddos-attack', 'Analysis');
+DV('pm_le', 'Let\'s Encrypt · DST Root CA X3 expiration (September 2021)', 'https://letsencrypt.org/docs/dst-root-ca-x3-expiration-september-2021/', 'Notice');
+DV('pm_rogers', 'CRTC · Assessment of Rogers networks after the 8 July 2022 outage', 'https://crtc.gc.ca/eng/publications/reports/xona2024.htm', 'Independent report');
+DV('pm_ms', 'The Register · WAN router IP address change blamed for Microsoft 365 outage', 'https://www.theregister.com/2023/01/30/wan_router_ip_address_change/', 'News report');
+DV('pm_slack', 'Slack Engineering · Slack\'s outage on January 4th 2021', 'https://slack.engineering/slacks-outage-on-january-4th-2021/', 'Postmortem');
+DV('pm_cf', 'Cloudflare · Cloudflare outage on July 17, 2020', 'https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/', 'Postmortem');
+DV('pm_cl', 'FCC · Report on the nationwide CenturyLink network outage of 27 December 2018', 'https://www.fcc.gov/document/fcc-report-centurylink-network-outage', 'Regulator report');
+DR(2328, 'OSPF Version 2');
+const INC = 'Real incidents';
+Object.assign(SC, {
+
+inc_fb: J(INC, 'Oct 2021 · DNS disappears with the backbone', 'Backbone command · BGP withdrawn · no DNS', 'User → resolver → DNS site → backbone → data centre', ['pm_fb', 'rfc4271', 'rfc1035'], [
+  N('User', 'PC', 'host', 'Internet', 'ORIGIN', 0, '192.0.2.10', 'A person opens the site. Before any connection can start, the name must resolve to an address, so the first packets go to a recursive resolver.', {set:IN(1, '192.0.2.10', '198.51.100.53', 50011, 53), docs:['rfc1035']}),
+  N('ISP resolver', 'DNS', 'server', 'ISP', 'RECURSIVE LOOKUP', 3, '198.51.100.53', 'The resolver asks the company\'s authoritative name servers. Its cache holds the answer only until the TTL runs out, so a failure shows up some minutes after it starts, not instantly.', {docs:['rfc1035']}),
+  N('Authoritative DNS site', 'NS', 'router', 'Company edge', 'DNS + BGP ANNOUNCE', 8, '203.0.113.53', 'Small edge sites answer DNS for the company and advertise the name servers\' addresses with BGP. By design, a site withdraws those advertisements when it cannot reach the data centres, because that looks like an unhealthy site.', {router:true, docs:['pm_fb', 'rfc4271']}),
+  N('Backbone', 'BB', 'router', 'Company backbone', 'INTER-DC LINKS', 20, 'private WAN', 'The private backbone joins every data centre and edge site. A command meant to check available capacity took down all backbone connections, and the audit tool that should have stopped it had a bug.', {router:true, docs:['pm_fb']}),
+  N('Data centre', 'DC', 'server', 'Data centre', 'DELIVERED', 24, '203.0.113.80', 'Once backbone connectivity was restored, the sites advertised again and everything came back.', {docs:['pm_fb']})
+], [
+  Fx('bgpdns', 2, 'drop', 'DNS site cannot reach the data centres: it withdraws its BGP routes', 'NO ROUTE TO DNS', 'The name servers vanish from the internet', 'With the backbone down, every DNS site judged itself unhealthy and withdrew the BGP advertisements for the name servers. Resolvers worldwide could no longer reach them, so lookups failed and retries piled up. Internal tools that depended on the same names also stopped working, which slowed the recovery.', '$ dig +trace example.com\n;; connection timed out; no servers could be reached\n$ whois -h whois.radb.net 203.0.113.0/24   # prefix still registered\n$ # route collectors show the prefix withdrawn', ['pm_fb', 'rfc4271']),
+  Fx('bbone', 3, 'drop', 'A capacity-check command takes down every backbone link', 'BACKBONE DOWN', 'The data centres are cut off from each other and from the edge', 'A routine maintenance job issued a command to assess backbone capacity. It unintentionally disconnected all backbone links, and a bug in the audit tool let it run. With no backbone, no site could reach any data centre.', '$ ping dc1.internal   # no reply from anywhere\n$ show isis neighbors   # empty', ['pm_fb'])
+], {}),
+
+inc_ptcl: J(INC, 'Feb 2008 · A /24 hijacks a video site', 'Longer-prefix hijack · BGP preference', 'Viewer → transit → hijacker → (should be) video site', ['pm_ptcl', 'rfc4271'], [
+  N('Viewer', 'PC', 'host', 'Internet', 'ORIGIN', 0, '192.0.2.44', 'A viewer opens a video. Their packets follow whichever BGP route their ISP has for the video site\'s address block.', {set:IN(2, '192.0.2.44', '198.51.100.20', 50022, 80), docs:['rfc4271']}),
+  N('Transit provider', 'TR', 'router', 'Backbone', 'LONGEST PREFIX WINS', 6, '198.51.100.1', 'Routers choose the most specific matching prefix before they compare anything else. The video site announced a /22. A /24 inside it is more specific, so it wins, whoever announced it.', {router:true, x:[TBL('Routes for 198.51.100.20', ['Prefix', 'Origin', 'Chosen'], [['198.51.100.0/22', 'video site', 'no'], ['198.51.100.0/24', 'local telecom', 'YES: longer match']], [1], 'Prefix length decides before path length.', {leak:[1]})], docs:['rfc4271']}),
+  N('Local telecom', 'ISP', 'router', 'Telecom', 'BLACKHOLE (intended local)', 9, '198.51.100.99', 'A national telecom wanted to block the site for its own customers and announced the /24 with a route to nowhere. The announcement also reached its upstream, which passed it on to the world.', {router:true, docs:['pm_ptcl']}),
+  N('Video site', 'SRV', 'server', 'Data centre', 'DELIVERED', 14, '198.51.100.20', 'Without the hijack, the packet ends here.', {docs:['pm_ptcl']})
+], [
+  Fx('hijack', 2, 'drop', 'More-specific /24 attracts the traffic and drops it', 'HIJACKED /24', 'Packets are black-holed at the telecom', 'The unauthorised /24 spread through the upstream provider. Because it was longer than the owner\'s /22, routers everywhere preferred it. The site\'s owner fought back by announcing the same /24 itself (a tie that AS-path length then decides) and the upstream finally withdrew the telecom\'s prefixes. Today, prefix filters and RPKI origin validation exist to stop exactly this.', '$ traceroute 198.51.100.20\n... ends inside the telecom\n$ whois -h whois.bgpmon.net 198.51.100.20   # origin AS differs', ['pm_ptcl', 'rfc4271'])
+], {}),
+
+inc_leak: J(INC, 'Jun 2019 · A route leak nobody filtered', 'BGP optimizer · more-specifics · no filters', 'User → big transit → small ISP → CDN', ['pm_vz', 'rfc4271'], [
+  N('User', 'PC', 'host', 'Internet', 'ORIGIN', 0, '192.0.2.77', 'A user reaches a site that sits behind a large CDN. Normally the packets cross a few big networks and arrive in tens of milliseconds.', {set:IN(3, '192.0.2.77', '198.51.100.88', 50033, 443), docs:['rfc4271']}),
+  N('Large transit provider', 'TR', 'router', 'Tier 1', 'ACCEPTS CUSTOMER ROUTES', 6, '198.51.100.2', 'This network accepted routes from a small customer without checking them against what the customer is allowed to announce. A leak from a customer should have stopped here.', {router:true, docs:['pm_vz']}),
+  N('Small steel-maker network', 'ORG', 'router', 'Customer', 'LEAKED MORE-SPECIFICS', 9, '203.0.113.5', 'An ISP\'s BGP optimizer split big blocks into more-specific routes to steer traffic, and passed them to this customer, who passed them to the large provider. They were never meant to leave the ISP.', {router:true, docs:['pm_vz']}),
+  N('CDN', 'CDN', 'server', 'Edge', 'DELIVERED', 14, '198.51.100.88', 'Without the leak, traffic goes straight to the CDN.', {docs:['pm_vz']})
+], [
+  Fx('leak', 2, 'drop', 'Leaked more-specifics send traffic through a network that cannot carry it', 'ROUTE LEAK', 'A small network is asked to carry a large slice of the internet', 'More than 20,000 prefixes were leaked and accepted. They were more specific than the real routes, so they won, and traffic for many large sites piled into a small network that could not handle it. Prefix filters by customer, max-prefix limits and RPKI would each have stopped it. The leak lasted a couple of hours.', '$ traceroute 198.51.100.88\n... via the small customer AS\n$ birdc show route for 198.51.100.88 all   # origin and AS path look wrong', ['pm_vz', 'rfc4271'])
+], {}),
+
+inc_dyn: J(INC, 'Oct 2016 · A DNS provider drowned', 'Botnet flood · managed DNS · retries', 'User → resolver → managed DNS → site', ['pm_dyn', 'rfc1035'], [
+  N('User', 'PC', 'host', 'Internet', 'ORIGIN', 0, '192.0.2.15', 'A user opens a popular site. Names, not addresses, are the first thing needed.', {set:IN(4, '192.0.2.15', '198.51.100.53', 50044, 53), docs:['rfc1035']}),
+  N('ISP resolver', 'DNS', 'server', 'ISP', 'RETRIES ON TIMEOUT', 3, '198.51.100.53', 'When the authoritative servers do not answer, resolvers retry. That makes more traffic exactly when the servers are already overloaded.', {docs:['rfc1035']}),
+  N('Managed DNS provider', 'NS', 'server', 'DNS provider', 'AUTHORITATIVE FOR MANY SITES', 7, '203.0.113.53', 'Many large sites used this one provider for their authoritative DNS. A botnet of compromised consumer devices sent masked TCP and UDP traffic on port 53 in waves, and the retries from resolvers made it worse.', {docs:['pm_dyn']}),
+  N('Web server', 'SRV', 'server', 'Data centre', 'DELIVERED', 12, '198.51.100.30', 'The sites themselves were up the whole time. Only the names could not be turned into addresses.', {docs:['pm_dyn']})
+], [
+  Fx('flood', 2, 'drop', 'DNS flood: servers cannot answer real queries', 'DNS OVERLOAD', 'Perfectly healthy sites become unreachable by name', 'Attack waves overloaded the provider\'s name servers. Lookups for every customer timed out. Users with the address cached still got through; everyone else did not. Using more than one DNS provider, and sensible TTLs, reduce the impact.', '$ dig example.com @ns1.provider.example\n;; connection timed out\n$ curl --resolve example.com:443:198.51.100.30 https://example.com   # works', ['pm_dyn', 'rfc1035'])
+], {}),
+
+inc_le: J(INC, 'Sep 2021 · The expired root certificate', 'Chain to an expired root · old OpenSSL', 'Client → TLS server (cross-signed chain)', ['pm_le', 'rfc5280', 'rfc8446'], [
+  N('Old API client', 'PC', 'host', 'Customer site', 'ORIGIN · OPENSSL 1.0.x', 0, '192.0.2.60', 'A device or script that has not been updated in years connects to an HTTPS API. It trusts the new root in theory, but its verification code picks the first chain it finds.', {set:IN(5, '192.0.2.60', '198.51.100.70', 50055, 443), docs:['rfc5280']}),
+  N('Load balancer', 'LB', 'proxy', 'Cloud edge', 'SENDS CHAIN', 5, '198.51.100.70', 'The server sends its certificate plus an intermediate that was cross-signed by an older root, so older devices could trust it. That older root expired on 30 September 2021.', {docs:['pm_le', 'rfc5280']}),
+  N('API', 'SRV', 'server', 'Cloud', 'DELIVERED', 7, '10.0.0.20', 'Only after the handshake succeeds do requests reach the application.', {docs:['rfc8446']})
+], [
+  Fx('chain', 1, 'drop', 'Verification follows the expired path and rejects the certificate', 'CERT EXPIRED', 'The server is fine; one client library refuses its chain', 'Old OpenSSL 1.0.x builds could not use the alternative chain that ends in the newer root, even when the newer root was installed. Once the older root expired, the connection failed with "certificate has expired". Updating the client, or removing the expired root from its trust store, fixes it.', '$ openssl s_client -connect api.example.com:443 -showcerts\nVerify return code: 10 (certificate has expired)\n$ openssl version   # 1.0.x', ['pm_le', 'rfc5280'])
+], {}),
+
+inc_rogers: J(INC, 'Jul 2022 · A removed filter floods the core', 'Distribution routers · filter removed · core crash', 'Subscriber → distribution → core → internet gateway', ['pm_rogers', 'rfc4271'], [
+  N('Subscriber', 'PC', 'host', 'Customer', 'ORIGIN', 0, '192.0.2.90', 'Phones and home internet shared the same IP core. Everything the customer does, calls and data, goes through it.', {set:IN(6, '192.0.2.90', '198.51.100.12', 50066, 443)}),
+  N('Distribution router', 'DR', 'router', 'Regional network', 'POLICY FILTER (ACL)', 4, '10.20.0.1', 'These routers learn routes and pass the ones that the core needs to the core routers. A filter limits which routes get passed on. During a planned upgrade, staff removed that filter from the configuration.', {router:true, docs:['pm_rogers']}),
+  N('Core router', 'CORE', 'router', 'IP core', 'NO OVERLOAD PROTECTION', 8, '10.0.0.1', 'The core received a flood of routing information and, with no overload limit configured, the routers crashed within minutes. User traffic could no longer be routed.', {router:true, docs:['pm_rogers']}),
+  N('Internet gateway', 'GW', 'router', 'Edge', 'DELIVERED', 11, '198.51.100.12', 'With the core healthy, traffic leaves the network normally.', {router:true, docs:['pm_rogers']})
+], [
+  Fx('filter', 2, 'drop', 'Filter removed: a route flood crashes the core routers', 'ROUTE FLOOD', 'The core runs out of capacity and stops forwarding', 'Without the filter, the distribution routers passed far more routes than the core could hold. The core routers crashed and kept crashing as they tried to recover. The service was out for about a day. Missing protections that the independent review pointed out: no limit on received routes in the core, and a change process that did not flag the removal as risky.', '$ show ip route summary   # millions of routes\n$ show logging | include memory\n$ ping gateway   # no route', ['pm_rogers', 'rfc4271'])
+], {}),
+
+inc_ms: J(INC, 'Jan 2023 · A WAN command forces recompute', 'WAN change · adjacency · forwarding', 'Client → region → WAN → cloud service', ['pm_ms', 'rfc2328'], [
+  N('Client', 'PC', 'host', 'Office', 'ORIGIN', 0, '192.0.2.120', 'A user in an office connects to a cloud service. The path crosses the provider\'s own wide-area network.', {set:IN(7, '192.0.2.120', '198.51.100.140', 50077, 443)}),
+  N('Region edge', 'EDGE', 'router', 'Cloud region', 'FORWARDS INTO WAN', 5, '10.1.0.1', 'The edge hands traffic to the provider\'s backbone, which links regions and connects to the internet.', {router:true}),
+  N('WAN router', 'WAN', 'router', 'Backbone', 'COMMAND ISSUED HERE', 10, '10.2.0.1', 'During a planned change to a router\'s IP address, a command was run that had not been through the full qualification process for this router type. Commands behave differently on different devices.', {router:true, docs:['pm_ms']}),
+  N('Cloud service', 'SVC', 'server', 'Region', 'DELIVERED', 14, '198.51.100.140', 'Once the WAN forwards normally, requests arrive.', {docs:['pm_ms']})
+], [
+  Fx('recompute', 2, 'drop', 'Every router re-computes adjacency and forwarding at once', 'WAN RECOMPUTE', 'Packets cannot be forwarded while tables rebuild', 'The command sent messages to the other routers in the WAN, and they all recomputed their adjacency and forwarding tables. During that time they could not forward packets correctly, so users saw high latency, timeouts and packet loss. The change was rolled back, and most services recovered within a couple of hours; full mitigation took about five and a half.', '$ ping service.example   # loss and spikes\n$ traceroute service.example   # stalls at the WAN\n$ show ospf neighbor   # flapping', ['pm_ms', 'rfc2328'])
+], {}),
+
+inc_slack: J(INC, 'Jan 2021 · A saturated transit gateway', 'Transit gateway · packet loss · autoscaling', 'Client → web tier → transit gateway → backend', ['pm_slack'], [
+  N('Client', 'PC', 'host', 'Internet', 'ORIGIN', 0, '192.0.2.200', 'Millions of people returned to work at the same hour after the holidays and connected at once.', {set:IN(8, '192.0.2.200', '198.51.100.160', 50088, 443)}),
+  N('Web tier', 'WEB', 'server', 'VPC A', 'AUTOSCALES ON LOAD', 4, '10.30.0.10', 'The web servers scale up when load grows. When the network between them and the backend dropped packets, they got slower, which looked like more load.', {docs:['pm_slack']}),
+  N('Transit gateway', 'TGW', 'router', 'Cloud network', 'MANAGED · EXPECTED TO SCALE', 9, 'TGW', 'A managed gateway joins several virtual networks. It is supposed to scale without being asked. This time it became overloaded and dropped packets, and the provider added capacity by hand.', {router:true, docs:['pm_slack']}),
+  N('Backend', 'DB', 'server', 'VPC B', 'DELIVERED', 11, '10.40.0.20', 'With capacity restored, requests complete again.', {docs:['pm_slack']})
+], [
+  Fx('tgw', 2, 'drop', 'The managed gateway drops packets under a sudden surge', 'TGW SATURATED', 'Packet loss makes autoscaling add servers that cannot help', 'Loss between tiers raised error rates, so the provisioning system tried to add about 1,200 web servers. They could not be set up, because provisioning also needed the saturated network. The fix was more gateway capacity, and then re-provisioning. Alerts on packet rate limits at network boundaries were added afterwards.', '$ ping backend.internal   # 20% loss\n$ aws cloudwatch get-metric-statistics ... PacketDropCountBlackhole\n$ curl -w "%{time_total}\\n" https://app.example.com', ['pm_slack'])
+], {}),
+
+inc_cf: J(INC, 'Jul 2020 · One line sends all traffic to one router', 'Router change · backbone congestion · 27 minutes', 'Client → edge site → backbone → origin', ['pm_cf', 'rfc4271'], [
+  N('Client', 'PC', 'host', 'Internet', 'ORIGIN', 0, '192.0.2.150', 'A user reaches a site through a CDN. The nearest edge site answers, and talks to the rest of the network over a private backbone.', {set:IN(9, '192.0.2.150', '198.51.100.180', 50099, 443)}),
+  N('Edge site', 'POP', 'router', 'Edge', 'NEAREST SITE', 4, '198.51.100.5', 'The edge site is healthy. When the backbone misroutes traffic, it can no longer reach the rest of the network.', {router:true, docs:['pm_cf']}),
+  N('Atlanta backbone router', 'ATL', 'router', 'Backbone', 'CHANGE MADE HERE', 8, '10.9.0.1', 'There was congestion on a backbone segment. To relieve it, engineers changed this router\'s configuration, meaning to remove its routes from the backbone. A one-line error made it attract everything instead.', {router:true, docs:['pm_cf']}),
+  N('Origin', 'SRV', 'server', 'Data centre', 'DELIVERED', 12, '198.51.100.180', 'When the router was disabled, traffic flowed normally again.', {docs:['pm_cf']})
+], [
+  Fx('atl', 2, 'drop', 'All backbone traffic is sent to one router, which is overwhelmed', 'BACKBONE TO ATL', 'About half the traffic disappears for 27 minutes', 'The mistaken change told other backbone routers that this router was the best path for everything. It was quickly overwhelmed and the sites that depended on the backbone failed. Disabling that router ended the outage. A maximum prefix limit on backbone BGP sessions was added afterwards.', '$ traceroute origin.example\n... every path via the same router\n$ show bgp summary   # one peer has all prefixes', ['pm_cf', 'rfc4271'])
+], {}),
+
+inc_cl: J(INC, 'Dec 2018 · Malformed packets loop for 37 hours', 'Management packets · broadcast · endless loop', 'Subscriber → access → transport → core', ['pm_cl'], [
+  N('Subscriber', 'PC', 'host', 'Customer', 'ORIGIN', 0, '192.0.2.250', 'A customer\'s data and voice traffic crosses a long-haul transport network.', {set:IN(10, '192.0.2.250', '198.51.100.200', 50110, 443)}),
+  N('Transport node', 'OTN', 'router', 'Transport network', 'CARRIES TRAFFIC + MANAGEMENT', 6, 'node A', 'The same optical nodes carry customer traffic and also exchange management packets with each other. A faulty management module started creating malformed packets on its own.', {router:true, docs:['pm_cl']}),
+  N('Neighbouring nodes', 'OTN', 'router', 'Transport network', 'REPLICATE THE PACKETS', 10, 'node B', 'The malformed packets carried a broadcast destination, so every connected node received them, replicated them, and sent them on. The process repeated without end, using up the capacity that customer traffic needed.', {router:true, docs:['pm_cl']}),
+  N('Core', 'CORE', 'server', 'Core', 'DELIVERED', 13, '198.51.100.200', 'With the module removed and nodes restarted, traffic flowed normally again.', {docs:['pm_cl']})
+], [
+  Fx('storm', 2, 'drop', 'Malformed management packets loop and consume the network', 'PACKET STORM', 'Customer traffic is starved, including emergency calls', 'The storm affected much of the fibre network for almost 37 hours, including 911 services in several states. Finding the source took long because the same network that carried the management traffic that engineers used was itself saturated. The report recommended better controls on management traffic and rapid ways to isolate a bad module.', '$ show interface counters   # broadcast packets climbing\n$ ping core.example   # high loss\n$ # management access slow or unreachable', ['pm_cl'])
+], {})
+});
+Object.assign(FMETA, {
+  'inc_fb/bgpdns':{sym:['dns', 'timeout'], cmd:['dig +trace example.com', 'whois -h whois.radb.net 203.0.113.0/24', 'show bgp ipv4 unicast 203.0.113.0/24']},
+  'inc_fb/bbone':{sym:['timeout'], cmd:['ping dc1.internal', 'show isis neighbors', 'show interfaces terse | match down']},
+  'inc_ptcl/hijack':{sym:['timeout', 'cross'], cmd:['traceroute 198.51.100.20', 'whois -h whois.bgpmon.net 198.51.100.20', 'show bgp ipv4 unicast 198.51.100.0/24']},
+  'inc_leak/leak':{sym:['timeout', 'cross'], cmd:['traceroute 198.51.100.88', 'birdc show route for 198.51.100.88 all', 'show bgp ipv4 unicast summary']},
+  'inc_dyn/flood':{sym:['dns', 'timeout'], cmd:['dig example.com @ns1.provider.example', 'dig +trace example.com', 'curl --resolve example.com:443:198.51.100.30 https://example.com']},
+  'inc_le/chain':{sym:['refused'], cmd:['openssl s_client -connect api.example.com:443 -showcerts', 'openssl version', 'curl -v https://api.example.com']},
+  'inc_rogers/filter':{sym:['timeout', 'scope'], cmd:['show ip route summary', 'show logging | include memory', 'show bgp summary']},
+  'inc_ms/recompute':{sym:['timeout', 'cross'], cmd:['ping service.example', 'traceroute service.example', 'show ospf neighbor']},
+  'inc_slack/tgw':{sym:['timeout', 'http'], cmd:['ping backend.internal', 'aws cloudwatch get-metric-statistics --namespace AWS/TransitGateway', 'curl -w "%{time_total}\\n" https://app.example.com']},
+  'inc_cf/atl':{sym:['timeout', 'scope'], cmd:['traceroute origin.example', 'show bgp summary', 'mtr -rw origin.example']},
+  'inc_cl/storm':{sym:['timeout', 'scope'], cmd:['show interface counters', 'ping core.example', 'show running-config | include storm-control']}
+});
+Object.assign(STORY, {
+  inc_fb:[['Names come first','No name, no connection.'],['The resolver asks the company','Until the cache expires.'],['The DNS site checks its health','It cannot reach any data centre, so it withdraws its routes.'],['The backbone is the root','A maintenance command removed it.'],['Restore the backbone','Everything advertises again.']],
+  inc_ptcl:[['A normal request','Follows the best BGP route.'],['The longest prefix wins','A /24 beats a /22.'],['The hijack','A local block leaked to the world.'],['The real site is bypassed','Until the prefix is withdrawn.']],
+  inc_leak:[['A normal request','Across a few big networks.'],['The big network did not filter','A customer\'s leak was accepted.'],['More-specifics steer traffic','Into a network too small for it.'],['The CDN is bypassed','Until the leak stops.']],
+  inc_dyn:[['Names first','Then the connection.'],['Resolvers retry','And make it worse.'],['One provider, many sites','A flood took the names offline.'],['Sites were up','Only the names failed.']],
+  inc_le:[['An old client','Picks the first chain it finds.'],['The server sends a cross-signed chain','Its older root expired.'],['The application','Never saw the request.']],
+  inc_rogers:[['One IP core','For phones and home internet.'],['The filter is removed','During an upgrade.'],['The core crashes','No overload protection.'],['The gateway waits','Until the core recovers.']],
+  inc_ms:[['A normal request','Through the provider\'s WAN.'],['The region edge','Hands traffic to the backbone.'],['A command on one router','Every router recomputes.'],['Service resumes','After rollback.']],
+  inc_slack:[['A busy morning','Everyone returns at once.'],['The web tier scales','But the network is the limit.'],['The managed gateway saturates','Packets are dropped.'],['Capacity added','Requests complete again.']],
+  inc_cf:[['A normal request','Nearest edge site.'],['The edge relies on the backbone','Which is now misrouted.'],['One line, one router','It attracts all traffic.'],['Disable the router','Traffic returns to normal.']],
+  inc_cl:[['A normal request','Over the transport network.'],['A faulty module','Creates malformed packets.'],['Broadcast and replicate','Without end.'],['Remove the module','Restart the nodes.']]
 });
 
 "use strict";
@@ -5959,7 +6140,7 @@ function bindPwa(){
 
 "use strict";
 /* ================= ui2.js (v9): home, command palette, header popovers, lab grid, footer, shortcuts ================= */
-const HBH_VERSION = '9.0';
+const HBH_VERSION = '10.0';
 const lsGet = (k, d) => { try{ const v = localStorage.getItem(k); return v === null ? d : v; }catch(_){ return d; } };
 const lsSet = (k, v) => { try{ localStorage.setItem(k, v); }catch(_){} };
 const railOrder = () => { const gs = [...new Set(Object.values(SC).map(s => s.group))]; return gs.flatMap(g => Object.keys(SC).filter(k => SC[k].group === g)); };
@@ -5978,9 +6159,9 @@ function drawHome(){
   const el = $('#homepane'), nJ = Object.keys(SC).length, nL = LABS.length, nD = Object.keys(DOCS).length, gs = [...new Set(Object.values(SC).map(s => s.group))];
   const cont = Object.keys(app.prog || {}).find(k => SC[k] && app.prog[k] && app.prog[k].max > 0 && !app.prog[k].done);
   const door = (k, ic, t, d) => `<button class="door" data-door="${k}"><span class="dic" aria-hidden="true">${ic}</span><b>${t}</b><span>${d}</span></button>`;
-  el.innerHTML = `<div class="home"><div class="hhero"><div class="htxt"><h1>Follow one packet.<br>See every hop.</h1><p>Real bytes, real checksums, and every rewrite explained. ${nJ} journeys and ${nL} interactive labs, free and offline.</p><div class="hcta"><button class="btn pri" data-door="follow">Follow a packet</button><button class="btn" id="hCmd">Search everything · Ctrl K</button></div></div>${heroSvg()}</div>
-  <div class="doors" role="list">${door('follow', '➜', 'Follow a packet', 'Pick a journey and step through every device. Watch each header change.')}${door('break', '✕', 'Break something', 'Switch on a real failure, such as a firewall drop or an MTU black hole, and see the symptoms.')}${door('learn', '◇', 'Learn a protocol', nL + ' small labs: TCP, BGP, DNS, BBR, ECMP, DDoS and more.')}${door('data', '▤', 'Use your own data', 'Paste a traceroute, tcpdump, ss, ip, conntrack or firewall rules.')}</div>
-  ${cont ? `<p class="hcont">Pick up where you left off: <button class="btn" data-j="${cont}">${esc(SC[cont].short)}</button></p>` : ''}
+  el.innerHTML = `<div class="home"><div class="hhero"><div class="htxt"><h1>Follow one packet.<br>See every hop.</h1><p>Real bytes, real checksums, and every rewrite explained. ${nJ} journeys and ${nL} interactive labs, free and offline.</p><div class="hcta"><button class="btn pri hstart" data-lp-start="start">Start here <small>2 min</small></button><button class="btn" data-door="follow">Follow a packet</button><button class="btn" id="hCmd">Search everything · Ctrl K</button></div></div>${heroSvg()}</div>
+  <div class="doors">${door('follow', '➜', 'Follow a packet', 'Pick a journey and step through every device. Watch each header change.')}${door('break', '✕', 'Break something', 'Switch on a real failure, such as a firewall drop or an MTU black hole, and see the symptoms.')}${door('learn', '◇', 'Learn a protocol', nL + ' small labs: TCP, BGP, DNS, BBR, ECMP, DDoS and more.')}${door('data', '▤', 'Use your own data', 'Paste a traceroute, tcpdump, ss, ip, conntrack or firewall rules.')}</div>
+  ${learnHomeHtml()}${cont && !LP.id ? `<p class="hcont">Pick up where you left off: <button class="btn" data-j="${cont}">${esc(SC[cont].short)}</button></p>` : ''}
   <h3>Browse by topic</h3><div class="chips hgroups">${gs.map(g => `<button class="chip" data-grp="${esc(g)}">${esc(g)} <small>${Object.values(SC).filter(s => s.group === g).length}</small></button>`).join('')}</div>
   <p class="hint">Simplified teaching models of real protocols. Everything runs in your browser and nothing is uploaded.</p></div>`;
 }
@@ -6000,6 +6181,8 @@ function cmdItems(){
   Object.entries(SC).forEach(([k, s]) => act('Journey', s.short, s.group + ' · ' + s.sub, () => { setJourney(k); }));
   const S = SCN(); S.faults.forEach(f => act('Fault', f.label, 'in ' + S.short, () => { if (app.page !== 'journey') app.page = 'journey'; setFault(f.id); }));
   LABS.forEach(([k, n, d]) => act('Lab', n, d + ' · ' + ((LABMETA[k] || [])[2] || ''), () => { app.lab = k; app.page = 'labs'; LABUI.keep = true; LABUI.open = false; renderAll(true); }));
+  PATHS.forEach(p => act('Path', p.title, p.outcome, () => pathStart(p.id)));
+  act('Action', 'Quiz me on this journey', 'Three quick questions', () => { app.page = 'journey'; renderAll(false); const q = $('#lquiz'); if (q){ q.open = true; q.scrollIntoView({block:'center'}); } });
   Object.entries(PAGES).forEach(([k, n]) => act('Page', n, '', () => { app.page = k; renderAll(true); }));
   act('Page', 'Home', 'The four doors', () => { app.page = 'home'; renderAll(true); });
   act('Action', 'Switch theme', 'Dark, light, high contrast', () => $('#bTheme').click()); act('Action', 'Colour-blind safe mode', 'Patterns and icons as well as colour', () => cbToggle());
@@ -6044,10 +6227,13 @@ function regroupHeader(){
   const lab = t => { const s = document.createElement('div'); s.className = 'hlab'; s.textContent = t; return s; };
   const cb = document.createElement('button'); cb.className = 'btn'; cb.id = 'bCb'; cb.textContent = 'Colour-blind safe'; cb.setAttribute('aria-pressed', 'false');
   const sh = document.createElement('button'); sh.className = 'btn'; sh.id = 'bKeys'; sh.textContent = 'Keyboard shortcuts (?)';
+  const gl = document.createElement('button'); gl.className = 'btn'; gl.id = 'bGl'; gl.setAttribute('aria-pressed', 'true'); gl.textContent = 'Explain terms on hover: on';
+  const snd = document.createElement('button'); snd.className = 'btn'; snd.id = 'bSnd'; snd.setAttribute('aria-pressed', 'false'); snd.textContent = 'Sound: off';
+  const lite = document.createElement('button'); lite.className = 'btn'; lite.id = 'bLite'; lite.textContent = 'Effects: auto';
   const hm = document.createElement('button'); hm.className = 'btn'; hm.id = 'bHome'; hm.textContent = 'Home';
   const search = document.createElement('button'); search.className = 'btn'; search.id = 'bCmd'; search.title = 'Search (Ctrl/Cmd K)'; search.innerHTML = 'Search <kbd>Ctrl K</kbd>';
   const jn = mk('journey', 'Journey', [lab('What if…?'), g('selF'), lab('Presentation'), g('bStory'), g('bCine'), g('bExplode'), hm]);
-  const vw = mk('view', 'View', [lab('Layer, view, zoom, detail'), top.querySelector('.hgrp'), lab('Appearance'), g('bTheme'), g('lang'), cb, sh]);
+  const vw = mk('view', 'View', [lab('Layer, view, zoom, detail'), top.querySelector('.hgrp'), lab('Appearance'), g('bTheme'), g('lang'), cb, gl, snd, lite, sh]);
   const ex = mk('export', 'Export', [g('bShare'), g('bExport')]);
   const tl = mk('probes', 'Probes', [top.parentElement.querySelector('.fxrow') || document.querySelector('.fxrow')]); tl.classList.add('probes');
   const pgw = mk('tools', 'Tools', TOOLPAGES.map(([k, n, d]) => { const b = document.createElement('button'); b.className = 'btn tpg'; b.dataset.page = k; b.innerHTML = `<b>${n}</b><small>${d}</small>`; return b; })); pgw.classList.add('pages');
@@ -6134,7 +6320,7 @@ function ensureCore(){
 function crumbHtml(){
   const g = geom(), S = g.S, ord = railOrder(), i = ord.indexOf(app.j), grp = ord.filter(k => SC[k].group === S.group), gi = grp.indexOf(app.j), done = grp.filter(k => (app.prog[k] || {}).done).length, nxt = ord[i + 1];
   return `<nav class="crumbs" aria-label="Where you are"><button data-cr="home">Home</button><span>›</span><button data-cr="grp">${esc(S.group)}</button><span>›</span><b>${esc(S.short)}</b><span>›</span><span>step ${app.s + 1} of ${g.count}</span></nav>
-  <div class="pathbar" title="${done} of ${grp.length} in this topic completed"><span>${esc(S.group)}: journey ${gi + 1} of ${grp.length}</span><div class="pbar2" role="progressbar" aria-valuemin="0" aria-valuemax="${grp.length}" aria-valuenow="${done}"><i style="width:${Math.round(done / grp.length * 100)}%"></i></div><small>${done}/${grp.length} done</small>${nxt ? `<button class="btn pri" data-next="${nxt}" title="Next in the learning path">Next: ${esc(SC[nxt].short)} →</button>` : ''}</div>`;
+  <div class="pathbar" title="${done} of ${grp.length} in this topic completed"><span>${esc(S.group)}: journey ${gi + 1} of ${grp.length}</span><div class="pbar2" role="progressbar" aria-label="Topic progress" aria-valuemin="0" aria-valuemax="${grp.length}" aria-valuenow="${done}"><i style="width:${Math.round(done / grp.length * 100)}%"></i></div><small>${done}/${grp.length} done</small>${nxt ? `<button class="btn pri" data-next="${nxt}" title="Next in the learning path">Next: ${esc(SC[nxt].short)} →</button>` : ''}</div>`;
 }
 function whatifHtml(){
   const S = SCN(); if (!S.faults.length) return '';
@@ -6189,6 +6375,299 @@ function bindCore(){
     const sh = e.target.closest('#sheetH'); if (sh){ const on = document.body.classList.toggle('sheet'); sh.setAttribute('aria-expanded', String(on)); return; }
   });
   $('#ibody').addEventListener('toggle', e => { const d = e.target; if (d && d.dataset && d.dataset.acc) ACC[d.dataset.acc] = d.open; }, true);
+}
+
+"use strict";
+/* ================= learn.js (v10): learning paths, check-yourself quiz, glossary on hover, challenge coaching =================
+   Pure functions (pathState, pathNext, quizMake, chCoach, glossMatch) are testable; the rest draws them. */
+
+/* ---------- 1. learning paths ---------- */
+const PATHS = [
+  {id:'start', title:'Start here: how a packet travels', level:1, mins:25, outcome:'Explain what happens between pressing Enter and seeing a page.', j:['web', 'dns', 'ping', 'dhcp', 'arp', 'vlan', 'cgnatpool']},
+  {id:'fix', title:'Troubleshoot like an SRE', level:2, mins:30, outcome:'Read a symptom, pick the layer, and name the command that proves it.', j:['ping', 'pmtud', 'dnsttl', 'sgnacl', 'netfilter', 'cgnatpool', 'email', 'wifi', 'ipv6nd']},
+  {id:'cloud', title:'AWS and hybrid networking', level:2, mins:35, outcome:'Trace traffic through subnets, gateways, peering, PrivateLink and VPN.', j:['aws', 'awspeer', 'awstgw', 'awspl', 'awsalb', 'hybrid', 'xregion', 'dxfail', 'azlb', 'cftun']},
+  {id:'multi', title:'Azure and Google Cloud', level:2, mins:35, outcome:'Compare how the other two clouds filter, route and balance traffic.', j:['azpeer', 'aznsg', 'azhub', 'azagw', 'azureudr', 'gcpnat', 'gcplb', 'gcppeer']},
+  {id:'k8s', title:'Kubernetes networking', level:2, mins:30, outcome:'Follow a request from outside the cluster to a pod, and through a mesh.', j:['k8s', 'k8snp', 'k8sing', 'k8spol', 'k8sdp', 'mesh', 'meshmtls']},
+  {id:'sec', title:'Security you can watch', level:2, mins:35, outcome:'See how attacks and defences change real packets.', j:['sgnacl', 'arp', 'synflood', 'dnsspoof', 'tlsmitm', 'dot1x', 'ztna', 'kerberos', 'ipsec', 'wg', 'gre']},
+  {id:'route', title:'Routing and the wide area', level:3, mins:40, outcome:'Reason about BGP, MPLS, EVPN, anycast and what breaks them.', j:['bgpflap', 'bgpleak', 'bgphijack', 'mpls', 'evpn', 'anycast', 'sdwan', 'nat64', 'osfip', 'vrrp', 'multicast', 'gtpu', 'satellite']},
+  {id:'apps', title:'Modern application protocols', level:2, mins:35, outcome:'Know what QUIC, HTTP/2, gRPC, MQTT, CoAP and SIP do differently.', j:['quic', 'quicmig', 'h2hol', 'ws', 'grpc', 'mqtt', 'coap', 'sip', 'cdn', 'api', 'dohj', 'cdncache']},
+  {id:'inc', title:'Real incidents, hop by hop', level:2, mins:45, outcome:'Replay ten public postmortems and name the missing safeguard in each.', j:['inc_fb', 'inc_ptcl', 'inc_leak', 'inc_dyn', 'inc_le', 'inc_rogers', 'inc_ms', 'inc_slack', 'inc_cf', 'inc_cl']},
+  {id:'iv', title:'Interview warm-up', level:2, mins:30, outcome:'Rehearse the questions that come up most: web request, DNS, NAT, load balancing, BGP.', j:['web', 'dns', 'netfilter', 'k8sdp', 'awsalb', 'bgpleak', 'quic', 'dnssec']}
+];
+const LVN = ['', 'Beginner', 'Intermediate', 'Advanced'];
+const LP = {id:lsGet('hbh-path', '')};
+function pathById(id){ return PATHS.find(p => p.id === id); }
+function pathJ(p){ return p.j.filter(k => SC[k]); }
+function pathState(p){ const js = pathJ(p), pr = k => (app.prog && app.prog[k]) || {}; return {total:js.length, done:js.filter(k => pr(k).done).length, started:js.filter(k => pr(k).max > 0).length}; }
+function pathNext(p, from){ const js = pathJ(p), pr = k => (app.prog && app.prog[k]) || {}, i = from ? js.indexOf(from) : -1; return js.slice(i + 1).find(k => !pr(k).done) || js.find(k => !pr(k).done) || js[0]; }
+function pathStart(id){
+  const p = pathById(id); if (!p) return; LP.id = id; lsSet('hbh-path', id); stopPlay(); lsSet('hbh-home', '1');
+  const k = pathNext(p); app.page = 'journey'; setJourney(k); renderAll(true); window.scrollTo(0, 0);
+  toast(p.title + ': ' + pathJ(p).indexOf(k) + ' of ' + pathJ(p).length + ' done');
+}
+function pathLeave(){ LP.id = ''; lsSet('hbh-path', ''); renderLearn(); }
+function pathCardHtml(p){
+  const st = pathState(p), pct = st.total ? Math.round(100 * st.done / st.total) : 0, cta = st.done >= st.total ? 'Replay' : st.started ? 'Continue' : 'Start';
+  return `<article class="pcard ${LP.id === p.id ? 'cur' : ''}"><div class="pring" style="--p:${pct}" role="img" aria-label="${st.done} of ${st.total} journeys done"><b>${st.done}/${st.total}</b></div>
+  <div class="pbody"><h3>${esc(p.title)}</h3><p>${esc(p.outcome)}</p><small>${LVN[p.level]} · about ${p.mins} min · ${st.total} journeys</small></div><button class="btn ${st.started ? '' : 'pri'}" data-lp-start="${p.id}" aria-label="${cta}: ${esc(p.title)}">${cta}</button></article>`;
+}
+function learnHomeHtml(){
+  const cur = LP.id && pathById(LP.id), st = cur && pathState(cur);
+  const cont = cur && st.done < st.total ? `<div class="hcontc"><div><small>Continue your path</small><b>${esc(cur.title)}</b><span>Next: ${esc(SC[pathNext(cur)].short)}</span></div><button class="btn pri" data-lp-start="${cur.id}">Continue</button></div>` : '';
+  return cont + `<h2 id="hpaths">Learning paths</h2><div class="paths">${PATHS.map(pathCardHtml).join('')}</div>`;
+}
+function ensureLearn(){
+  const c = $('#center'); if (!c || $('#lpath')) return;
+  const mk = (id, cls, after) => { const d = document.createElement('div'); d.id = id; d.className = cls; after.after(d); return d; };
+  mk('lpath', 'lpath', $('#crumb') || c.querySelector('.ctl'));
+  const q = document.createElement('details'); q.id = 'lquiz'; q.className = 'lquiz'; $('#whatif') ? $('#whatif').after(q) : c.querySelector('.narr').after(q);
+}
+function pathBarHtml(){
+  const p = LP.id && pathById(LP.id), js = p ? pathJ(p) : [], i = js.indexOf(app.j); if (!p || i < 0) return '';
+  const st = pathState(p), nx = pathNext(p, app.j);
+  return `<span class="lpl">Path</span><b>${esc(p.title)}</b><span class="lpc">journey ${i + 1} of ${js.length} · ${st.done} done</span>${nx && nx !== app.j ? `<button class="btn" data-lp-next="${nx}">Next: ${esc(SC[nx].short)} →</button>` : '<span class="lpc">Last journey in this path</span>'}<button class="btn" data-lp-exit aria-label="Leave this path">✕</button>`;
+}
+
+/* ---------- 2. check yourself ---------- */
+function lhash(s){ let h = 2166136261; for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function lsent(t){ const m = String(t || '').match(/^.*?[.!?](?=\s|$)/); return (m ? m[0] : String(t || '')).trim(); }
+function cleanTag(t){ return String(t || '').replace(/\s+/g, ' ').trim(); }
+function shuf(rng, a){ const r = a.slice(); for (let i = r.length - 1; i > 0; i--){ const j = Math.floor(rng() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; }
+function quizMake(jid, attempt){
+  const S = SC[jid]; if (!S) return []; const n = S.nodes, rng = chRng(lhash(jid) + (attempt || 0) * 977), qs = [], names = [...new Set(n.map(x => x.name))];
+  const mkq = (text, right, wrongs, why) => { const w = [...new Set(wrongs)].filter(x => x !== right); const opts = shuf(rng, [right, ...shuf(rng, w).slice(0, 3)]); return opts.length >= 2 ? {q:text, opts, a:opts.indexOf(right), why} : null; };
+  /* 1. next hop */
+  if (n.length >= 3){ const i = Math.floor(rng() * (n.length - 1)), cur = n[i], nx = n[i + 1];
+    const q = mkq(`After ${cur.name}, which device does the packet reach next?`, nx.name, names.filter(x => x !== cur.name), `${nx.name}: ${lsent(nx.does)}`); if (q) qs.push(q); }
+  /* 2. role of a device */
+  const mid = n.map((x, i) => i).filter(i => i > 0 && i < n.length - 1 && cleanTag(n[i].tag)); const ri = mid.length ? mid[Math.floor(rng() * mid.length)] : -1;
+  if (ri >= 0){ const nd = n[ri], right = cleanTag(nd.tag), others = n.map(x => cleanTag(x.tag)).filter(x => x && x !== right), pool = [];
+    Object.values(SC).forEach(s => s.nodes.forEach(x => { const t = cleanTag(x.tag); if (t && t !== right && !/ORIGIN|DELIVERED/.test(t)) pool.push(t); }));
+    const q = mkq(`What is the job of ${nd.name} here?`, right, [...others.filter(x => !/ORIGIN|DELIVERED/.test(x)), ...shuf(rng, [...new Set(pool)]).slice(0, 6)], lsent(nd.does)); if (q) qs.push(q); }
+  /* 3. fault location */
+  if (S.faults && S.faults.length){ const f = S.faults[Math.floor(rng() * S.faults.length)], at = n[f.at];
+    if (at){ const q = mkq(`With "${f.label}" switched on, where does the packet stop?`, at.name, names.filter(x => x !== at.name), `${f.title}. ${lsent(f.body)}`); if (q) qs.push(q); } }
+  /* 4. fallback for short journeys: destination */
+  if (qs.length < 3 && n.length >= 2){ const last = n[n.length - 1], pool = [];
+    Object.entries(SC).forEach(([k, s]) => { if (k !== jid) s.nodes.forEach(x => { if (x.name !== last.name && !names.includes(x.name)) pool.push(x.name); }); });
+    const q = mkq(`Which device is the destination in "${S.short}"?`, last.name, [...names.filter(x => x !== last.name), ...shuf(rng, [...new Set(pool)]).slice(0, 4)], `${last.name}: ${lsent(last.does)}`); if (q) qs.push(q); }
+  return qs;
+}
+const LQ = {j:'', attempt:0, qs:[], i:0, picks:[], seen:{}};
+function quizBest(jid){ try{ return (JSON.parse(lsGet('hbh-quiz', '{}')))[jid] || 0; }catch(_){ return 0; } }
+function quizSave(jid, sc){ try{ const o = JSON.parse(lsGet('hbh-quiz', '{}')); o[jid] = Math.max(o[jid] || 0, sc); lsSet('hbh-quiz', JSON.stringify(o)); }catch(_){} }
+function quizReset(){ LQ.j = app.j; LQ.qs = quizMake(app.j, LQ.attempt); LQ.i = 0; LQ.picks = []; }
+function quizHtml(){
+  if (LQ.j !== app.j) quizReset();
+  const qs = LQ.qs, best = quizBest(app.j);
+  if (!qs.length) return '';
+  if (LQ.i >= qs.length){
+    const sc = qs.filter((q, k) => LQ.picks[k] === q.a).length; quizSave(app.j, sc); const p = LP.id && pathById(LP.id), nx = p && pathJ(p).includes(app.j) ? pathNext(p, app.j) : '';
+    return `<div class="lqend" role="status"><b>${sc} of ${qs.length} correct</b><span>${sc === qs.length ? 'Nicely done.' : 'Replay the journey and look at the highlighted hop, then try new questions.'}</span><div class="labctl"><button class="btn" data-lq-again>Try new questions</button>${nx && nx !== app.j ? `<button class="btn pri" data-lp-next="${nx}">Next: ${esc(SC[nx].short)} →</button>` : ''}</div></div>`;
+  }
+  const q = qs[LQ.i], pk = LQ.picks[LQ.i], ans = pk !== undefined;
+  return `<div class="lqq"><p class="lqh">Question ${LQ.i + 1} of ${qs.length}</p><p class="lqt" id="lqt">${esc(q.q)}</p><div class="lqo" role="group" aria-labelledby="lqt">${q.opts.map((o, k) => `<button class="lqopt ${ans ? (k === q.a ? 'good' : k === pk ? 'bad' : '') : ''}" data-lq-pick="${k}" ${ans ? 'disabled' : ''} aria-pressed="${pk === k}">${esc(o)}</button>`).join('')}</div>
+  ${ans ? `<div class="lqx" role="status"><b>${pk === q.a ? 'Correct.' : 'Not quite.'}</b> ${esc(q.why)}</div><button class="btn pri" data-lq-next>${LQ.i + 1 >= qs.length ? 'See score' : 'Next question'}</button>` : ''}</div>`;
+}
+function drawQuiz(){
+  const d = $('#lquiz'); if (!d) return; const jr = app.page === 'journey'; d.hidden = !jr; if (!jr) return;
+  const qs = LQ.j === app.j ? LQ.qs : quizMake(app.j, LQ.attempt), best = quizBest(app.j), g = geom(), last = app.s >= g.count - 1;
+  const sum = `<summary>Check yourself <span class="lqs">${qs.length} questions${best ? ' · best ' + best + '/' + qs.length : ''}</span></summary>`;
+  const keep = d.open;
+  d.innerHTML = sum + `<div class="lqb" id="lqb">${quizHtml()}</div>`;
+  if (last && !LQ.seen[app.j] && !reduced){ LQ.seen[app.j] = 1; d.open = true; d.classList.add('pulse'); setTimeout(() => d.classList.remove('pulse'), 2400); } else d.open = keep;
+}
+
+/* ---------- 3. challenge coaching ---------- */
+const CH_LAYER = {drop:'The packet vanishes and nothing comes back. Think of a firewall rule, a missing route or a dead link.', mtu:'Small requests work but big ones hang. Think of a size limit on a link.', ttl:'The packet ran out of hops. Think of a loop or a TTL that is too small.', l7:'The network path works and the application answers with an error. Think of the app layer.'};
+function chCoach(q, wrongCount, stage, wrongOpts){
+  if (!q || wrongCount < 2) return null; const S = SC[q.j], f = S && S.faults.find(x => x.id === q.fid); if (!f) return null;
+  if (stage === 'hop'){
+    if (wrongCount >= 4){ const rest = q.hops.map((h, i) => i).filter(i => i !== q.hop && i !== 0).slice(0, 2); return {lvl:3, text:`Two devices that are not it: ${rest.map(i => q.hops[i].n).join(' and ')}. The packet gets as far as the device before the failing one.`}; }
+    if (wrongCount >= 3) return {lvl:2, text:`It happens in the "${q.hops[q.hop].z}" part of the path.`};
+    return {lvl:1, text:CH_LAYER[f.type] || CH_LAYER.drop};
+  }
+  if ((wrongOpts || []).length >= 2) return {lvl:2, text:`The answer starts with "${String(q.correct).split(' ').slice(0, 2).join(' ')}…"`};
+  return {lvl:1, text:CH_LAYER[f.type] || CH_LAYER.drop};
+}
+function chCoachPaint(){
+  const el = $('#chpane'); if (!el || !CH.q || CH.i >= CH.rounds || CH.stage === 'done') return; const c = chCoach(CH.q, CH.stage === 'hop' ? CH.wrong : CH.wrongOpts.length + CH.wrong, CH.stage, CH.wrongOpts); const old = el.querySelector('.coach'); if (old) old.remove(); if (!c) return;
+  const h = el.querySelector('.chhops'); if (!h) return; const d = document.createElement('div'); d.className = 'coach'; d.setAttribute('role', 'status'); d.innerHTML = `<b>Coach</b> ${esc(c.text)}`; h.before(d);
+}
+const _drawCh = drawChallenge; drawChallenge = function(){ _drawCh.apply(this, arguments); chCoachPaint(); };
+
+/* ---------- 4. glossary on hover ---------- */
+const GLOSS = {
+  'NAT':'Network Address Translation: a router rewrites addresses (and often ports) so many private hosts share one public address.',
+  'CGNAT':'Carrier-grade NAT: your ISP shares one public address among many customers, so you may not be reachable from outside.',
+  'SNAT':'Source NAT: rewrites the source address, usually so private hosts can reach the internet.',
+  'DNAT':'Destination NAT: rewrites the destination address, for example to forward a public port to a private server.',
+  'MTU':'Maximum Transmission Unit: the largest packet a link carries, commonly 1500 bytes on Ethernet.',
+  'MSS':'Maximum Segment Size: the largest TCP payload a host will accept, set during the handshake.',
+  'TTL':'Time To Live: a counter that each router lowers by one. At zero the packet is discarded, which stops loops.',
+  'SYN':'The first TCP packet: "I want to open a connection".',
+  'ACK':'A TCP acknowledgement: "I received everything up to this byte".',
+  'TCP':'Transmission Control Protocol: reliable, ordered delivery with a handshake, retransmission and congestion control.',
+  'UDP':'User Datagram Protocol: no handshake and no delivery guarantee, so it is fast and simple.',
+  'ICMP':'Internet Control Message Protocol: error and test messages such as ping replies and "TTL exceeded".',
+  'ARP':'Address Resolution Protocol: asks "who has this IPv4 address?" to learn a neighbour\'s MAC address.',
+  'MAC':'Media Access Control address: the hardware address used to deliver a frame on the local network.',
+  'VLAN':'Virtual LAN: splits one switch into separate broadcast domains using a tag.',
+  'BGP':'Border Gateway Protocol: how networks on the internet tell each other which addresses they can reach.',
+  'OSPF':'Open Shortest Path First: a link-state routing protocol used inside one organisation.',
+  'RPKI':'Resource Public Key Infrastructure: signed records that say which network may originate a prefix.',
+  'DNS':'Domain Name System: turns names like example.com into IP addresses.',
+  'DNSSEC':'DNS Security Extensions: signatures that let a resolver check an answer was not forged.',
+  'DHCP':'Dynamic Host Configuration Protocol: hands out an address, gateway and DNS server when a device joins a network.',
+  'TLS':'Transport Layer Security: encrypts and authenticates a connection, the "S" in HTTPS.',
+  'SNI':'Server Name Indication: the site name sent at the start of a TLS handshake so one IP can host many sites.',
+  'mTLS':'Mutual TLS: both client and server present certificates.',
+  'CDN':'Content Delivery Network: servers near users that cache and serve content.',
+  'WAF':'Web Application Firewall: filters HTTP requests for known attack patterns.',
+  'VPN':'Virtual Private Network: an encrypted tunnel across an untrusted network.',
+  'IPsec':'A suite of protocols that encrypts and authenticates IP packets, often for site-to-site VPNs.',
+  'GRE':'Generic Routing Encapsulation: wraps one packet inside another to carry it across a network.',
+  'VXLAN':'Virtual Extensible LAN: carries Layer 2 frames inside UDP so a Layer 2 network can span a Layer 3 one.',
+  'EVPN':'Ethernet VPN: uses BGP to share MAC and IP reachability in data-centre fabrics.',
+  'MPLS':'Multiprotocol Label Switching: forwards on short labels instead of looking up IP addresses at every hop.',
+  'QoS':'Quality of Service: giving some traffic priority over other traffic when a link is busy.',
+  'ECMP':'Equal-Cost Multi-Path: spreads flows across several equally good routes.',
+  'STP':'Spanning Tree Protocol: blocks redundant switch links to prevent Layer 2 loops.',
+  'VRRP':'Virtual Router Redundancy Protocol: two routers share one gateway address so one can take over.',
+  'PMTUD':'Path MTU Discovery: finding the largest packet that fits along a whole path.',
+  'checksum':'A small number computed from the data, used to detect corruption.',
+  'conntrack':'The Linux connection tracker: remembers each flow so NAT and stateful firewalls can match replies.',
+  'iptables':'The classic Linux firewall and NAT tool that edits netfilter rules.',
+  'netfilter':'The Linux kernel framework that filters and rewrites packets.',
+  'kube-proxy':'A Kubernetes component that programs rules so a Service address reaches one of its pods.',
+  'NodePort':'A Kubernetes Service type that opens the same port on every node.',
+  'Ingress':'Kubernetes rules for routing external HTTP requests to Services.',
+  'CNI':'Container Network Interface: the plugin that gives pods their network.',
+  'sidecar':'A helper container that runs beside an app container, for example a mesh proxy.',
+  'Envoy':'A widely used proxy that service meshes run as a sidecar.',
+  'gRPC':'A remote procedure call framework that runs over HTTP/2.',
+  'QUIC':'A transport built on UDP with encryption and multiplexed streams, used by HTTP/3.',
+  'anycast':'The same address is announced from many places, and routing sends you to the nearest.',
+  'multicast':'One packet delivered to many interested receivers instead of one.',
+  'IGMP':'Internet Group Management Protocol: hosts tell routers which multicast groups they want.',
+  'SLAAC':'Stateless Address Autoconfiguration: an IPv6 host builds its own address from a router\'s prefix.',
+  'MITM':'Man-in-the-middle: an attacker sits between two parties and can read or change traffic.',
+  'DDoS':'Distributed denial of service: many sources flood a target so real users cannot get through.',
+  'ZTNA':'Zero-trust network access: every request is checked for identity and device health, wherever it comes from.',
+  'SSO':'Single sign-on: one login for many applications.',
+  'MFA':'Multi-factor authentication: a second proof of identity, such as a code.',
+  'RADIUS':'A protocol that lets network devices ask a central server whether a user may connect.',
+  '802.1X':'Port-based network access control: a device must authenticate before the port passes traffic.',
+  'Kerberos':'A ticket-based login system used in many corporate networks.',
+  'JWT':'JSON Web Token: a signed token that carries claims about a user.',
+  'TGW':'AWS Transit Gateway: a hub that connects many VPCs and networks.',
+  'VPC':'Virtual Private Cloud: your own isolated network inside a cloud provider.',
+  'NACL':'Network ACL: a stateless allow/deny list on a subnet.',
+  'NSG':'Network Security Group: Azure\'s allow/deny rules for a subnet or network interface.',
+  'UDR':'User-defined route: a custom route in a cloud route table.',
+  'NVA':'Network virtual appliance: a firewall or router that runs as a VM.',
+  'PrivateLink':'A private connection to a service that never crosses the public internet.',
+  'peering':'A direct connection between two networks so they can exchange traffic.',
+  'BFD':'Bidirectional Forwarding Detection: very fast detection of a failed link.',
+  'RTT':'Round-trip time: how long a packet takes to go and come back.',
+  'jitter':'Variation in packet delay, which hurts voice and video.',
+  'SYN flood':'An attack that sends many SYNs and never finishes the handshake, filling the server\'s table.',
+  'IPv6':'The newer internet protocol with 128-bit addresses.',
+  'TCP/IP':'The protocol family the internet runs on.',
+  'HTTP/2':'A version of HTTP that multiplexes many requests over one connection.',
+  'HTTP/3':'HTTP over QUIC.',
+  'load balancer':'Spreads incoming requests over several servers.',
+  'default gateway':'The router a host uses for any address that is not on its own subnet.',
+  'prefix':'The network part of an address, written like 192.0.2.0/24.',
+  'route leak':'A route announced to a network that should never have received it.',
+  'blackhole':'A place where packets silently disappear.',
+  'resolver':'A server that looks up DNS answers on a client\'s behalf.',
+  'authoritative':'The DNS server that holds the real records for a domain.'
+};
+const GL = {on:lsGet('hbh-gl', '1') === '1', tip:null};
+const GLK = Object.keys(GLOSS).sort((a, b) => b.length - a.length), GLRX = new RegExp('(^|[^\\w/.-])(' + GLK.map(k => k.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&')).join('|') + ')(?![\\w/-])', 'g');
+function glossMatch(text, max){
+  const seen = new Set(), out = []; GLRX.lastIndex = 0; let m;
+  while ((m = GLRX.exec(text)) && out.length < (max || 6)){ const t = m[2]; if (seen.has(t)) continue; seen.add(t); out.push({term:t, at:m.index + m[1].length}); }
+  return out;
+}
+function glossApply(root){
+  if (!GL.on || !root) return;
+  const SKIP = 'code,pre,button,a,svg,textarea,select,abbr,script,style,input,summary,.hex,.gl';
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: n => (n.nodeValue.length > 2 && !n.parentElement.closest(SKIP)) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT}), nodes = []; let n; while ((n = w.nextNode())) nodes.push(n);
+  const used = new Set(); root.querySelectorAll('abbr.gl').forEach(a => used.add(a.dataset.term)); let budget = 6 - used.size;
+  for (const tn of nodes){
+    if (budget <= 0) break; const hits = glossMatch(tn.nodeValue, 3).filter(h => !used.has(h.term)); if (!hits.length) continue;
+    const h = hits[0]; used.add(h.term); budget--; const t = tn.nodeValue, a = document.createElement('abbr'); a.className = 'gl'; a.tabIndex = 0; a.dataset.term = h.term; a.textContent = h.term;
+    const after = tn.splitText(h.at); after.nodeValue = after.nodeValue.slice(h.term.length); tn.after(a);
+  }
+}
+function glossTip(el){
+  let tip = $('#gltip'); if (!tip){ tip = document.createElement('div'); tip.id = 'gltip'; tip.setAttribute('role', 'tooltip'); tip.hidden = true; document.body.appendChild(tip); }
+  if (!el){ tip.hidden = true; document.querySelectorAll('abbr.gl[aria-describedby]').forEach(a => a.removeAttribute('aria-describedby')); return; }
+  const t = el.dataset.term; tip.innerHTML = `<b>${esc(t)}</b> ${esc(GLOSS[t] || '')}`; tip.hidden = false; el.setAttribute('aria-describedby', 'gltip');
+  const r = el.getBoundingClientRect(), tw = Math.min(300, innerWidth - 16); tip.style.maxWidth = tw + 'px'; const th = tip.offsetHeight; let x = Math.max(8, Math.min(innerWidth - tw - 8, r.left)), y = r.bottom + 6; if (y + th > innerHeight - 8) y = Math.max(8, r.top - th - 6);
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+}
+function glToggle(){ GL.on = !GL.on; lsSet('hbh-gl', GL.on ? '1' : '0'); const b = $('#bGl'); if (b){ b.setAttribute('aria-pressed', String(GL.on)); b.textContent = GL.on ? 'Explain terms on hover: on' : 'Explain terms on hover: off'; } if (!GL.on){ glossTip(null); document.querySelectorAll('abbr.gl').forEach(a => a.replaceWith(document.createTextNode(a.textContent))); } else renderAll(false); }
+
+/* ---------- render hook and events ---------- */
+function renderLearn(){
+  ensureLearn(); const jr = app.page === 'journey', lp = $('#lpath'); if (!lp) return;
+  lp.hidden = !jr; if (jr){ const h = pathBarHtml(); lp.innerHTML = h; lp.hidden = !h; drawQuiz(); [$('.narr'), $('#ibody'), $('#faultBox')].forEach(glossApply); }
+  else { const q = $('#lquiz'); if (q) q.hidden = true; if (app.page === 'ch') glossApply($('#chpane')); }
+  const h1 = $('#pgh1'); if (h1){ h1.hidden = app.page === 'home'; h1.textContent = 'Hop by Hop: ' + ({journey: (SC[app.j] && SC[app.j].short) || 'journey', ch: 'Challenge mode'}[app.page] || app.page); }
+  document.body.dataset.lp = LP.id || '';
+}
+const _raL = renderAll; renderAll = function(a){ const r = _raL.apply(this, arguments); try{ renderLearn(); }catch(e){ if (window.console) console.error(e); } return r; };
+function bindLearn(){
+  document.addEventListener('click', e => {
+    const t = e.target; if (!t.closest) return;
+    let b;
+    if ((b = t.closest('[data-lp-start]'))){ pathStart(b.dataset.lpStart); return; }
+    if ((b = t.closest('[data-lp-next]'))){ stopPlay(); setJourney(b.dataset.lpNext); window.scrollTo(0, 0); return; }
+    if (t.closest('[data-lp-exit]')){ pathLeave(); return; }
+    if ((b = t.closest('[data-lq-pick]'))){ LQ.picks[LQ.i] = +b.dataset.lqPick; drawQuiz(); const x = $('#lquiz'); if (x) x.open = true; const nb = $('[data-lq-next]'); if (nb) nb.focus(); return; }
+    if (t.closest('[data-lq-next]')){ LQ.i++; drawQuiz(); const x = $('#lquiz'); if (x) x.open = true; const f = $('#lqt') || $('.lqend b'); if (f){ f.tabIndex = -1; f.focus(); } return; }
+    if (t.closest('[data-lq-again]')){ LQ.attempt++; quizReset(); drawQuiz(); const x = $('#lquiz'); if (x) x.open = true; const f = $('#lqt'); if (f){ f.tabIndex = -1; f.focus(); } return; }
+    if (t.id === 'bGl'){ glToggle(); return; }
+    const gl = t.closest('abbr.gl'); if (gl){ const same = $('#gltip') && !$('#gltip').hidden && gl.getAttribute('aria-describedby'); glossTip(same ? null : gl); return; }
+    if (!t.closest('#gltip')) glossTip(null);
+  });
+  document.addEventListener('mouseover', e => { const gl = e.target.closest && e.target.closest('abbr.gl'); if (gl) glossTip(gl); });
+  document.addEventListener('mouseout', e => { const gl = e.target.closest && e.target.closest('abbr.gl'); if (gl && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('abbr.gl'))) glossTip(null); });
+  document.addEventListener('focusin', e => { const gl = e.target.closest && e.target.closest('abbr.gl'); if (gl) glossTip(gl); });
+  document.addEventListener('focusout', e => { if (e.target.closest && e.target.closest('abbr.gl')) glossTip(null); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') glossTip(null); });
+  const b = $('#bGl'); if (b){ b.setAttribute('aria-pressed', String(GL.on)); b.textContent = GL.on ? 'Explain terms on hover: on' : 'Explain terms on hover: off'; }
+  renderLearn();
+}
+
+"use strict";
+/* ================= fx5.js (v10): packet personality, idle breathing, motion budget, quick sound and effects toggles ================= */
+const LITE = {mode:lsGet('hbh-lite', 'auto'), on:false, fps:0};
+function liteDecide(mode, fps, cores, mem){ return mode === '1' || (mode === 'auto' && ((cores || 8) <= 2 || (mem || 8) <= 2 || (fps > 0 && fps < 26))); }
+function liteApply(){
+  LITE.on = liteDecide(LITE.mode, LITE.fps, navigator.hardwareConcurrency, navigator.deviceMemory); document.body.classList.toggle('lite', LITE.on);
+  const b = $('#bLite'); if (b) b.textContent = 'Effects: ' + ({auto:'auto' + (LITE.on ? ' (lite)' : ''), '1':'lite', '0':'full'})[LITE.mode];
+}
+function liteProbe(){
+  if (LITE.mode !== 'auto' || reduced || navigator.webdriver) return;
+  setTimeout(() => { let n = 0, t0 = 0; const tick = ts => { if (!t0) t0 = ts; n++; if (ts - t0 < 1200) requestAnimationFrame(tick); else { LITE.fps = n / ((ts - t0) / 1000); liteApply(); } }; requestAnimationFrame(tick); }, 3500);
+}
+function sndSync(){ const b = $('#bSnd'); if (b){ b.setAttribute('aria-pressed', String(!!app.fx.snd)); b.textContent = 'Sound: ' + (app.fx.snd ? 'on' : 'off'); } }
+/* a protocol keeps its personality on the map: TCP is deliberate, UDP leaves a streak and never retries, ICMP pulses like an echo */
+function protoOf(v){ return v.icmpType !== undefined ? 'icmp' : v.udpCk !== undefined ? 'udp' : 'tcp'; }
+const _dpbF5 = drawPacketBody; drawPacketBody = function(o){ const r = _dpbF5.apply(this, arguments); const p = $('#pkt'); if (p && o && o.pk && o.pk.v) p.dataset.proto = protoOf(o.pk.v); return r; };
+const _reF5 = retransEcho; retransEcho = function(){ const p = $('#pkt'), pr = p && p.dataset.proto; if (pr === 'udp' || pr === 'icmp') return; return _reF5.apply(this, arguments); };
+function bindFx5(){
+  liteApply(); liteProbe(); sndSync();
+  document.addEventListener('click', e => {
+    const t = e.target; if (!t.closest) return;
+    if (t.id === 'bLite'){ LITE.mode = ({auto:'1', '1':'0', '0':'auto'})[LITE.mode]; lsSet('hbh-lite', LITE.mode); liteApply(); if (LITE.mode === 'auto') liteProbe(); toast('Effects: ' + ({auto:'automatic', '1':'lite (fewer animations)', '0':'full'})[LITE.mode]); }
+    else if (t.id === 'bSnd'){ app.fx.snd = app.fx.snd ? 0 : 1; saveFx(); fxUI(); sndSync(); if (app.fx.snd) sfx('tick'); }
+  });
+  document.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.fx === 'snd') setTimeout(sndSync, 0); });
 }
 
 "use strict";
@@ -6255,7 +6734,7 @@ function drawMap(){
   }
   SV('g', {id:'traf'}, root);
   S.nodes.forEach((nd, k) => {
-    const ng = SV('g', {class:'node', style:`--bi:${k}`, id:'nd' + k, tabindex:0, role:'button', 'aria-label':`Hop ${k}: ${nd.name}`}, root);
+    const ng = SV('g', {class:'node', style:`--bi:${k}`, id:'nd' + k, tabindex:0, role:'button', 'aria-label':`${nd.code} ${nd.name}, hop ${k}`}, root);
     SV('ellipse', {cx:scr[k][0], cy:scr[k][1], rx:36, ry:20.5, class:'nglow'}, ng);
     device(ng, nd.type, pts[k].gx, pts[k].gy);
     const [sx, sy] = scr[k];
@@ -6266,6 +6745,7 @@ function drawMap(){
     ng.addEventListener('click', () => { devHide(); goto(nodeFirstStep(k)); });
     ng.addEventListener('keydown', e => { if (e.key === 'Enter') goto(nodeFirstStep(k)); });
   });
+  root.querySelectorAll('.node').forEach((g, k) => { const tx = [...g.querySelectorAll('text')]; g.setAttribute('aria-label', tx.map(t => t.textContent.trim()).filter(Boolean).join(' ') + ', hop ' + k); tx.forEach(t => t.setAttribute('aria-hidden', 'true')); });
   SV('g', {id:'watch'}, svg); SV('g', {id:'fx'}, svg); SV('g', {id:'fx3'}, svg); SV('g', {id:'tag'}, svg); const tr = SV('g', {id:'trail'}, svg); for (let q = 0; q < TRAILN; q++) SV('circle', {r:3, class:'trl', cx:-999, cy:-999}, tr); trailPts = [];
   SV('g', {id:'ov'}, svg);
   const pk = SV('g', {id:'pkt'}, svg); SV('g', {id:'pbody', class:'pk'}, pk); SV('text', {id:'ptxt', class:'ptxt', x:0, y:-4}, pk); SV('text', {id:'pms', class:'pms', x:0, y:15}, pk); PREV_LAYERS = [];
@@ -6758,7 +7238,7 @@ function bind(){
   $('#detSel').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) setDetail(b.dataset.d === '1'); });
   $('#lang').addEventListener('change', e => { app.lang = e.target.value; try{ localStorage.setItem('hbh-lang', app.lang); }catch(_){} renderAll(false); });
   $('#tin').addEventListener('input', drawTrace);
-  bindPcap(); bindFx(); bindFx2(); bindFx3(); bindFx4(); bindLabs(); bindCh(); bindCustom(); bindPwa(); bindMobile(); bindUi2(); bindCore();
+  bindPcap(); bindFx(); bindFx2(); bindFx3(); bindFx4(); bindLabs(); bindCh(); bindCustom(); bindPwa(); bindMobile(); bindUi2(); bindCore(); bindLearn(); bindFx5();
   $('#bMenu').addEventListener('click', () => $('#rail').classList.toggle('open'));
   $('#whypane').addEventListener('click', e => {
     const sy = e.target.closest('[data-sym]'), rj = e.target.closest('[data-rj]');

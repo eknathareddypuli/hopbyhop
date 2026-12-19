@@ -14,6 +14,7 @@
 </head>
 <body>
 <header class="top">
+  <h1 class="sronly" id="pgh1">Hop by Hop</h1>
   <button class="btn menu" id="bMenu" aria-label="Journeys menu">☰ Journeys</button>
   <button class="btn more" id="bMore" aria-label="More controls" aria-expanded="false">⋯</button>
   <div class="brand"><b>Hop<span>by</span>Hop</b><small>EknathaLabs</small></div>
@@ -30,7 +31,7 @@
   <button class="btn" id="bTheme" aria-label="Change theme">Theme</button>
   <button class="btn" id="bStory" title="Story mode (S)">Story</button><button class="btn" id="bCine" title="Cinematic presentation: hands-free, with captions and optional voice-over">Present</button><button class="btn" id="bExplode" title="Explode the header stack (E)">Explode</button>
   <button class="btn pri" id="bInstall" hidden title="Install as an app: works offline">Install app</button><span id="netbadge" class="netbadge" hidden></span>
-  <span class="fxwrap"><button class="btn" id="bFx" aria-label="Effects" aria-haspopup="true">FX</button>
+  <span class="fxwrap"><button class="btn" id="bFx" aria-label="FX effects" aria-haspopup="true">FX</button>
     <div id="fxPop" class="fxpop" hidden>
       <label><input type="checkbox" data-fx="lat"><span>Latency physics<small>slow links look slow</small></span></label>
       <label><input type="checkbox" data-fx="q"><span>Queue view<small>buffers on routers and switches</small></span></label>
@@ -48,7 +49,7 @@
   <nav class="rail" id="rail" aria-label="Journeys"></nav>
   <section class="center" id="center">
     <div class="stagewrap">
-      <div id="stage"><svg id="map" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Isometric packet path"></svg></div>
+      <div id="stage"><svg id="map" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Isometric packet path"></svg></div>
       <div id="ztoast" class="ztoast" aria-hidden="true"></div><div id="ovmsg" class="ovmsg" aria-live="polite"></div>
       <div id="seq" class="seq" style="display:none"></div><div id="lanes" class="lanes" style="display:none"></div><div id="race" class="lanes" style="display:none"></div><div id="compare" class="lanes" style="display:none"></div><div id="devcard" class="devcard" aria-hidden="true"></div>
       <svg id="mini" class="mini" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
