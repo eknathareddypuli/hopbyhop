@@ -212,12 +212,9 @@ function ambStop(){ if (!app.fx.amb) return; app.fx.amb = 0; clearTimeout(AMB); 
 
 /* ---------- guided tour ---------- */
 const TOUR = [
-  {s:['#rail', '#bMenu'], t:'Pick a journey', d:'Each journey follows one real packet end to end: a web request, DNS, cloud paths, Kubernetes. On a phone, the ☰ button opens the list.'},
-  {s:['.stagewrap'], t:'Follow the packet', d:'The stack of slabs is the packet. Each slab is a header layer, and the ones that change at a device light up. Click any device to jump to it.'},
-  {s:['.ctl'], t:'Step, play or scrub', d:'Use ◀ ▶ or the arrow keys. Marks on the slider show NAT, tunnels, faults and the return path. Handshake and Stream replay TCP setup and slow start.'},
-  {s:['#right'], t:'What changed here', d:'Simple mode lists only what this device changed, in plain words. Switch to Detailed (key d) for every field, with links to the official RFC or cloud docs.'},
-  {s:['#selF'], t:'Break it on purpose', d:'Choose a fault to see how real failures look: TTL expiry, MTU black holes, firewall drops. Each one comes with the commands to diagnose it.'},
-  {s:['#bFx'], t:'Effects', d:'Turn latency physics, queues and camera effects on or off, enable sound, or start the hands-free ambient demo (key a).'}
+  {s:['.stagewrap', '#rail'], t:'Follow the packet', d:'Pick a journey on the left. The stack of slabs is the packet: each slab is a header layer, and the ones a device changes light up. Click any device to jump to it.'},
+  {s:['.ctl'], t:'Step, play or scrub', d:'Use the arrow keys, Space to play, or drag the slider. The Inspector on the right lists exactly what changed at this device.'},
+  {s:['#whatif', '.narr'], t:'Break it on purpose', d:'The "What if…?" chips switch on real failures: TTL expiry, MTU black holes, firewall drops. Press Ctrl K any time to search everything.'}
 ];
 let TI = -1;
 const vis = e => e && e.getClientRects().length > 0;

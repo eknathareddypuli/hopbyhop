@@ -11,6 +11,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>:root{
+  --chg-t:var(--chg);--ok-t:var(--ok);--accent-t:var(--accent);
   --bg:#10141f;--plate:#171d2d;--panel:#151a29;--panel2:#1c2336;--line:#2a3350;--text:#d6deef;--dim:#8f9bba;
   --accent:#f0b24a;--ok:#5fd1a0;--bad:#ef7480;--chg:#6cc3e6;
   --eth:#8b9cff;--ipc:#4cc9f0;--l4:#c792ea;--pay:#3ddc97;
@@ -20,7 +21,7 @@
 }
 :root[data-theme=light]{
   --bg:#e9f0fb;--plate:#f6f9ff;--panel:#ffffff;--panel2:#eef3fd;--line:#c4d3f0;--text:#0e1f4d;--dim:#566a9a;
-  --accent:#c77700;--ok:#0b8f5c;--bad:#d1293d;--chg:#0a7fb0;
+  --accent:#c77700;--ok:#0b8f5c;--bad:#d1293d;--chg:#0a7fb0;--chg-t:#086792;--ok-t:#067048;--accent-t:#8a5200;
   --eth:#4457d6;--ipc:#0a7fb0;--l4:#8a3fc0;--pay:#0b8f5c;
   --s-top:#ffffff;--s-lf:#d7e3ff;--s-rf:#bdd0fb;--ink:#1f3f9f;
 }
@@ -753,6 +754,103 @@ body.cine .top,body.cine .storyx,body.cine #sExit{opacity:0;pointer-events:none}
 }
 @media(max-width:860px){#labspane svg:not(.labchart),#chpane svg{max-width:100%;height:auto}}
 @media(max-width:860px){.ctl .btn{min-width:44px}}
+/* ===== v9 additions ===== */
+.findings{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.findings li{border:1px solid var(--line);border-left:4px solid var(--dim);border-radius:4px;background:var(--panel2);padding:8px 12px;font-size:13px}
+.findings li.ok{border-left-color:var(--ok)}.findings li.warn{border-left-color:var(--accent)}.findings li.bad{border-left-color:var(--bad)}
+.findings li span{color:var(--dim);font-size:12px}
+.labtbl{border-collapse:collapse;margin:10px 0;font-size:13px;width:100%}.labtbl th,.labtbl td{border:1px solid var(--line);padding:5px 9px;text-align:left}.labtbl tr.hit td{background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.labsteps{padding-left:20px;font-size:13px;line-height:1.6}.cap{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:10px;white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:12px}
+/* ===== v9 UI: home, palette, popovers ===== */
+.hpop{position:relative;display:inline-block}.hpt i{font-style:normal;opacity:.7;font-size:10px}
+.hdrop{position:absolute;top:calc(100% + 6px);left:0;z-index:40;min-width:250px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px;box-shadow:0 12px 32px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.hdrop[hidden]{display:none}@media(min-width:861px){.hdrop .hgrp{display:flex!important;flex-direction:column;gap:6px;align-items:stretch}}.hdrop .seg{flex-wrap:wrap}.hdrop select,.hdrop .btn{width:100%;text-align:left}
+.hlab{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin-top:4px}.hlab:first-child{margin-top:0}
+#bCmd kbd{font:inherit;font-size:10px;border:1px solid var(--line);border-radius:3px;padding:0 4px;margin-left:6px;color:var(--dim)}
+.brand{cursor:pointer}
+.home{max-width:1040px;margin:0 auto;padding:8px 4px 24px}
+.hhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;padding:18px 0 8px}
+.hhero h1{font-size:clamp(28px,4vw,44px);line-height:1.08;margin:0 0 12px;font-family:var(--sans);letter-spacing:-.02em}.hhero p{color:var(--dim);font-size:16px;line-height:1.55;max-width:46ch;margin:0 0 16px}
+.hcta{display:flex;gap:10px;flex-wrap:wrap}.hhsvg{width:100%;height:auto;max-height:260px;opacity:.95}
+.doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.door{display:flex;flex-direction:column;gap:6px;text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:16px;font:inherit;cursor:pointer;min-height:150px}
+.door b{font-size:17px}.door span:last-child{color:var(--dim);font-size:13px;line-height:1.45}.dic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--panel2);color:var(--accent);font-size:18px;border:1px solid var(--line)}
+.door:hover,.door:focus-visible{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.hgroups{margin-bottom:10px}.hcont{margin:0}
+.cmdk{position:fixed;inset:0;z-index:200;background:rgba(5,8,16,.55);display:flex;align-items:flex-start;justify-content:center;padding-top:12vh}
+.cmdbox{width:min(640px,92vw);background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.5);overflow:hidden}
+.cmdbox input{width:100%;box-sizing:border-box;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--text);font:inherit;font-size:16px;padding:14px 16px;outline:none}
+#cmdList{list-style:none;margin:0;padding:6px;max-height:50vh;overflow:auto}
+#cmdList li{display:grid;grid-template-columns:78px auto 1fr;gap:10px;align-items:baseline;padding:8px 10px;border-radius:6px;cursor:pointer}
+#cmdList li i{font-style:normal;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}#cmdList li span{color:var(--dim);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cmdList li.on,#cmdList li:hover{background:var(--panel2);box-shadow:inset 3px 0 0 var(--accent)}#cmdList li.none{display:block;color:var(--dim);cursor:default}
+.cmdft{display:flex;gap:16px;padding:8px 14px;border-top:1px solid var(--line);color:var(--dim);font-size:11px}
+.shortbox{padding:18px}.shortbox dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:10px 0 16px}.shortbox dt,.shortbox dd{margin:0}kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--line);background:var(--panel2);border-radius:4px;padding:1px 6px}
+.foot .fmeta{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}.foot .fmeta a{color:var(--chg)}.foot .fnote{color:var(--dim);margin-top:4px}
+/* labs grid */
+.labtools{display:grid;gap:8px;margin:10px 0}.labtools input[type=search]{max-width:340px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font:inherit}
+.labtabs{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.labtabs button{display:flex;flex-direction:column;gap:3px;text-align:left;min-height:96px;align-items:flex-start}.labtabs button small{margin-top:auto;color:var(--dim);font-size:11px}.labtabs button em{font-style:normal;font-size:10.5px;color:var(--ok)}
+.lv1{color:var(--ok)}.lv2{color:var(--chg)}.lv3{color:var(--accent)}.labtabs u{text-decoration:none;font-weight:700}
+/* core screen */
+.tline{margin:6px 4px 2px;padding:6px 0 22px;position:relative}.tltrack{position:relative;height:22px;margin:0 36px}.tltrack::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:var(--line)}
+.tlfill{position:absolute;left:0;top:10px;height:2px;background:var(--accent);transition:width .35s}
+.tln{position:absolute;top:0;transform:translateX(-50%);width:22px;height:22px;border:0;background:transparent;padding:0;cursor:pointer}.tln i{position:absolute;left:5px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--panel2);border:2px solid var(--dim);transition:transform .15s,background .2s}
+.tln.past i{background:var(--accent);border-color:var(--accent)}.tln.cur i{transform:scale(1.35);background:var(--accent);border-color:var(--text);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 25%,transparent)}
+.tln.bad i{background:var(--bad);border-color:var(--bad);border-radius:3px;transform:rotate(45deg) scale(1.1)}
+.tln span{position:absolute;top:24px;left:50%;transform:translateX(-50%);font-size:10.5px;color:var(--dim);white-space:nowrap}.tln.cur span{color:var(--text);font-weight:700}.tln.bad span{color:var(--bad)}
+.tln:hover i{transform:scale(1.25)}.tlret{display:block;text-align:center;color:var(--dim);font-size:11px;margin-top:20px}.tlret.bad{color:var(--bad)}
+.crumb{margin:8px 0 4px;display:grid;gap:6px}.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--dim)}.crumbs button{border:0;background:transparent;color:var(--chg);cursor:pointer;font:inherit;padding:0}.crumbs b{color:var(--text)}
+.pathbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--dim)}.pbar2{width:120px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.pbar2 i{display:block;height:100%;background:var(--ok);transition:width .4s}.pathbar .btn{margin-left:auto}
+.whatif{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.whatif .wl{font-weight:700;font-size:13px;margin-right:4px}
+.chip{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:4px 11px;font:inherit;font-size:12px;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.chip:hover{border-color:var(--accent)}.chip:active{transform:scale(.96)}.chip.on{background:color-mix(in srgb,var(--accent) 22%,var(--panel2));border-color:var(--accent);font-weight:700}.chip.bad.on{background:color-mix(in srgb,var(--bad) 22%,var(--panel2));border-color:var(--bad)}
+.narr{padding:14px 18px;border-left:4px solid var(--accent)}.narr .cap{font-size:17px;line-height:1.6;font-family:var(--sans)}.narr .cap b{font-family:var(--sans);color:var(--text);font-weight:700}
+.acc{border:1px solid var(--line);border-radius:6px;margin:8px 0;background:var(--panel2)}.acc>summary{cursor:pointer;padding:9px 12px;font-weight:700;font-size:13px;list-style:none}.acc>summary::-webkit-details-marker{display:none}.acc>summary::before{content:"▸";display:inline-block;width:16px;transition:transform .15s}.acc[open]>summary::before{transform:rotate(90deg)}.accb{padding:2px 12px 12px}
+.pinbox{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0}.pinbox.on{display:block;border:1px dashed var(--accent);border-radius:6px;padding:8px 10px}.pintbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}.pintbl th,.pintbl td{border:1px solid var(--line);padding:3px 7px;text-align:left}.pinchg{background:color-mix(in srgb,var(--accent) 22%,transparent);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fab,.sheeth{display:none}
+/* micro-interactions */
+.btn,.chip,.ri,.labtabs button,.door{transition:transform .12s,box-shadow .15s,background .15s,border-color .15s}.btn:active,.ri:active,.labtabs button:active,.door:active{transform:scale(.97)}.labtabs button:hover{transform:translateY(-1px);border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.rg.flash{animation:rgflash 1.2s}@keyframes rgflash{0%,60%{background:color-mix(in srgb,var(--accent) 35%,transparent)}100%{background:transparent}}
+.findings li,.acc,.tile{transition:border-color .2s}
+@media(prefers-reduced-motion:reduce){.btn,.chip,.ri,.door,.tln i,.tlfill,.pbar2 i,.labtabs button{transition:none!important}.rg.flash{animation:none}}
+/* colour-blind safe: Okabe-Ito colours plus icons and patterns */
+body.cb{--ok:#009e73;--bad:#d55e00;--chg:#56b4e9;--accent:#e69f00}
+body.cb .findings li.ok::before{content:"✓ "}body.cb .findings li.warn::before{content:"▲ "}body.cb .findings li.bad::before{content:"✕ "}body.cb .findings li b::before{content:none}
+body.cb .stamp.bad::before{content:"✕ "}body.cb .fr.chg{border-left:4px dashed var(--accent)}body.cb .fr.der{border-left:4px dotted var(--chg)}
+body.cb .tln.bad i{background:repeating-linear-gradient(45deg,var(--bad) 0 3px,var(--panel2) 3px 6px)}body.cb .chip.bad.on{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--bad) 30%,transparent) 0 4px,transparent 4px 8px)}
+body.cb .lv1::before{content:"● "}body.cb .lv2::before{content:"◆ "}body.cb .lv3::before{content:"▲ "}
+/* desktop: header popovers; mobile keeps the flat "more" panel */
+@media(max-width:860px){
+  .hpop{display:contents}.hpt{display:none!important}.hdrop,.hdrop[hidden]{display:contents!important}.hlab{display:none}.hdrop select,.hdrop .btn{width:auto}
+  #bCmd{display:none!important}body.mopt #bCmd{display:inline-block!important}
+  .home .hhero{grid-template-columns:1fr}.doors{grid-template-columns:1fr 1fr}.door{min-height:120px;padding:12px}
+  .labtabs{grid-template-columns:1fr 1fr!important;overflow:visible!important}.labtabs button{flex:none!important;min-height:92px}
+  .tltrack{margin:0 22px}.tln span{display:none}.tln.cur span{display:block}.tline{padding-bottom:26px}
+  .narr .cap{font-size:16px}.pathbar .btn{margin-left:0}.crumb .pathbar small{display:none}.whatif{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}.whatif .chip{flex:0 0 auto}
+  /* one-hand step button and bottom-sheet inspector */
+  body[data-pg=journey] .fab{display:grid;place-items:center;position:fixed;right:14px;bottom:calc(132px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;border:0;background:var(--accent);color:#10141f;font-size:22px;box-shadow:0 6px 18px rgba(0,0,0,.4);z-index:55;cursor:pointer}
+  body[data-pg=journey] .right{position:fixed;top:auto;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:50;max-height:68vh;overflow:auto;background:var(--panel);border-top:1px solid var(--line);border-radius:14px 14px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.35);transform:translateY(calc(100% - 38px));transition:transform .25s}
+  body[data-pg=journey].sheet .right{transform:none}
+  body[data-pg=journey] .sheeth{display:flex;align-items:center;gap:10px;width:100%;height:44px;border:0;background:transparent;color:var(--text);font:inherit;font-weight:700;position:sticky;top:0;background:var(--panel);z-index:2;justify-content:center;flex-direction:column;gap:2px;padding:6px 0 0}
+  body[data-pg=journey] .sheeth i{width:40px;height:4px;border-radius:2px;background:var(--dim)}body[data-pg=journey] .sheeth span{font-size:12px}
+  body[data-pg=journey] .center{padding-bottom:70px}body[data-pg=journey] .ctl{bottom:calc(112px + env(safe-area-inset-bottom))}
+}
+@media(max-width:860px) and (prefers-reduced-motion:reduce){body[data-pg=journey] .right{transition:none}}
+@media(max-height:520px) and (orientation:landscape){
+  .top{padding-top:4px;padding-bottom:4px}.top .brand small,.crumb,.tline span{display:none}.top #selF,.top .now{display:none!important}
+  body[data-pg=journey] .center{display:block;padding-bottom:56px}body[data-pg=journey] .ctl{position:static!important}body[data-pg=journey] .fxrow{display:none}
+  #map{height:min(62vh,230px)!important}.fab{bottom:calc(14px + env(safe-area-inset-bottom))!important}body[data-pg=journey] .right{bottom:0!important;max-height:80vh}
+}
+@media(min-width:861px){.top .prog{flex:0 1 240px;min-width:160px}}
+@media(max-width:860px){.chip{min-height:36px;padding:6px 12px}.crumbs button{min-height:32px}.door{min-height:120px}}
+
+.foot .fmeta a,.crumbs button{color:var(--chg-t)}.lv1,.labtabs button em{color:var(--ok-t)}.lv2{color:var(--chg-t)}.lv3{color:var(--accent-t)}
+.tln span{color:color-mix(in srgb,var(--dim) 65%,var(--text))}.tln.cur span{color:var(--text)}.tln.bad span{color:var(--bad)}
+:root[data-theme=light] .tln.bad span{color:#b01f31}
+.labpick{border:1px solid var(--line);border-radius:8px;background:var(--panel2);margin:10px 0;padding:0 12px 10px}.labpick>summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;padding:10px 0}.labpick>summary::-webkit-details-marker{display:none}
+.labpick .lpn{font-weight:700;font-size:15px}.labpick .lpd{color:var(--dim);font-size:12.5px}.labpick>summary em{margin-left:auto;font-style:normal;color:var(--chg-t);font-size:12px}.labpick>summary em::after{content:" ▾"}.labpick[open]>summary em::after{content:" ▴"}
 </style>
 </head>
 <body>
@@ -833,6 +931,7 @@ body.cine .top,body.cine .storyx,body.cine #sExit{opacity:0;pointer-events:none}
     <div class="tiles" id="ttiles"></div>
     <div id="tout"></div>
   </section>
+  <section class="tracepane" id="homepane" hidden></section>
   <section class="tracepane" id="whypane" hidden></section>
   <section class="tracepane" id="labspane" hidden></section>
   <section class="tracepane" id="chpane" hidden></section>
@@ -858,7 +957,7 @@ body.cine .top,body.cine .storyx,body.cine #sExit{opacity:0;pointer-events:none}
 <div id="storycap" class="storycap" hidden role="status" aria-live="polite"><div class="sk" id="sKick"></div><h3 id="sTitle"></h3><p id="sText"></p><div class="spips" id="sPips"></div><div class="sbtn"><button class="btn" id="sPrev">Back</button><button class="btn pri" id="sAuto">Auto</button><button class="btn" id="sNext">Next</button><button class="btn" id="sExit">Exit</button></div></div>
 <div id="ambBadge" class="ambbadge" hidden>● Ambient demo · click anywhere to stop</div>
 <div id="tour" class="tour" hidden role="dialog" aria-modal="true" aria-label="Quick tour"><div id="thole" class="thole"></div><div id="tcard" class="tcard"><small id="tstep"></small><h3 id="tt"></h3><p id="td"></p><div class="tbtn"><button class="btn" id="tskip">Skip</button><span></span><button class="btn" id="tback">Back</button><button class="btn pri" id="tnext">Next</button></div></div></div>
-<footer class="foot"><b>Private by design.</b> Everything runs in your browser. Nothing you paste or open (traceroute output, captures) is uploaded, and there are no cookies or analytics. Only your theme, language and progress are saved on this device. Journeys are simplified teaching models: real devices vary.</footer>
+<footer class="foot"></footer>
 <div class="toast" id="toast" role="status"></div>
 <script>"use strict";
 /* ================= official documentation registry =================
@@ -2628,6 +2727,244 @@ Object.assign(STORY, {
 });
 
 "use strict";
+/* ============ v9 batch 1: IPv6 ND, PMTUD, multicast, VRRP, L3VPN, WireGuard, TLS interception, 802.1X, zero trust, DoH ============ */
+const DR = (n, t, s) => { const id = 'rfc' + n; if (!DOCS[id]) DOCS[id] = {l:'RFC ' + n + ' · ' + t, u:R(n), k:'Standard', s:s || 'Standard'}; return id; };
+const DV = (id, l, u, s) => { if (!DOCS[id]) DOCS[id] = {l, u, k:'Vendor doc', s:s || 'Documentation'}; return id; };
+[[4861, 'Neighbor Discovery for IPv6'], [4862, 'IPv6 Stateless Address Autoconfiguration'], [3376, 'IGMPv3'], [5798, 'VRRP version 3'], [4364, 'BGP/MPLS IP VPNs'], [8402, 'Segment Routing architecture'], [4301, 'Security Architecture for IP'], [7296, 'IKEv2'], [5280, 'X.509 PKI certificates'], [2865, 'RADIUS'], [3580, 'IEEE 802.1X with RADIUS'], [8484, 'DNS over HTTPS'], [9293, 'TCP'], [1191, 'Path MTU discovery'], [8201, 'Path MTU discovery for IPv6'], [4443, 'ICMPv6'], [791, 'Internet Protocol'], [1812, 'Router requirements'], [4271, 'BGP-4'], [8200, 'IPv6 specification']].forEach(a => DR(a[0], a[1]));
+
+DV('nist800207', 'NIST SP 800-207 · Zero Trust Architecture', 'https://csrc.nist.gov/pubs/sp/800/207/final', 'NIST');
+const MK10 = i => MKM(200 + i);
+const Fx = (id, at, type, label, short, title, body, user, d, resp) => Object.assign({id, at, type, label, short, title, body, user, d}, resp ? {resp} : {});
+const TCPQ = (rows, rt, rrows) => ({l7:{title:rt ? rt[0] : 'Request', hdr:rows}, l7r:{title:rt ? rt[1] : 'Response', hdr:rrows || [['Status', 'OK']]}});
+const MCMAC = '01:00:5e:01:01:01';
+Object.assign(SC, {
+ipv6nd: J('Local network', 'IPv6 autoconfig and neighbour discovery', 'RA · SLAAC · DAD · NS/NA', 'Laptop → switch → router → IPv6 server', ['rfc4861', 'rfc4862', 'rfc8200'], [
+  N('Laptop', 'PC', 'host', 'LAN', 'ORIGIN · SLAAC', 0, '2001:db8:10:1:a8bb:ccff:fe00:1', 'Before sending data the laptop built its own address: it listened for a Router Advertisement, took the /64 prefix and appended an interface identifier, then checked with Duplicate Address Detection that nobody else uses it. To reach the gateway it must still learn its MAC with a Neighbour Solicitation, IPv6\'s replacement for ARP.', {set:{ethSrc:MK10(1), ethDst:MK10(2), ipSrc:'2001:db8:10:1:a8bb:ccff:fe00:1', ipDst:'2001:db8:99::10', sport:50100, dport:443}, docs:['rfc4862', 'rfc4861'], x:[TBL('Neighbour cache', ['Address', 'MAC', 'State'], [['fe80::1', MK10(2), 'REACHABLE'], ['(gateway)', '-', 'INCOMPLETE if NS fails']], [0], 'INCOMPLETE means the Neighbour Solicitation got no answer.', {ndp:[1]})]}),
+  N('Access switch', 'SW', 'switch', 'LAN', 'MLD SNOOPING · L2', 1, 'VLAN 10', 'Neighbour Solicitations go to a solicited-node multicast address, so the switch must forward those multicast frames. Switches that block ICMPv6 or mishandle multicast break IPv6 on the LAN while IPv4 keeps working.', {docs:['rfc4861']}),
+  N('Router', 'R', 'router', 'LAN', 'RA SOURCE · L3', 2, 'fe80::1', 'The router sends periodic Router Advertisements with the prefix and its own lifetime as default gateway. It then routes the packet and decrements the hop limit.', {router:true, set:{ethSrc:MK10(2), ethDst:MK10(3)}, docs:['rfc4861', 'rfc8200'], x:[TBL('Router Advertisement', ['Field', 'Value'], [['Prefix', '2001:db8:10:1::/64 (A=1, L=1)'], ['Router lifetime', '1800 s'], ['M / O flags', '0 / 0 (SLAAC only)']], [0], 'Without RAs the host has no global address and no default route.', {ra:[0]})]}),
+  N('IPv6 server', 'SRV', 'server', 'Internet', 'DELIVERED', 18, '2001:db8:99::10', 'Delivered over native IPv6, with no NAT in the path.', {docs:['rfc8200']})
+], [
+  Fx('ra', 2, 'drop', 'No Router Advertisements reach the host', 'NO RA', 'The host never gets a prefix or a default route', 'RA Guard or a firewall dropped the advertisements, or the router has them disabled. The laptop keeps only a link-local address (fe80::), so it can talk to its neighbours but nothing beyond. IPv4 still works, which makes this look like "the internet is half broken".', '$ ip -6 addr show dev eth0\n    inet6 fe80::a8bb:ccff:fe00:1/64 scope link   # no global address\n$ ip -6 route\nfe80::/64 dev eth0', ['rfc4861']),
+  Fx('ndp', 1, 'drop', 'ICMPv6 filtered on the LAN: neighbour discovery fails', 'NS DROP', 'The gateway\'s MAC address is never learnt', 'A switch ACL or host firewall blocks ICMPv6 types 135 and 136. The host sends Neighbour Solicitations but never sees an Advertisement, so the neighbour entry stays INCOMPLETE and no packet can leave. Never filter all of ICMPv6: IPv6 depends on it.', '$ ip -6 neigh show\nfe80::1 dev eth0  router  FAILED\n$ ping6 fe80::1%eth0   # no reply', ['rfc4861', 'rfc4443'])
+], {base:{proto:'tcp', flags:0x02, seq:0x2468ace0, ack:0, v6:true}, reply:{flags:0x12, seq:0x13579bdf, ack:0x2468ace1}, l7:HTTPQ([['Host', 'v6.example.com'], ['Accept', '*/*']])}),
+
+multicast: J('Local network', 'Multicast and IGMP', 'Group 239.1.1.1 · join · snooping', 'Camera → switch → router → receiver', ['rfc3376', 'rfc791'], [
+  N('Video source', 'CAM', 'host', 'Studio', 'ORIGIN · MULTICAST', 0, '10.2.0.10', 'One packet is sent to the group address 239.1.1.1. The destination MAC is the multicast MAC 01:00:5e:01:01:01, built from the low 23 bits of the group address. Only receivers that joined the group will get it.', {set:{ethSrc:MK10(21), ethDst:MCMAC, ipSrc:'10.2.0.10', ipDst:'239.1.1.1', sport:5004, dport:5004}, docs:['rfc3376']}),
+  N('Switch (IGMP snooping)', 'SW', 'switch', 'Studio', 'FORWARD TO MEMBERS', 1, 'VLAN 20', 'Without snooping a switch floods multicast to every port. With IGMP snooping it listens to join messages and sends the group only to ports that asked for it.', {docs:['rfc3376'], x:[TBL('Multicast group table', ['Group', 'Ports'], [['239.1.1.1', 'Gi0/3 (receiver), Gi0/24 (router)']], [0], 'No entry means the group is dropped or flooded depending on the switch.', {nosnoop:[0]})]}),
+  N('Multicast router', 'R', 'router', 'Core', 'PIM · REPLICATE', 3, '10.2.0.1', 'The router builds a distribution tree with PIM and copies the packet only toward subnets with members. The destination MAC stays the group MAC at every hop; only the source MAC changes.', {router:true, set:{ethSrc:MK10(22), ethDst:MCMAC}, docs:['rfc3376']}),
+  N('Receiver', 'PC', 'server', 'Office', 'JOINED · DELIVERED', 5, '10.3.0.50', 'The receiver sent an IGMP membership report for 239.1.1.1 and now gets the stream. When it leaves, the tree is pruned.', {set:{}, docs:['rfc3376']})
+], [
+  Fx('nosnoop', 1, 'drop', 'No IGMP querier or snooping broken: stream stops after ~260 s', 'NO MEMBERS', 'The switch ages out the group', 'The VLAN has no IGMP querier, so members never re-report and the switch times out the group entry (about 260 seconds). The video plays, then freezes for no obvious reason. Fix: configure a querier on the VLAN.', '$ show ip igmp snooping groups vlan 20\n# no entries for 239.1.1.1\n$ show ip igmp snooping querier', ['rfc3376']),
+  Fx('ttl', 2, 'ttl', 'TTL 1 on the stream: dies at the first router', 'TTL = 0', 'Multicast with TTL 1 never leaves the subnet', 'Many multicast applications default to TTL 1 to stay on the LAN. The first router decrements it to zero and discards the packet. The receiver on another subnet sees nothing even though joins and routing are fine.', '$ ip mroute\n$ tcpdump -ni eth0 host 239.1.1.1   # visible at source\n# nothing beyond the first router', ['rfc791'])
+], {base:{proto:'udp', payload:[0x80, 0x21, 0x00, 0x01, 0, 0, 0x03, 0xe8, 0xde, 0xad, 0xbe, 0xef], payName:'RTP video packet'}, reply:{payload:[0], payName:'(multicast has no reply)'}, l7:{title:'RTP stream to group', hdr:[['Group', '239.1.1.1:5004'], ['Payload type', '33 (MPEG-TS)']]}, l7r:{title:'No reply', hdr:[['Note', 'Receivers never answer a multicast stream']]}}),
+
+vrrp: J('Local network', 'VRRP gateway failover', 'Virtual IP · master election · gratuitous ARP', 'Client → switch → R1 (master) / R2 (backup) → server', ['rfc5798', 'rfc791'], [
+  N('Client', 'PC', 'host', 'LAN', 'ORIGIN · GW = VIP', 0, '192.168.1.50', 'The client\'s default gateway is 192.168.1.1: a virtual address owned by whichever router is currently master. The client has no idea there are two routers.', {set:{ethSrc:MK10(31), ethDst:MK10(32), ipSrc:'192.168.1.50', ipDst:'198.51.100.40', sport:50600, dport:443}, docs:['rfc5798']}),
+  N('Switch', 'SW', 'switch', 'LAN', 'L2 FORWARD', 1, 'VLAN 1', 'The switch learned the virtual MAC 00:00:5e:00:01:01 on the port of the current master.', {docs:['rfc5798']}),
+  N('R1 (VRRP master)', 'R', 'router', 'LAN', 'MASTER · VIP 192.168.1.1', 2, '192.168.1.2', 'R1 has the highest priority and answers ARP for the virtual IP with the virtual MAC. It sends VRRP advertisements to 224.0.0.18 every second. If R2 stops hearing them for about three intervals it takes over.', {router:true, set:{ethSrc:'00:00:5e:00:01:01', ethDst:MK10(33)}, docs:['rfc5798'], x:[TBL('VRRP state', ['Router', 'Priority', 'State'], [['R1', '110', 'MASTER'], ['R2', '100', 'BACKUP']], [0], 'On failure R2 becomes MASTER and sends a gratuitous ARP.', {masterdown:[0], splitbrain:[1]})]}),
+  N('Server', 'SRV', 'server', 'Internet', 'DELIVERED', 10, '198.51.100.40', 'Delivered.', {docs:['rfc791']})
+], [
+  Fx('masterdown', 2, 'drop', 'Master fails: about 3 s outage until the backup takes over', 'FAILOVER', 'Traffic is lost until R2 becomes master', 'R1 crashes. R2 waits for three missed advertisements (plus a skew time) before taking the virtual IP, then sends a gratuitous ARP so the switch and clients update. During those seconds every packet to the gateway is lost. Tune the advertisement interval, or use BFD, to shorten it.', '$ ping 198.51.100.40 -i 0.2\n# ~3 s of timeouts, then replies resume\n$ ip neigh show 192.168.1.1   # MAC changes', ['rfc5798']),
+  Fx('splitbrain', 1, 'drop', 'Advertisements blocked: both routers think they are master', 'SPLIT BRAIN', 'Two masters answer ARP for the same address', 'A switch filter drops multicast 224.0.0.18, so each router believes the other is dead and claims the virtual IP. Clients get flapping ARP replies and see intermittent loss and duplicate-address warnings. Fix: allow VRRP (IP protocol 112) between the routers.', '$ arp -a | grep 192.168.1.1   # MAC keeps changing\n$ tcpdump -ni eth0 proto 112   # no peer adverts', ['rfc5798'])
+], {}),
+
+tlsmitm: J('Security', 'TLS inspection and certificate pinning', 'Corporate proxy · private CA · pinned apps', 'Browser → TLS proxy → real server', ['rfc8446', 'rfc5280'], [
+  N('Laptop', 'PC', 'host', 'Corporate network', 'ORIGIN', 0, '10.20.0.15', 'The browser opens a TLS connection to bank.example. It trusts the company\'s private CA because IT installed it on the laptop.', {set:{ethSrc:MK10(61), ethDst:MK10(62), ipSrc:'10.20.0.15', ipDst:'203.0.113.80', sport:50900, dport:443}, docs:['rfc8446']}),
+  N('Inspection proxy', 'PX', 'proxy', 'Corporate edge', 'TERMINATE + RE-ENCRYPT', 4, '10.20.0.1', 'The proxy intercepts the handshake, creates a certificate for bank.example signed by the corporate CA, and presents it. It then opens its own TLS session to the real server. It can read, filter and log everything in between.', {router:true, reset:true, set:{ipSrc:'198.51.100.2', sport:41500, ethSrc:MK10(62), ethDst:MK10(63)}, docs:['rfc5280'], x:[TBL('Certificate seen by the client', ['Field', 'Value'], [['Subject', 'bank.example'], ['Issuer', 'Corp Inspection CA'], ['Public pin', 'differs from the real certificate']], [1, 2], 'An app that pins the real key rejects this.', {pin:[2], ca:[1]})]}),
+  N('Real server', 'SRV', 'server', 'Internet', 'DELIVERED', 25, '203.0.113.80', 'The server sees the proxy as the client and has no idea an employee is behind it.', {docs:['rfc8446']})
+], [
+  Fx('pin', 1, 'drop', 'Pinned app rejects the proxy\'s certificate', 'PIN FAIL', 'The app aborts: the key is not the one it expects', 'Mobile apps and some desktop clients pin the server\'s public key, so a certificate issued by any other CA is refused even if the system trusts that CA. Banking and update clients commonly do this. Exempt them from inspection by domain.', 'curl: (60) SSL certificate problem\nApp: "secure connection failed"\n$ openssl s_client -connect bank.example:443 | grep issuer', ['rfc5280']),
+  Fx('ca', 1, 'drop', 'Device does not trust the inspection CA', 'UNTRUSTED CA', 'Browsers show a certificate warning for every site', 'A device that never received the corporate root CA (a personal phone, a container, a Linux CLI with its own trust store) cannot validate the proxy\'s certificates. Everything over HTTPS fails with an untrusted issuer error until the CA is installed in the right trust store.', 'curl: (60) unable to get local issuer certificate\n$ update-ca-certificates   # after adding the corporate CA', ['rfc5280'])
+], {}),
+
+dot1x: J('Security', '802.1X port authentication', 'EAP · RADIUS · dynamic VLAN', 'Laptop → switch port → RADIUS → network', ['rfc3580', 'rfc2865'], [
+  N('Laptop (supplicant)', 'PC', 'host', 'Desk port', 'ORIGIN · EAPOL', 0, '10.30.0.25', 'Until it authenticates, the switch port passes only EAPOL frames. The laptop proves its identity with a certificate or credentials inside EAP, which the switch relays but cannot read.', {set:{ethSrc:MK10(71), ethDst:MK10(72), ipSrc:'10.30.0.25', ipDst:'10.30.9.10', sport:51000, dport:443}, docs:['rfc3580']}),
+  N('Access switch (authenticator)', 'SW', 'switch', 'Wiring closet', 'PORT AUTHORIZED', 1, 'Gi1/0/12', 'The switch wraps the EAP exchange into RADIUS and sends it to the server. On Access-Accept it opens the port and may place it in the VLAN the server returns.', {docs:['rfc3580', 'rfc2865'], x:[TBL('Port state', ['Port', 'State', 'VLAN'], [['Gi1/0/12', 'authorized', '30 (from RADIUS)']], [0], 'Unauthorized means only EAPOL passes.', {reject:[0], radiusdown:[0]})]}),
+  N('RADIUS server', 'AAA', 'server', 'Datacentre', 'ACCESS-ACCEPT', 3, '10.30.1.5', 'The server checks the certificate or credentials against the directory and replies Access-Accept with attributes such as the VLAN. Down or unreachable, nobody can authenticate.', {docs:['rfc2865']}),
+  N('Application server', 'SRV', 'server', 'Network', 'DELIVERED', 5, '10.30.9.10', 'After authorisation the normal packet flows.', {docs:['rfc3580']})
+], [
+  Fx('reject', 1, 'drop', 'Access-Reject: bad or expired client certificate', 'REJECTED', 'The port stays closed', 'The RADIUS server rejects the identity (expired certificate, unknown user, wrong CA). The switch keeps the port unauthorised or moves it to a guest VLAN. The user sees the link light on but no network.', 'switch# show authentication sessions interface gi1/0/12\n  Status: Unauthorized\nRADIUS log: Access-Reject (certificate expired)', ['rfc2865']),
+  Fx('radiusdown', 1, 'drop', 'RADIUS unreachable: nobody can log in', 'AAA DOWN', 'The switch cannot reach the authentication server', 'A firewall rule or an outage means no response to Access-Request. Depending on policy the port stays closed (fail closed) or falls into a critical VLAN. Without a fallback, a RADIUS outage takes down every wired desk.', 'switch# show radius statistics\n  Timeouts: 42\nswitch# test aaa group radius user pass new-code', ['rfc2865'])
+], {}),
+
+ztna: J('Security', 'Zero-trust access', 'Identity-aware proxy · device posture · per-app policy', 'User → identity-aware proxy → private app', ['nist800207', 'rfc8446'], [
+  N('Laptop', 'PC', 'host', 'Anywhere', 'ORIGIN', 0, '100.64.2.7', 'There is no VPN and no trusted network. The browser connects to the application\'s public name, and the request is evaluated on its own merits.', {set:{ethSrc:MK10(81), ethDst:MK10(82), ipSrc:'100.64.2.7', ipDst:'203.0.113.90', sport:51100, dport:443}, docs:['nist800207']}),
+  N('Identity-aware proxy', 'IAP', 'proxy', 'Cloud edge', 'AUTHN · POSTURE · POLICY', 12, '203.0.113.90', 'The proxy checks who you are (single sign-on and MFA), what device you are on (disk encryption, patch level, managed or not), and whether policy lets this person use this application right now. Only then does it forward the request.', {router:true, reset:true, set:{ipSrc:'10.50.0.4', ipDst:'10.50.1.20', sport:42000, dport:8080, ethSrc:MK10(82), ethDst:MK10(83)}, docs:['nist800207'], x:[TBL('Access decision', ['Signal', 'Value', 'Result'], [['Identity', 'alice@corp, MFA passed', 'allow'], ['Device', 'managed, disk encrypted', 'allow'], ['Policy', 'finance-app: group finance', 'allow']], [0, 1, 2], 'Any failed signal denies the request.', {posture:[1], expired:[0]})]}),
+  N('Private app', 'APP', 'server', 'Private network', 'DELIVERED', 14, '10.50.1.20', 'The app is never exposed to the internet. A connector makes an outbound connection to the proxy, so there is no inbound firewall hole.', {docs:['nist800207']})
+], [
+  Fx('posture', 1, 'l7', 'Device posture fails (403)', '403 DEVICE', 'The proxy denies an unmanaged device', 'The user is who they say they are, but the laptop fails posture: the disk is not encrypted or the OS is out of date. Policy denies access to the finance app. The user sees a clear block page rather than a timeout.', '$ curl -i https://finance.corp.example\nHTTP/2 403\nx-denied-reason: device-posture', ['nist800207'], {title:'HTTP/1.1 403 Forbidden', hdr:[['x-denied-reason', 'device-posture'], ['content-type', 'text/html']]}),
+  Fx('expired', 1, 'l7', 'Session or token expired (401)', '401 TOKEN', 'The identity token has expired', 'Short-lived tokens limit damage if stolen. When one expires the proxy answers 401 and redirects to sign-in. Long-running API clients that do not refresh tokens fail at exactly the same time every day.', '$ curl -i https://api.corp.example\nHTTP/2 401\nwww-authenticate: Bearer error="invalid_token"', ['nist800207'], {title:'HTTP/1.1 401 Unauthorized', hdr:[['www-authenticate', 'Bearer error="invalid_token"']]})
+], {}),
+});
+Object.assign(FMETA, {
+  'ipv6nd/ra':{sym:['timeout', 'scope'], cmd:['ip -6 addr show', 'ip -6 route', 'rdisc6 eth0']},
+  'ipv6nd/ndp':{sym:['timeout'], cmd:['ip -6 neigh show', 'ping6 fe80::1%eth0', 'tcpdump -ni eth0 icmp6']},
+  'multicast/nosnoop':{sym:['timeout'], cmd:['show ip igmp snooping groups', 'show ip igmp snooping querier', 'tcpdump -ni eth0 igmp']},
+  'multicast/ttl':{sym:['scope', 'timeout'], cmd:['ip mroute', 'tcpdump -ni eth0 host 239.1.1.1', 'show ip pim neighbor']},
+  'vrrp/masterdown':{sym:['timeout'], cmd:['ip neigh show 192.168.1.1', 'journalctl -u keepalived', 'ping -i 0.2 198.51.100.40']},
+  'vrrp/splitbrain':{sym:['timeout', 'scope'], cmd:['arp -a', 'tcpdump -ni eth0 proto 112', 'ip addr show | grep 192.168.1.1']},
+  'tlsmitm/pin':{sym:['refused'], cmd:['openssl s_client -connect bank.example:443 -showcerts', 'curl -v https://bank.example', 'openssl x509 -noout -issuer -in cert.pem']},
+  'tlsmitm/ca':{sym:['refused'], cmd:['curl -v https://example.com', 'update-ca-certificates', 'openssl s_client -connect example.com:443 | grep issuer']},
+  'dot1x/reject':{sym:['timeout', 'scope'], cmd:['show authentication sessions', 'tail -f /var/log/radius/radius.log', 'wpa_cli status']},
+  'dot1x/radiusdown':{sym:['timeout'], cmd:['show radius statistics', 'test aaa group radius user pass new-code', 'tcpdump -ni eth0 udp port 1812']},
+  'ztna/posture':{sym:['http'], cmd:['curl -i https://finance.corp.example', 'warp-cli status', 'osqueryi "select * from disk_encryption"']},
+  'ztna/expired':{sym:['http'], cmd:['curl -i https://api.corp.example', 'jwt decode $TOKEN', 'date -u']}
+});
+Object.assign(STORY, {
+  ipv6nd:[['Build an address','The host listens for a Router Advertisement and appends its own identifier to the prefix.'],['Find the gateway','Neighbour Solicitation replaces ARP.'],['The router answers and routes','It also keeps advertising itself.'],['Delivered','Native IPv6 with no NAT.']],
+  multicast:[['One packet, many receivers','The group address is the destination.'],['Only members get it','The switch uses the joins it overheard.'],['The router copies it where needed','PIM builds the tree.'],['A member receives it','Leaving prunes the branch.']],
+  vrrp:[['The gateway is virtual','Clients use one address.'],['The switch follows the MAC','It learned it from the master.'],['The master routes','The backup waits and listens.'],['Delivered','Failover changes who answers, not the address.']],
+  tlsmitm:[['A normal HTTPS request','The browser trusts the corporate CA.'],['The proxy impersonates the site','It re-encrypts to the real server.'],['The server sees the proxy','Pinned apps refuse the substitute.']],
+  dot1x:[['Only EAPOL passes','The port is closed until authenticated.'],['The switch relays to RADIUS','It cannot read the credentials.'],['Accept or reject','Attributes can set the VLAN.'],['Normal traffic','Once the port is authorised.']],
+  ztna:[['No trusted network','Every request is evaluated.'],['Identity, device and policy','All three must pass.'],['A private app','Reached only through the proxy.']]
+});
+
+"use strict";
+/* ============ v9 batch 2: cloud, platform and application protocols ============ */
+[[7540, 'HTTP/2'], [7230, 'HTTP/1.1 messaging'], [4120, 'Kerberos V5'], [3261, 'SIP'], [3550, 'RTP'], [7252, 'CoAP'], [4301, 'Security Architecture for IP'], [7296, 'IKEv2'], [9113, 'HTTP/2']].forEach(a => DR(a[0], a[1]));
+DV('mqtt5', 'MQTT Version 5.0 (OASIS)', 'https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html', 'OASIS Standard');
+DV('grpcdoc', 'gRPC over HTTP/2', 'https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md', 'Specification');
+DV('k8ssvc', 'Kubernetes: Services, Load Balancing and Networking', 'https://kubernetes.io/docs/concepts/services-networking/', 'Vendor doc');
+DV('azudr', 'Azure virtual network traffic routing', 'https://learn.microsoft.com/azure/virtual-network/virtual-networks-udr-overview', 'Vendor doc');
+DV('gcppeer', 'Google Cloud VPC Network Peering', 'https://cloud.google.com/vpc/docs/vpc-peering', 'Vendor doc');
+DV('awsdx', 'AWS Direct Connect resiliency', 'https://docs.aws.amazon.com/directconnect/latest/UserGuide/resiliency_toolkit.html', 'Vendor doc');
+const M11 = i => MKM(240 + i);
+Object.assign(SC, {
+k8sdp: J('Cloud & Kubernetes', 'Kubernetes Service data path (kube-proxy and conntrack)', 'kube-proxy · DNAT · conntrack · externalTrafficPolicy', 'Client → node → Service DNAT → pod on another node', ['k8ssvc', 'rfc9293'], [
+  N('External client', 'PC', 'host', 'Internet', 'ORIGIN', 0, '203.0.113.200', 'The client connects to any node on NodePort 30080. It does not know which pod will answer.', {set:{ethSrc:M11(1), ethDst:M11(2), ipSrc:'203.0.113.200', ipDst:'10.0.0.11', sport:52000, dport:30080}, docs:['k8ssvc']}),
+  N('Node 1 (kube-proxy)', 'NODE', 'nat', 'Cluster', 'DNAT TO POD · SNAT', 1, '10.0.0.11', 'The rules written by kube-proxy (iptables, IPVS) or by an eBPF datapath rewrite the destination from node:30080 to a pod chosen from the Service endpoints. With externalTrafficPolicy=Cluster the source is also rewritten to the node address, so the pod no longer sees the real client.', {router:true, set:{ipSrc:'10.0.0.11', ipDst:'10.244.2.7', sport:34567, dport:8080, ethSrc:M11(2), ethDst:M11(3)}, nat:{mode:'dnat', a:'10.0.0.11:30080', b:'10.244.2.7:8080'}, docs:['k8ssvc'], x:[TBL('Service endpoints', ['Pod', 'Node', 'Ready'], [['10.244.1.4:8080', 'node1', 'yes'], ['10.244.2.7:8080', 'node2', 'yes'], ['10.244.3.9:8080', 'node3', 'no']], [1], 'Only Ready pods receive traffic.', {noep:[2], pol:[0]})]}),
+  N('Pod network (CNI)', 'CNI', 'router', 'Cluster', 'OVERLAY / ROUTED', 2, '10.0.0.12', 'The CNI carries the packet to the node that hosts the chosen pod, by overlay (VXLAN) or by routes.', {router:true, set:{ethSrc:M11(3), ethDst:M11(4)}, docs:['k8ssvc']}),
+  N('Pod web', 'POD', 'pod', 'Node 2', 'DELIVERED', 3, '10.244.2.7', 'The pod answers. Conntrack on node 1 reverses the NAT so the reply reaches the client from the address it called.', {set:{}, docs:['k8ssvc']})
+], [
+  {id:'noep', at:1, type:'drop', label:'Service has no ready endpoints', short:'NO ENDPOINTS', title:'kube-proxy has nothing to DNAT to', body:'The label selector matches no pod, or no pod is passing its readiness probe. The Service exists but its endpoint list is empty, so the NodePort rule is a REJECT. Connections are refused immediately.', user:'curl: (7) Failed to connect: Connection refused\n$ kubectl get endpoints web   # <none>', d:['k8ssvc']},
+  {id:'pol', at:1, type:'drop', label:'externalTrafficPolicy=Local and no local pod', short:'NO LOCAL POD', title:'This node has no pod, and Local forbids forwarding', body:'With externalTrafficPolicy=Local a node only serves pods it hosts, which keeps the client IP. A load balancer that still sends to a node without a pod gets a timeout. Health checks should only mark nodes with pods healthy.', user:'Some connections time out, others work, depending on the node', d:['k8ssvc']},
+  {id:'ct', at:1, type:'drop', label:'conntrack table full', short:'CT FULL', title:'New connections are dropped when conntrack is full', body:'Every NAT\'d connection needs a conntrack entry. When nf_conntrack_max is reached the kernel drops new flows silently, and the node logs a message. It hits busy nodes first, and it looks like random timeouts.', user:'dmesg: nf_conntrack: table full, dropping packet', d:['k8ssvc']}
+], {base:{proto:'tcp', flags:0x02, seq:0x4a3b2c1d, ack:0}, reply:{flags:0x12, seq:0x5d6e7f80, ack:0x4a3b2c1e}, l7:HTTPQ([['Host', 'web.example.com'], ['Accept', '*/*']])}),
+
+azureudr: J('Cloud & Kubernetes', 'Azure UDR, NVA and NSG', 'Effective routes · forced tunnelling · asymmetric path', 'VM → UDR → firewall appliance → destination', ['azudr', 'rfc791'], [
+  N('Azure VM', 'VM', 'host', 'Spoke VNet 10.10.0.0/16', 'ORIGIN', 0, '10.10.1.4', 'A user-defined route sends 10.20.0.0/16 to the firewall appliance at 10.0.0.4 instead of the default system route. UDRs win over system routes with the same or shorter match.', {set:{ethSrc:M11(31), ethDst:M11(32), ipSrc:'10.10.1.4', ipDst:'10.20.1.4', sport:52300, dport:443}, docs:['azudr']}),
+  N('Firewall NVA', 'NVA', 'router', 'Hub VNet', 'INSPECT · FORWARD', 1, '10.0.0.4', 'The appliance must have IP forwarding enabled on its NIC, otherwise Azure drops the transit packets. It inspects and sends on to the destination VNet.', {router:true, set:{ethSrc:M11(32), ethDst:M11(33)}, docs:['azudr'], x:[TBL('Effective routes (VM)', ['Prefix', 'Next hop type', 'Next hop'], [['10.10.0.0/16', 'VNet', '-'], ['10.20.0.0/16', 'VirtualAppliance', '10.0.0.4'], ['0.0.0.0/0', 'Internet', '-']], [1], '"Effective routes" shows what Azure really uses.', {fwd:[1], nsg:[1]})]}),
+  N('Destination VM', 'VM', 'server', 'Spoke VNet 10.20.0.0/16', 'DELIVERED', 3, '10.20.1.4', 'The return path must also pass through the appliance, otherwise the stateful firewall sees half a conversation and drops it.', {set:{}, docs:['azudr']})
+], [
+  {id:'fwd', at:1, type:'drop', label:'IP forwarding is not enabled on the NVA NIC', short:'NO FORWARD', title:'Azure drops traffic not addressed to the appliance', body:'The UDR points at the appliance, but the NIC does not allow IP forwarding, so the platform discards every packet whose destination is not the appliance itself. The operating system may also lack forwarding. Both must be on.', user:'$ az network nic show --name nva-nic --query enableIpForwarding\nfalse', d:['azudr']},
+  {id:'nsg', at:2, type:'drop', label:'NSG on the destination subnet denies the source', short:'NSG DENY', title:'The destination NSG blocks the forwarded traffic', body:'The packet now arrives from the appliance\'s address, or from the original source, and the NSG rule order denies it before the allow rule. Use effective security rules on the destination NIC to see which rule matched.', user:'NSG flow logs: DenyAllInBound  10.10.1.4 -> 10.20.1.4:443', d:['azudr']},
+  {id:'asym', at:2, type:'drop', label:'Asymmetric return path bypasses the firewall', short:'ASYMMETRIC', title:'The reply skips the appliance and is dropped', body:'The destination VNet has no UDR back through the appliance, so the reply goes straight to the source. The firewall saw the SYN but never the SYN-ACK, and drops the connection as invalid. Add the return UDR or SNAT on the appliance.', user:'Connections hang after SYN; firewall log: invalid state', d:['azudr']}
+], {base:{proto:'tcp', flags:0x02, seq:0x2f2e2d2c, ack:0}, reply:{flags:0x12, seq:0x1b1a1918, ack:0x2f2e2d2d}, l7:HTTPQ([['Host', 'app.spoke2.internal'], ['Accept', '*/*']])}),
+
+gcppeer: J('Cloud & Kubernetes', 'GCP VPC peering limits', 'Non-transitive peering · overlapping ranges · firewall rules', 'VPC A → VPC B → (blocked) VPC C', ['gcppeer', 'rfc791'], [
+  N('VM in VPC A', 'VM', 'host', 'VPC A', 'ORIGIN', 0, '10.1.0.5', 'VPC A is peered with B, and B is peered with C. The VM tries to reach a VM in C.', {set:{ethSrc:M11(41), ethDst:M11(42), ipSrc:'10.1.0.5', ipDst:'10.3.0.5', sport:52400, dport:443}, docs:['gcppeer']}),
+  N('VPC B (peered)', 'VPC', 'router', 'VPC B', 'PEERING IS NOT TRANSITIVE', 1, '10.2.0.1', 'A peering connects exactly two networks. It never forwards traffic from A through B to C. To reach C, A needs its own peering with C, or a hub such as a VPN or Network Connectivity Center.', {router:true, set:{ethSrc:M11(42), ethDst:M11(43)}, docs:['gcppeer'], x:[TBL('Peering routes', ['Network', 'Imported ranges'], [['A ↔ B', '10.1.0.0/16, 10.2.0.0/16'], ['B ↔ C', '10.2.0.0/16, 10.3.0.0/16']], [], 'A never learns 10.3.0.0/16 from the B–C peering.', {trans:[1]})]}),
+  N('VM in VPC C', 'VM', 'server', 'VPC C', 'DELIVERED', 3, '10.3.0.5', 'Delivered, but only when a direct path exists and the firewall allows it.', {set:{}, docs:['gcppeer']})
+], [
+  {id:'trans', at:1, type:'drop', label:'Peering is non-transitive: no route to C', short:'NO ROUTE', title:'A has no route to C through B', body:'Both peerings are active, yet A has no route to C\'s range, so the packet is dropped at A\'s edge. This surprises teams that expect hub-and-spoke by chaining peerings. Create A–C, or use a transit design.', user:'$ gcloud compute routes list --filter="network=vpc-a"\n# no 10.3.0.0/16', d:['gcppeer']},
+  {id:'overlap', at:1, type:'drop', label:'Overlapping subnet ranges: peering refuses the route', short:'OVERLAP', title:'Two peered VPCs use the same range', body:'If subnets overlap, GCP does not import the conflicting range, so the peering shows ACTIVE while the overlapping addresses simply cannot be reached across it. Renumber one side, or use NAT or PrivateLink instead of peering.', user:'Peering ACTIVE but 10.1.0.0/24 unreachable from the other side', d:['gcppeer']},
+  {id:'fw', at:2, type:'drop', label:'Ingress firewall rule missing in the peer', short:'FW DENY', title:'Peering does not open any firewall', body:'Routes exist, but VPC firewall rules are per network, and the default is to deny ingress. The destination VPC needs an explicit allow rule for the source range.', user:'gcloud compute firewall-rules list --network vpc-c  # nothing allowing 10.1.0.0/16', d:['gcppeer']}
+], {base:{proto:'tcp', flags:0x02, seq:0x0a0b0c0d, ack:0}, reply:{flags:0x12, seq:0x0e0f1011, ack:0x0a0b0c0e}, l7:HTTPQ([['Host', 'svc.c.internal'], ['Accept', '*/*']])}),
+
+dxfail: J('Cloud & Kubernetes', 'Direct Connect failover', 'Primary DX · backup VPN · BGP preference', 'Datacentre → router → Direct Connect (or VPN) → VPC', ['awsdx', 'rfc4271'], [
+  N('On-prem server', 'SRV', 'host', 'Datacentre', 'ORIGIN', 0, '192.168.10.10', 'The server talks to a workload in AWS. Two paths exist: a Direct Connect circuit and a site-to-site VPN.', {set:{ethSrc:M11(51), ethDst:M11(52), ipSrc:'192.168.10.10', ipDst:'10.50.1.10', sport:52500, dport:443}, docs:['awsdx']}),
+  N('Edge router', 'R', 'router', 'Datacentre edge', 'BGP BEST PATH', 1, '192.168.0.1', 'Both paths advertise the VPC range. BGP prefers the Direct Connect route through a higher local preference. When BGP on the circuit goes down, the router withdraws it and the VPN route takes over after convergence.', {router:true, set:{ethSrc:M11(52), ethDst:M11(53)}, docs:['rfc4271'], x:[TBL('BGP table', ['Prefix', 'Via', 'Local pref', 'Best'], [['10.50.0.0/16', 'Direct Connect', '200', '*'], ['10.50.0.0/16', 'VPN', '100', '']], [0], 'Remove the best path and the next one wins.', {bfd:[0], asym:[1]})]}),
+  N('AWS VPC', 'VPC', 'server', 'AWS', 'DELIVERED', 12, '10.50.1.10', 'Delivered. The return path must prefer the same circuit, or the flow becomes asymmetric.', {set:{}, docs:['awsdx']})
+], [
+  {id:'bfd', at:1, type:'drop', label:'Circuit fails with no BFD: ~90 s black hole', short:'SLOW FAILOVER', title:'BGP waits for the hold timer before failing over', body:'The physical link is up but the provider path is broken. Without BFD, BGP only notices when its hold timer (default 90 s) expires, so traffic is lost for that long before the VPN takes over. Enable BFD, or tune the timers.', user:'$ ping -i 0.5 10.50.1.10\n~90 s of loss, then recovery via the VPN', d:['rfc4271', 'awsdx']},
+  {id:'asym', at:1, type:'drop', label:'Return traffic prefers the other path', short:'ASYMMETRIC', title:'Forward and return use different links', body:'On-prem prefers Direct Connect, but AWS prefers the VPN for the return route because the AS-path lengths differ. Stateful firewalls on either path drop the half-flows. Make the preferences match using AS-path prepending or local-pref communities.', user:'Stateful firewall log: SYN-ACK without SYN', d:['rfc4271']}
+], {base:{proto:'tcp', flags:0x02, seq:0x51525354, ack:0}, reply:{flags:0x12, seq:0x55565758, ack:0x51525355}, l7:HTTPQ([['Host', 'app.aws.internal'], ['Accept', '*/*']])}),
+
+grpc: J('Applications', 'gRPC over HTTP/2', 'Streams · flow control · GOAWAY · trailers', 'Client → gRPC server', ['grpcdoc', 'rfc9113'], [
+  N('gRPC client', 'APP', 'host', 'Service A', 'ORIGIN · HTTP/2 STREAM', 0, '10.0.1.5', 'The client opens one long-lived HTTP/2 connection and sends each call as a stream: a HEADERS frame (method path, content-type application/grpc) and DATA frames carrying length-prefixed protobuf messages.', {set:{ethSrc:M11(71), ethDst:M11(72), ipSrc:'10.0.1.5', ipDst:'10.0.2.8', sport:52700, dport:50051}, docs:['grpcdoc']}),
+  N('Service mesh sidecar', 'ENVOY', 'proxy', 'Service A', 'L7 LB PER CALL', 1, '127.0.0.1', 'Because one connection carries many calls, an L4 balancer sends every call to one pod. A gRPC-aware proxy balances per call.', {router:true, set:{ethSrc:M11(72), ethDst:M11(73)}, docs:['grpcdoc'], x:[TBL('Streams', ['Stream', 'Method', 'State'], [['1', '/pay.Pay/Charge', 'open'], ['3', '/pay.Pay/Refund', 'open']], [0], 'Each call is its own stream within the same connection.', {window:[0], goaway:[0]})]}),
+  N('gRPC server', 'SRV', 'server', 'Service B', 'DELIVERED · trailers grpc-status', 3, '10.0.2.8', 'The server answers with HEADERS, DATA and finally trailers carrying grpc-status. A call succeeds only when the trailer says 0, not just because the HTTP status was 200.', {set:{}, docs:['grpcdoc']})
+], [
+  {id:'window', at:2, type:'drop', label:'Flow-control window exhausted: stream stalls', short:'WINDOW 0', title:'The receiver stopped granting credit', body:'HTTP/2 has per-stream and per-connection flow control. When a slow consumer does not read, the receive window drops to zero and the sender must stop. A large upload then stalls with no error, until WINDOW_UPDATE arrives or a deadline expires.', user:'rpc error: code = DeadlineExceeded desc = context deadline exceeded', d:['rfc9113']},
+  {id:'goaway', at:1, type:'drop', label:'GOAWAY during deploy: in-flight calls fail', short:'GOAWAY', title:'The server told the client to stop opening new streams', body:'When a pod drains, it sends GOAWAY with the last stream it will handle. Calls started after that must go to a new connection. Clients without retry logic see UNAVAILABLE errors at every rolling deploy.', user:'rpc error: code = Unavailable desc = transport is closing', d:['rfc9113']}
+], {base:{proto:'tcp', flags:0x02, seq:0x71727374, ack:0}, reply:{flags:0x12, seq:0x75767778, ack:0x71727375}, l7:{title:'HTTP/2 HEADERS (gRPC call)', hdr:[[':method', 'POST'], [':path', '/pay.Pay/Charge'], ['content-type', 'application/grpc'], ['te', 'trailers'], ['grpc-timeout', '2S']]}, l7r:{title:'HTTP/2 HEADERS + trailers', hdr:[[':status', '200'], ['content-type', 'application/grpc'], ['grpc-status', '0']]}}),
+
+mqtt: J('Applications', 'MQTT publish and subscribe', 'Broker · QoS · retained · last will', 'Sensor → broker → dashboard', ['mqtt5', 'rfc9293'], [
+  N('Sensor', 'IOT', 'host', 'Factory', 'ORIGIN · PUBLISH', 0, '10.5.0.21', 'The sensor keeps one TCP connection to the broker and publishes small messages to a topic such as plant/line1/temp. QoS 1 means the broker acknowledges each message.', {set:{ethSrc:M11(81), ethDst:M11(82), ipSrc:'10.5.0.21', ipDst:'10.5.9.9', sport:52800, dport:1883}, docs:['mqtt5']}),
+  N('MQTT broker', 'BRK', 'proxy', 'Plant network', 'ROUTE TO SUBSCRIBERS', 2, '10.5.9.9', 'Publishers and subscribers never talk to each other; the broker matches topics to subscriptions. It stores a retained message so late subscribers get the last value, and publishes the sensor\'s last will if it vanishes without a clean disconnect.', {router:true, reset:true, set:{ipSrc:'10.5.9.9', sport:1883, ipDst:'10.5.0.40', dport:52900, ethSrc:M11(82), ethDst:M11(83)}, docs:['mqtt5'], x:[TBL('Subscriptions', ['Client', 'Filter', 'QoS'], [['dashboard', 'plant/+/temp', '1'], ['alerts', 'plant/#', '0']], [0], 'Wildcards: + is one level, # is the rest.', {acl:[0], keep:[0]})]}),
+  N('Dashboard', 'APP', 'server', 'Control room', 'DELIVERED', 3, '10.5.0.40', 'The dashboard receives the message, because its filter matches the topic.', {set:{}, docs:['mqtt5']})
+], [
+  {id:'acl', at:1, type:'drop', label:'Broker ACL denies the publish', short:'NOT AUTHORIZED', title:'The broker silently refuses the message', body:'With MQTT 3.1.1 a denied publish is just dropped with no error to the sender; MQTT 5 can return a reason code. The sensor thinks it is publishing, and the dashboard sees nothing. Check the broker log, not the client.', user:'Sensor logs "published" ok; mosquitto: Denied PUBLISH to plant/line1/temp', d:['mqtt5']},
+  {id:'keep', at:1, type:'drop', label:'NAT times out the idle connection', short:'KEEPALIVE', title:'The broker thinks the client is dead', body:'A NAT or firewall forgets an idle TCP connection before the MQTT keepalive fires. The sensor still believes it is connected; the broker publishes the last will after 1.5× the keepalive. Set keepalive below the NAT idle timeout.', user:'Sensor shows offline after ~5 min of silence; last will published', d:['mqtt5']}
+], {base:{proto:'tcp', flags:0x18, seq:0x81828384, ack:0x91929394}, reply:{flags:0x10, seq:0x91929394, ack:0x81828390}, l7:{title:'MQTT PUBLISH (QoS 1)', hdr:[['Topic', 'plant/line1/temp'], ['Payload', '{"c":71.4}'], ['QoS', '1'], ['Retain', '0']]}, l7r:{title:'MQTT PUBACK', hdr:[['Packet id', '12']]}}),
+
+coap: J('Applications', 'CoAP for constrained devices', 'UDP · confirmable message · observe', 'Gateway → sensor', ['rfc7252', 'rfc791'], [
+  N('Gateway', 'GW', 'host', 'Home', 'ORIGIN · CON GET', 0, '192.168.1.2', 'CoAP is HTTP\'s idea in a tiny UDP package. A confirmable (CON) request carries a message ID; the sensor must answer with an ACK, otherwise the gateway retransmits with exponential back-off.', {set:{ethSrc:M11(91), ethDst:M11(92), ipSrc:'192.168.1.2', ipDst:'192.168.1.77', sport:53000, dport:5683}, docs:['rfc7252']}),
+  N('Low-power sensor', 'IOT', 'server', 'Home', 'ACK + 2.05 CONTENT', 2, '192.168.1.77', 'The sensor returns the reading in a piggy-backed response: an ACK carrying 2.05 Content. If the sensor sleeps, the gateway keeps retrying and may give up.', {set:{}, docs:['rfc7252']})
+], [
+  {id:'sleep', at:1, type:'drop', label:'Sleepy device: retransmissions time out', short:'NO ACK', title:'The sensor is asleep and never acknowledges', body:'Battery devices turn their radio off most of the time. The gateway retries four times with doubling timeouts (about 45 s total) and then reports a failure. For sleepy nodes use observe or a mirror proxy rather than polling.', user:'coap-client: timeout after 4 retransmissions', d:['rfc7252']},
+  {id:'frag', at:1, type:'mtu', label:'Payload too large for the link (6LoWPAN)', short:'MTU 1280', title:'A big CoAP message does not fit one radio frame', body:'Low-power radios carry only ~100 bytes per frame. A large payload is fragmented, and losing one fragment loses the whole datagram. Keep messages small or use block-wise transfer (RFC 7959).', user:'Large GETs fail, small ones work', d:['rfc7252']}
+], Object.assign({}, UDPB([0x40, 0x01, 0x12, 0x34, 0xb4, 0x74, 0x65, 0x6d, 0x70], 'CoAP CON GET /temp'), {l7:{title:'CoAP request', hdr:[['Type', 'CON'], ['Code', '0.01 GET'], ['Message ID', '0x1234'], ['Uri-Path', 'temp']]}, l7r:{title:'CoAP response', hdr:[['Type', 'ACK'], ['Code', '2.05 Content'], ['Payload', '21.5 C']]}})),
+
+sip: J('Applications', 'SIP call setup and RTP media', 'INVITE · SDP · NAT · one-way audio', 'Phone → SIP proxy → remote phone', ['rfc3261', 'rfc3550'], [
+  N('Desk phone', 'TEL', 'host', 'Office', 'ORIGIN · INVITE', 0, '10.1.1.30', 'The phone sends a SIP INVITE with an SDP body that says "send me audio at 10.1.1.30 port 16384". The signalling goes to the proxy; the audio will later flow directly as RTP over UDP.', {set:{ethSrc:M11(101), ethDst:M11(102), ipSrc:'10.1.1.30', ipDst:'203.0.113.5', sport:5060, dport:5060}, docs:['rfc3261']}),
+  N('Office NAT', 'NAT', 'nat', 'Office edge', 'SOURCE NAT', 2, '198.51.100.20', 'The SDP still contains the private address 10.1.1.30. A NAT that does not rewrite SDP, or a phone without STUN or an SBC, makes the far end send audio to an unreachable private address.', {router:true, set:{ipSrc:'198.51.100.20', sport:61060, ethSrc:M11(102), ethDst:M11(103)}, nat:{mode:'src', a:'10.1.1.30:5060', b:'198.51.100.20:61060'}, docs:['rfc3261'], x:[TBL('SDP in the INVITE', ['Field', 'Value'], [['c=', 'IN IP4 10.1.1.30'], ['m=', 'audio 16384 RTP/AVP 0 8']], [0], 'The address in c= is where RTP will be sent.', {oneway:[0]})]}),
+  N('SIP proxy', 'SIP', 'server', 'Carrier', 'DELIVERED · 180 RINGING', 12, '203.0.113.5', 'The proxy routes the INVITE and the remote phone rings. Media is exchanged separately, after the 200 OK and ACK.', {set:{}, docs:['rfc3261']})
+], [
+  {id:'oneway', at:1, type:'drop', label:'SDP has a private IP: one-way audio', short:'ONE-WAY AUDIO', title:'The call connects but only one side hears audio', body:'Signalling works, because the proxy replies to the NAT address. The far end sends RTP to 10.1.1.30, which it cannot reach, so the office phone hears nothing. Fixes: STUN/ICE, an SBC, or SIP ALG-free NAT with symmetric RTP.', user:'Call connected, caller hears silence', d:['rfc3550']},
+  {id:'alg', at:1, type:'drop', label:'Router SIP ALG corrupts the message', short:'SIP ALG', title:'The router "helpfully" rewrites SIP and breaks it', body:'Many consumer routers include a SIP ALG that rewrites headers and often gets them wrong, breaking registrations after the NAT mapping changes. The standard advice is to turn the ALG off.', user:'Registrations fail every few minutes; 408 Request Timeout', d:['rfc3261']}
+], Object.assign({}, UDPB([0x49, 0x4e, 0x56, 0x49, 0x54, 0x45, 0x20, 0x73, 0x69, 0x70], 'SIP INVITE'), {l7:{title:'SIP INVITE', hdr:[['Request', 'INVITE sip:bob@example.com SIP/2.0'], ['Via', 'SIP/2.0/UDP 10.1.1.30:5060'], ['Content-Type', 'application/sdp']]}, l7r:{title:'SIP response', hdr:[['Status', '180 Ringing'], ['To', '<sip:bob@example.com>;tag=9f2']]}})),
+
+kerberos: J('Security', 'Kerberos login and service ticket', 'AS-REQ · TGT · TGS · clock skew', 'Client → KDC → file server', ['rfc4120', 'rfc791'], [
+  N('Workstation', 'PC', 'host', 'Corporate LAN', 'ORIGIN · AS-REQ / TGS-REQ', 0, '10.40.0.15', 'The user logs in (AS-REQ) and receives a TGT. To use the file server the client then asks the KDC for a service ticket (TGS-REQ). The password never crosses the network after the first step.', {set:{ethSrc:M11(111), ethDst:M11(112), ipSrc:'10.40.0.15', ipDst:'10.40.0.2', sport:53100, dport:88}, docs:['rfc4120']}),
+  N('Key distribution centre', 'KDC', 'server', 'Domain controller', 'ISSUE TGT / SERVICE TICKET', 1, '10.40.0.2', 'The KDC checks the timestamp in the request: if the client clock differs by more than five minutes the request is refused. It then encrypts the ticket with the service\'s key, which only the service can open.', {set:{}, docs:['rfc4120'], x:[TBL('Tickets', ['Type', 'For', 'Valid'], [['TGT', 'krbtgt/CORP', '10 h'], ['Service', 'cifs/files.corp', '10 h']], [1], 'The service name in the ticket must match the host name used.', {skew:[0], spn:[1]})]}),
+  N('File server', 'SRV', 'server', 'Datacentre', 'ACCEPT TICKET · DELIVERED', 2, '10.40.5.20', 'The server decrypts the ticket with its own key and trusts the identity inside it, without asking the KDC.', {set:{}, docs:['rfc4120']})
+], [
+  {id:'skew', at:1, type:'drop', label:'Clock skew greater than 5 minutes', short:'CLOCK SKEW', title:'The KDC rejects the request as stale or from the future', body:'Kerberos relies on timestamps to stop replayed tickets. A VM whose clock drifted gets KRB_AP_ERR_SKEW, and login fails although the password is right. Fix time synchronisation, not the account.', user:'kinit: Clock skew too great while getting initial credentials', d:['rfc4120']},
+  {id:'spn', at:2, type:'drop', label:'Wrong or duplicate service principal name', short:'SPN', title:'The KDC cannot find the service, so the client falls back to NTLM', body:'The client asked for cifs/files, but the account is registered as cifs/files.corp, or two accounts have the same SPN. The ticket fails or is for the wrong key. Use the exact host name that is registered.', user:'kvno cifs/files: Server not found in Kerberos database', d:['rfc4120']}
+], {base:{proto:'udp', payload:[0x6a, 0x81, 0xd0, 0x30, 0x81, 0xcd], payName:'Kerberos AS-REQ'}, reply:{payload:[0x6b, 0x82, 0x04, 0x5c], payName:'Kerberos AS-REP'}, l7:{title:'Kerberos AS-REQ', hdr:[['msg-type', 'AS-REQ (10)'], ['cname', 'alice'], ['realm', 'CORP.EXAMPLE'], ['sname', 'krbtgt/CORP.EXAMPLE']]}, l7r:{title:'Kerberos AS-REP', hdr:[['msg-type', 'AS-REP (11)'], ['ticket', 'encrypted TGT']]}}),
+
+ipsec: J('Security', 'IPsec site-to-site tunnel (IKEv2)', 'IKE SA · child SA · ESP · NAT-T', 'Site A → gateway A → internet → gateway B → Site B', ['rfc4301', 'rfc7296'], [
+  N('Host at site A', 'PC', 'host', 'Site A 10.1.0.0/24', 'ORIGIN', 0, '10.1.0.10', 'An ordinary packet. The gateway decides by policy (traffic selectors) that traffic from 10.1.0.0/24 to 10.2.0.0/24 must be encrypted.', {set:{ethSrc:M11(121), ethDst:M11(122), ipSrc:'10.1.0.10', ipDst:'10.2.0.20', sport:53200, dport:443}, docs:['rfc4301']}),
+  N('Gateway A', 'GW', 'tunnel', 'Site A edge', 'ESP ENCAPSULATE', 2, '198.51.100.1', 'The whole inner packet is encrypted and wrapped in ESP with a new outer IP header. The two gateways first built an IKE SA, then a child SA for the data.', {router:true, set:{ipSrc:'198.51.100.1', ipDst:'203.0.113.1', ethSrc:M11(122), ethDst:M11(123), outer:'IPsec ESP tunnel (+50 B)'}, docs:['rfc7296'], x:[TBL('Security associations', ['SA', 'State', 'Lifetime'], [['IKE', 'ESTABLISHED', '24 h'], ['CHILD (ESP)', 'INSTALLED', '1 h']], [1], 'Mismatched proposals or selectors stop the child SA.', {proposal:[0], selectors:[1], rekey:[1]})]}),
+  N('Gateway B', 'GW', 'tunnel', 'Site B edge', 'ESP DECAPSULATE', 12, '203.0.113.1', 'The peer verifies the integrity check, decrypts, checks the inner addresses against the selectors and forwards.', {router:true, set:{ipSrc:'10.1.0.10', ipDst:'10.2.0.20', ethSrc:M11(123), ethDst:M11(124)}, docs:['rfc4301']}),
+  N('Host at site B', 'SRV', 'server', 'Site B 10.2.0.0/24', 'DELIVERED', 13, '10.2.0.20', 'Delivered. The sender never knew an encrypted tunnel was used.', {set:{}, docs:['rfc4301']})
+], [
+  {id:'proposal', at:2, type:'drop', label:'IKE proposal mismatch (no common cipher or group)', short:'NO PROPOSAL', title:'The tunnel never comes up', body:'The gateways cannot agree on encryption, integrity or Diffie-Hellman group, so IKE answers NO_PROPOSAL_CHOSEN. No data SA exists and traffic is dropped or sent in clear, depending on policy. Compare the two configurations line by line.', user:'charon: received NO_PROPOSAL_CHOSEN notify error', d:['rfc7296']},
+  {id:'selectors', at:2, type:'drop', label:'Traffic selectors do not match', short:'TS MISMATCH', title:'IKE succeeds but the child SA fails', body:'The two sides define different subnets (10.2.0.0/24 vs 10.2.0.0/16), so the tunnel negotiates for no traffic or only a part. Phase 1 is up, yet some hosts pass and others vanish.', user:'charon: TS_UNACCEPTABLE', d:['rfc7296', 'rfc4301']},
+  {id:'rekey', at:2, type:'drop', label:'Rekey mismatch: tunnel drops every hour', short:'REKEY', title:'The child SA expires and the new one is not installed', body:'When lifetimes differ or one side fails to rekey cleanly, traffic stops at the exact moment the old SA expires, and recovers only after a fresh negotiation. The outage repeats at a regular interval.', user:'Connection drops every 3600 s; recovers after ~30 s', d:['rfc7296']}
+], {base:{proto:'tcp', flags:0x02, seq:0x13141516, ack:0}, reply:{flags:0x12, seq:0x17181910, ack:0x13141517}, l7:HTTPQ([['Host', 'app.siteb.internal'], ['Accept', '*/*']])})
+});
+Object.assign(FMETA, {
+  'k8sdp/noep':{sym:['refused'], cmd:['kubectl get endpoints web', 'kubectl describe svc web', 'kubectl get pods -l app=web']},
+  'k8sdp/pol':{sym:['timeout', 'scope'], cmd:['kubectl get svc web -o yaml | grep externalTrafficPolicy', 'kubectl get pods -o wide', 'curl -m5 node2:30080']},
+  'k8sdp/ct':{sym:['timeout'], cmd:['conntrack -C', 'sysctl net.netfilter.nf_conntrack_max', 'dmesg | grep conntrack']},
+  'azureudr/fwd':{sym:['timeout'], cmd:['az network nic show-effective-route-table', 'az network nic show --query enableIpForwarding', 'sysctl net.ipv4.ip_forward']},
+  'azureudr/nsg':{sym:['timeout', 'scope'], cmd:['az network nic list-effective-nsg', 'az network watcher test-ip-flow', 'az network watcher flow-log show']},
+  'azureudr/asym':{sym:['timeout'], cmd:['az network nic show-effective-route-table', 'az network watcher next-hop', 'tcpdump -ni eth0']},
+  'gcppeer/trans':{sym:['timeout', 'scope'], cmd:['gcloud compute routes list', 'gcloud compute networks peerings list', 'gcloud compute networks peerings list-routes']},
+  'gcppeer/overlap':{sym:['timeout', 'scope'], cmd:['gcloud compute networks subnets list', 'gcloud compute networks peerings list-routes', 'ip route']},
+  'gcppeer/fw':{sym:['timeout'], cmd:['gcloud compute firewall-rules list', 'gcloud compute firewall-rules describe default-allow-internal', 'nc -vz 10.3.0.5 443']},
+  'dxfail/bfd':{sym:['timeout'], cmd:['show bgp neighbors', 'show bfd neighbors', 'ping -i 0.5 10.50.1.10']},
+  'dxfail/asym':{sym:['timeout', 'scope'], cmd:['show ip bgp 10.50.0.0/16', 'traceroute 10.50.1.10', 'show ip route 10.50.0.0']},
+  'grpc/window':{sym:['timeout'], cmd:['grpcurl -v host:50051 list', 'GRPC_VERBOSITY=debug ./client', 'ss -tin dst 10.0.2.8']},
+  'grpc/goaway':{sym:['refused'], cmd:['GRPC_VERBOSITY=debug ./client', 'kubectl rollout status deploy/api', 'ss -tan dst 10.0.2.8']},
+  'mqtt/acl':{sym:['scope'], cmd:['mosquitto_sub -v -t "plant/#"', 'tail /var/log/mosquitto/mosquitto.log', 'cat /etc/mosquitto/acl']},
+  'mqtt/keep':{sym:['timeout'], cmd:['mosquitto_sub -v -t "$SYS/#"', 'conntrack -L -p tcp --dport 1883', 'tcpdump -ni eth0 port 1883']},
+  'coap/sleep':{sym:['timeout'], cmd:['coap-client -m get coap://192.168.1.77/temp', 'tcpdump -ni eth0 udp port 5683', 'ping 192.168.1.77']},
+  'coap/frag':{sym:['big'], cmd:['coap-client -m get -b 64 coap://192.168.1.77/big', 'ping -s 1200 192.168.1.77', 'tcpdump -ni wpan0']},
+  'sip/oneway':{sym:['scope'], cmd:['tcpdump -ni eth0 udp portrange 16384-32768', 'sngrep', 'rtpengine-ctl list']},
+  'sip/alg':{sym:['timeout'], cmd:['sngrep', 'tcpdump -ni eth0 udp port 5060', 'sip_ping.py 203.0.113.5']},
+  'kerberos/skew':{sym:['refused'], cmd:['kinit alice', 'chronyc tracking', 'date -u']},
+  'kerberos/spn':{sym:['refused'], cmd:['klist', 'kvno cifs/files.corp', 'setspn -L files']},
+  'ipsec/proposal':{sym:['timeout'], cmd:['ipsec statusall', 'journalctl -u strongswan', 'swanctl --list-sas']},
+  'ipsec/selectors':{sym:['timeout', 'scope'], cmd:['ip xfrm policy', 'swanctl --list-sas', 'ping -I 10.1.0.1 10.2.0.20']},
+  'ipsec/rekey':{sym:['timeout'], cmd:['swanctl --list-sas', 'ip xfrm state', 'journalctl -u strongswan | grep rekey']}
+});
+Object.assign(STORY, {
+  k8sdp:[['A client hits a NodePort','Any node will do.'],['kube-proxy rewrites the destination','Conntrack remembers it for the reply.'],['The CNI moves it to the right node','Overlay or routed.'],['The pod answers','NAT is reversed on the way back.']],
+  azureudr:[['A UDR sends traffic to the appliance','It overrides system routes.'],['The appliance inspects','It needs IP forwarding.'],['Delivered','The reply must come back through it.']],
+  gcppeer:[['A calls C','Both are peered with B.'],['B does not forward','Peering is not transitive.'],['Only direct peers connect','And firewall rules still apply.']],
+  dxfail:[['Server to AWS','Two paths exist.'],['BGP chooses by preference','Direct Connect wins.'],['On failure the other path takes over','BFD makes it fast.']],
+  grpc:[['One connection, many calls','Each call is a stream.'],['A proxy balances per call','L4 would pin everything.'],['The status is in the trailers','Not in the HTTP status.']],
+  mqtt:[['Publish to a topic','The broker decides who gets it.'],['Subscriptions match','Retained and last will help late and lost clients.'],['Delivered','To everyone whose filter matches.']],
+  coap:[['A confirmable request','Retransmitted until acknowledged.'],['The sensor replies','With the reading in the ACK.']],
+  sip:[['INVITE with SDP','Says where to send audio.'],['NAT can break the SDP','Signalling works, media does not.'],['The call is routed','Audio flows directly as RTP.']],
+  kerberos:[['Ask the KDC for a ticket','Timestamps must agree.'],['The KDC issues tickets','Encrypted for the service.'],['The service trusts the ticket','No call back to the KDC.']],
+  ipsec:[['A packet matching a policy','The selectors decide.'],['Encapsulated in ESP','Using the child SA.'],['Verified and decrypted','By the peer gateway.'],['Delivered','Transparent to hosts.']]
+});
+
+"use strict";
 /* ================= Why is it failing? + fault library ================= */
 const WHY = {sym:null};
 function cmdBlock(cmds){
@@ -3171,12 +3508,9 @@ function ambStop(){ if (!app.fx.amb) return; app.fx.amb = 0; clearTimeout(AMB); 
 
 /* ---------- guided tour ---------- */
 const TOUR = [
-  {s:['#rail', '#bMenu'], t:'Pick a journey', d:'Each journey follows one real packet end to end: a web request, DNS, cloud paths, Kubernetes. On a phone, the ☰ button opens the list.'},
-  {s:['.stagewrap'], t:'Follow the packet', d:'The stack of slabs is the packet. Each slab is a header layer, and the ones that change at a device light up. Click any device to jump to it.'},
-  {s:['.ctl'], t:'Step, play or scrub', d:'Use ◀ ▶ or the arrow keys. Marks on the slider show NAT, tunnels, faults and the return path. Handshake and Stream replay TCP setup and slow start.'},
-  {s:['#right'], t:'What changed here', d:'Simple mode lists only what this device changed, in plain words. Switch to Detailed (key d) for every field, with links to the official RFC or cloud docs.'},
-  {s:['#selF'], t:'Break it on purpose', d:'Choose a fault to see how real failures look: TTL expiry, MTU black holes, firewall drops. Each one comes with the commands to diagnose it.'},
-  {s:['#bFx'], t:'Effects', d:'Turn latency physics, queues and camera effects on or off, enable sound, or start the hands-free ambient demo (key a).'}
+  {s:['.stagewrap', '#rail'], t:'Follow the packet', d:'Pick a journey on the left. The stack of slabs is the packet: each slab is a header layer, and the ones a device changes light up. Click any device to jump to it.'},
+  {s:['.ctl'], t:'Step, play or scrub', d:'Use the arrow keys, Space to play, or drag the slider. The Inspector on the right lists exactly what changed at this device.'},
+  {s:['#whatif', '.narr'], t:'Break it on purpose', d:'The "What if…?" chips switch on real failures: TTL expiry, MTU black holes, firewall drops. Press Ctrl K any time to search everything.'}
 ];
 let TI = -1;
 const vis = e => e && e.getClientRects().length > 0;
@@ -4142,11 +4476,12 @@ const LAB = {tok:0, t:null, raf:null};
 function labStop(){ LAB.tok++; clearTimeout(LAB.t); cancelAnimationFrame(LAB.raf); }
 const labWait = ms => new Promise(r => { LAB.t = setTimeout(r, reduced ? 0 : ms / app.speed); });
 function drawLabs(){
+  if (app._pg !== 'labs' && !LABUI.keep) LABUI.open = true; LABUI.keep = false;
   labStop(); const el = $('#labspane');
-  el.innerHTML = `<h2>Protocol labs</h2><p class="hint">Small interactive models. Change a setting and watch what the protocol does. Simplified on purpose: real stacks add many more details.</p><div class="labtabs">${LABS.map(([k, n, d]) => `<button data-lab="${k}" class="${app.lab === k ? 'on' : ''}"><b>${n}</b><span>${d}</span></button>`).join('')}</div><div id="labbody" class="labbody"></div>`;
-  ({tcp:labTcp, mac:labMac, bgp:labBgp, lb:labLb, ...LABX})[app.lab]();
+  el.innerHTML = `<h2>Protocol labs</h2><p class="hint">Small interactive models. Change a setting and watch what the protocol does. Simplified on purpose: real stacks add many more details.</p>${labPickHtml()}<div id="labbody" class="labbody"></div>`;
+  labSeen(app.lab); ({tcp:labTcp, mac:labMac, bgp:labBgp, lb:labLb, ...LABX})[app.lab]();
 }
-function bindLabs(){ $('#labspane').addEventListener('click', e => { const t = e.target.closest('[data-lab]'); if (t){ app.lab = t.dataset.lab; app.touched = true; drawLabs(); syncHash(); } }); }
+function bindLabs(){ $('#labspane').addEventListener('click', e => { const t = e.target.closest('[data-lab]'); if (t){ app.lab = t.dataset.lab; app.touched = true; LABUI.open = false; drawLabs(); syncHash(); } }); }
 
 /* ---------- TCP: slow start, congestion avoidance, loss ---------- */
 function tcpSim(o){
@@ -4741,6 +5076,193 @@ function egDraw(){
 }
 
 "use strict";
+/* ================= labs5.js (v9): 12 new labs. Each lab = pure model function + a small generic renderer ================= */
+LABS.push(
+  ['cc', 'BBR vs CUBIC', 'Loss-based vs model-based sending'], ['ecmp', 'ECMP and LACP hashing', 'Why one link is hot'],
+  ['bgpsel', 'BGP path selection', 'Which route wins, and why'], ['ospfareas', 'OSPF / IS-IS areas', 'Why areas shrink the database'],
+  ['macmob', 'EVPN MAC mobility', 'A VM moves, who finds out'], ['ddos', 'DDoS: SYN flood and amplification', 'Cookies, rate limits, factors'],
+  ['scan', 'Port scanning', 'What SYN, connect and UDP scans see'], ['dnsatk', 'DNS cache poisoning', 'Why port randomisation matters'],
+  ['ice', 'WebRTC ICE', 'Direct, STUN or TURN relay'], ['ntp', 'NTP offset and delay', 'Four timestamps, one clock'],
+  ['slow', 'Why is it slow?', 'Diagnose from timings'], ['pcaptour', 'Read a capture', 'A guided tour, packet by packet']);
+/* ---------- pure models ---------- */
+/* congestion control: per-RTT fluid model. Returns series of send rate (Mbit/s) and queue delay (ms). */
+function ccSim(o){
+  const bw = o.bw, rtt = o.rtt, bdp = bw * rtt / 1000 / 8 * 1e6 / 1e6 /* MB */, bufMB = o.buf, N = 80, dt = rtt / 1000, out = {cubic:[], bbr:[], cubicQ:[], bbrQ:[], cubicGood:0, bbrGood:0};
+  const bdpB = bw * 1e6 * dt / 8; // bytes per RTT at line rate
+  let cw = 10 * 1460, ssthresh = 1e12, wmax = 0, tLoss = 0, rate = 1;
+  let btl = bw, phase = 0, bbrRate = bw * 0.1;
+  for (let i = 0; i < N; i++){
+    const q = Math.max(0, cw - bdpB), qcap = bufMB * 1e6;
+    const lossFull = q > qcap, lossRand = o.loss > 0 && (1 - Math.pow(1 - o.loss / 100, cw / 1460)) > 0.5;
+    const cr = Math.min(bw, cw * 8 / dt / 1e6);
+    out.cubic.push(cr); out.cubicQ.push(Math.min(q, qcap) * 8 / (bw * 1e6) * 1000); out.cubicGood += cr * dt;
+    if (lossFull || lossRand){ wmax = cw; ssthresh = cw * 0.7; cw = ssthresh; tLoss = i; }
+    else if (cw < ssthresh) cw *= 2;
+    else { const t = (i - tLoss) * dt, K = Math.cbrt(wmax * 0.3 / 1460 / 0.4); cw = Math.max(cw, (0.4 * Math.pow(t - K, 3) + wmax / 1460) * 1460 + 1460); }
+    // BBR: probes bandwidth 1.25x, drains, ignores random loss
+    phase = i % 8; const gain = i < 6 ? 2.0 : (phase === 0 ? 1.25 : phase === 1 ? 0.75 : 1.0);
+    bbrRate = Math.min(bw * 1.25, Math.max(bbrRate, 1) * (i < 6 ? 2 : 1)); const br = Math.min(bw, bbrRate * (i < 6 ? 1 : gain));
+    out.bbr.push(br); out.bbrQ.push(i < 6 ? 0 : Math.max(0, (br - bw) * dt * 1e6 / 8) * 8 / (bw * 1e6) * 1000 + (gain > 1 ? 0.25 * rtt * 0.2 : 0)); out.bbrGood += br * dt; bbrRate = bw;
+  }
+  out.bdp = bdpB; out.cubicAvg = out.cubic.reduce((a, b) => a + b, 0) / N; out.bbrAvg = out.bbr.reduce((a, b) => a + b, 0) / N;
+  out.cubicQavg = out.cubicQ.reduce((a, b) => a + b, 0) / N; out.bbrQavg = out.bbrQ.reduce((a, b) => a + b, 0) / N; return out;
+}
+/* ECMP/LACP: hash flows over n links. fields: which header fields feed the hash. */
+function ecmpHash(flows, n, fields){
+  const h = (s) => { let x = 2166136261; for (let i = 0; i < s.length; i++){ x ^= s.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; } x ^= x >>> 16; x = Math.imul(x, 0x85ebca6b) >>> 0; x ^= x >>> 13; x = Math.imul(x, 0xc2b2ae35) >>> 0; x ^= x >>> 16; return x >>> 0; };
+  const links = Array.from({length:n}, () => ({flows:0, mbps:0}));
+  flows.forEach(f => { const key = fields.map(k => f[k]).join('|'); const l = links[h(key) % n]; l.flows++; l.mbps += f.mbps; });
+  const tot = links.reduce((a, l) => a + l.mbps, 0), max = Math.max(...links.map(l => l.mbps)); return {links, total:tot, hot:max, balance:tot ? tot / n / max : 1};
+}
+/* BGP best path: returns steps with the deciding rule. */
+function bgpBest(routes){
+  const rules = [['Highest weight', r => -r.weight], ['Highest local preference', r => -r.lp], ['Locally originated', r => r.local ? 0 : 1], ['Shortest AS path', r => r.asp], ['Lowest origin (IGP<EGP<?)', r => r.origin], ['Lowest MED (same neighbour AS)', r => r.med], ['eBGP over iBGP', r => r.ebgp ? 0 : 1], ['Lowest IGP metric to next hop', r => r.igp], ['Lowest router ID', r => r.rid]];
+  let live = routes.slice(); const trace = [];
+  for (const [name, key] of rules){ if (live.length === 1) break; const best = Math.min(...live.map(key)); const keep = live.filter(r => key(r) === best); trace.push({rule:name, kept:keep.map(r => r.name), dropped:live.filter(r => !keep.includes(r)).map(r => r.name), decided:keep.length < live.length}); live = keep; }
+  return {winner:live[0], trace};
+}
+/* Area model: n routers in k areas (+ backbone). Returns LSDB entries and relative SPF cost per router. */
+function ospfAreas(o){
+  const n = o.routers, k = Math.max(1, o.areas), per = Math.ceil(n / k), links = o.linksPer || 3;
+  const flat = n * links, intra = per * links, summ = k > 1 ? (k - 1) * o.prefixesPerArea : 0, area = intra + summ;
+  const spf = x => Math.round(x * Math.log2(Math.max(2, x / links)) * 10) / 10;
+  return {flat, area, spfFlat:spf(flat), spfArea:spf(area), saving:1 - area / flat, per};
+}
+/* EVPN MAC mobility timeline */
+function evpnMove(o){
+  const ev = [['t=0', 'Host MAC learned on VTEP1; VTEP1 advertises the MAC with sequence 0.']];
+  ev.push(['t=1 s', 'The VM moves to VTEP2. VTEP2 sees the MAC locally (data frame or gratuitous ARP/RARP).']);
+  ev.push(['t+10 ms', 'VTEP2 advertises the same MAC with sequence 1 (MAC mobility extended community). Higher sequence wins.']);
+  ev.push(['t+20 ms', 'All VTEPs, including VTEP1, switch to VTEP2. VTEP1 withdraws its entry.']);
+  const gw = o.anycast ? 'Anycast gateway: the VM keeps the same gateway IP and MAC on every VTEP, so its ARP cache and default route stay valid.' : 'Gateway only on VTEP1: after the move, traffic to the gateway must hairpin back to VTEP1 (a tromboning path), adding latency or breaking if VTEP1 fails.';
+  const loss = o.grat ? 20 + o.vteps * 2 : 800 + o.vteps * 30;
+  ev.push(['result', gw]);
+  return {events:ev, blackholeMs:loss, hairpin:!o.anycast, note:o.grat ? 'Gratuitous ARP/RARP from the hypervisor makes the move visible in milliseconds.' : 'With no gratuitous ARP the new location is only learned when the VM sends something, so remote hosts keep sending to the old VTEP until the entry ages or the VM speaks.'};
+}
+/* SYN flood */
+function synFlood(o){
+  const limited = o.limit > 0 ? Math.min(o.rate, o.limit) : o.rate, demand = limited * o.timeout; // half-open entries wanted
+  const full = !o.cookies && demand >= o.backlog;
+  const legitOk = o.cookies ? 0.97 : (demand < o.backlog ? 1 : Math.max(0.01, o.backlog / (demand + o.backlog)));
+  return {halfOpen:o.cookies ? 0 : Math.min(o.backlog, demand), full, legitOk, effRate:limited, cpuNote:o.cookies ? 'SYN cookies keep no state; the server spends a hash per SYN, so CPU, not memory, is the limit.' : 'Half-open connections hold memory until they time out, so the backlog fills.'};
+}
+const AMP = [['DNS (ANY / large TXT)', 28, 54], ['NTP monlist (old)', 556, 206], ['memcached UDP', 10000, 51000], ['SSDP', 30, 8], ['CLDAP', 56, 70]];
+function scanResp(type, state){
+  const T = {
+    syn:{open:['SYN-ACK', 'open', 'Host replies SYN-ACK; the scanner sends RST, never completing the handshake.'], closed:['RST', 'closed', 'A closed port answers RST.'], filtered:['(nothing)', 'filtered', 'A firewall drops the SYN, so the scanner times out and retries.']},
+    connect:{open:['SYN-ACK, ACK', 'open', 'Full handshake: logged by the application and easy to see.'], closed:['RST', 'closed', 'Connection refused.'], filtered:['(nothing)', 'filtered', 'Timeout.']},
+    udp:{open:['(nothing) or UDP reply', 'open|filtered', 'UDP services often stay silent, so silence is ambiguous.'], closed:['ICMP port unreachable', 'closed', 'A closed UDP port returns ICMP type 3 code 3 (rate limited by many OSes).'], filtered:['(nothing)', 'open|filtered', 'Indistinguishable from an open port that does not answer.']}
+  }; return T[type][state];
+}
+function poisonP(o){
+  const space = 65536 * (o.ports > 1 ? o.ports : 1); const tries = Math.floor(o.pps * o.window); const p = 1 - Math.pow(1 - 1 / space, tries);
+  const perRace = p, races = o.races, cum = 1 - Math.pow(1 - perRace, races); return {space, tries, perRace, cum, bits:Math.log2(space)};
+}
+function iceResult(a, b){
+  const rank = {open:0, cone:1, restricted:2, symmetric:3, blocked:4};
+  const A = rank[a], B = rank[b];
+  if (A === 4 || B === 4) return {path:'TURN relay over TCP/TLS 443', cand:'relay', why:'UDP is blocked on one side, so only a relay (often TURN/TLS on 443) works.', rtt:'+ detour via relay'};
+  if (A === 0 && B === 0) return {path:'Direct (host candidates)', cand:'host', why:'Both ends are publicly reachable or on the same LAN.', rtt:'lowest'};
+  if (A === 3 && B === 3) return {path:'TURN relay', cand:'relay', why:'Two symmetric NATs allocate a new port per destination, so the STUN-learned address is useless to the peer. Hole punching fails.', rtt:'+ relay detour'};
+  if ((A === 3 && B === 2) || (A === 2 && B === 3)) return {path:'TURN relay', cand:'relay', why:'The restricted side only accepts from the exact port the symmetric side uses, and that port cannot be predicted.', rtt:'+ relay detour'};
+  return {path:'Direct (server-reflexive via STUN)', cand:'srflx', why:'STUN reveals each side\'s public mapping and both send at the same time, which punches holes in the NATs.', rtt:'direct'};
+}
+function ntpCalc(t1, t2, t3, t4){ const offset = ((t2 - t1) + (t3 - t4)) / 2, delay = (t4 - t1) - (t3 - t2); return {offset, delay}; }
+function slowDiag(o){
+  const total = o.dns + o.connect + o.tls + o.ttfb + o.dl, parts = [['DNS lookup', o.dns], ['TCP connect', o.connect], ['TLS handshake', o.tls], ['Server wait (TTFB)', o.ttfb], ['Download', o.dl]];
+  const hints = [];
+  if (o.dns > 100) hints.push(['DNS is slow', 'The resolver is far, overloaded or timing out on one server. Try dig +stats against each resolver.']);
+  if (o.connect > 3 * o.rtt && o.connect > 100) hints.push(['Connect is much more than one RTT', 'A SYN was probably retransmitted (loss or a filter). One RTT is expected.']);
+  else if (o.connect > o.rtt * 1.5) hints.push(['High latency path', 'Connect takes about one RTT, so distance is the limit. A CDN or nearer region helps.']);
+  if (o.tls > 2.5 * o.rtt) hints.push(['TLS handshake is slow', 'More than two round trips: no session resumption, TLS 1.2, or a slow certificate check (OCSP).']);
+  if (o.ttfb > 400) hints.push(['Server is slow to respond', 'Time to first byte is the application: database, cold cache or queueing. The network is fine.']);
+  const mbps = o.size * 8 / Math.max(0.001, o.dl / 1000) / 1e6; if (o.dl > 500 && mbps < 20) hints.push(['Low throughput', 'About ' + mbps.toFixed(1) + ' Mbit/s. Suspects: loss (see Mathis lab), a small window, or a shaped link.']);
+  if (!hints.length) hints.push(['Nothing stands out', 'Each phase is roughly in line with the round-trip time.']);
+  return {total, parts, hints, mbps};
+}
+const PCAP = [
+  ['Frame 1: SYN', '10.0.0.5:51234 → 93.184.216.34:443  [SYN]  Seq=0 Win=64240 MSS=1460 SACK_PERM WS=7', 'The client starts a connection. Look for the options: MSS 1460 (so MTU 1500), window scaling 7 (×128), SACK allowed.', 'What is the first thing you check? The flags: only SYN is set.'],
+  ['Frame 2: SYN-ACK', '93.184.216.34:443 → 10.0.0.5:51234  [SYN,ACK]  Seq=0 Ack=1 Win=65535 MSS=1440', 'The server answers. MSS 1440 is smaller than ours: something on the path (a tunnel or PPPoE) reduces the MTU, so 1440 will be used.', 'The time between frames 1 and 2 is one round-trip time.'],
+  ['Frame 3: ACK', '10.0.0.5:51234 → 93.184.216.34:443  [ACK]  Seq=1 Ack=1', 'The handshake is complete. After this, data can flow in both directions.', 'If frame 2 never appears, the SYN is lost or filtered.'],
+  ['Frame 4: Client Hello', '[PSH,ACK]  Len=517  TLS 1.3 Client Hello  SNI=example.com', 'The first data is a TLS Client Hello. The SNI shows the host name in clear text, even over HTTPS.', 'ALPN offers h2 and http/1.1.'],
+  ['Frame 9: retransmission', '[TCP Retransmission]  Seq=4381 Len=1400', 'The same sequence number seen twice means the first copy was lost or its ACK did. Look at the time gap: about one RTO.', 'A burst of these with duplicate ACKs before them is fast retransmit; without them it is a timeout.'],
+  ['Frame 12: zero window', '[TCP ZeroWindow]  Win=0', 'The receiver cannot take more data: its application is not reading. The sender must stop and probe.', 'This is a receiver problem, not a network problem.'],
+  ['Frame 15: RST', '[RST,ACK]', 'The connection is torn down abruptly. Who sent it matters: the server (application crash or no listener) or a middlebox (firewall idle timeout, IDS).', 'Compare the TTL of the RST with other packets from that host. A different TTL means a middlebox forged it.']
+];
+/* ---------- generic renderer ---------- */
+function labChart(series, o){
+  const W = 640, H = 200, P = 36, xs = Math.max(...series.map(s => s.v.length)) - 1 || 1, ym = o.max || Math.max(...series.flatMap(s => s.v), 1) * 1.1;
+  const pt = (i, v) => [P + i / xs * (W - P - 10), H - 24 - (v / ym) * (H - 40)];
+  let s = `<svg class="labchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc2(o.title || 'chart')}"><line x1="${P}" y1="${H - 24}" x2="${W - 8}" y2="${H - 24}" stroke="var(--line)"/><line x1="${P}" y1="10" x2="${P}" y2="${H - 24}" stroke="var(--line)"/>`;
+  for (let k = 0; k <= 4; k++){ const y = H - 24 - k / 4 * (H - 40); s += `<line x1="${P}" y1="${y}" x2="${W - 8}" y2="${y}" stroke="var(--line)" stroke-dasharray="2 4" opacity=".5"/><text x="${P - 4}" y="${y + 4}" text-anchor="end" font-size="10" fill="var(--dim)">${Math.round(k / 4 * ym)}</text>`; }
+  series.forEach(se => { s += `<polyline fill="none" stroke="${se.c}" stroke-width="2" ${se.d ? 'stroke-dasharray="5 3"' : ''} points="${se.v.map((v, i) => pt(i, v).join(',')).join(' ')}"/>`; });
+  s += `<line id="lcCur" x1="${P}" y1="10" x2="${P}" y2="${H - 24}" stroke="var(--accent)" opacity="0"/><text x="${W / 2}" y="${H - 6}" text-anchor="middle" font-size="10" fill="var(--dim)">${esc2(o.x || '')}</text><text x="8" y="12" font-size="10" fill="var(--dim)">${esc2(o.y || '')}</text></svg>`;
+  s += '<div class="legend">' + series.map(se => `<span style="color:${se.c}">${esc2(se.n)}</span>`).join(' ') + '</div>'; return s;
+}
+function labSweep(){ const c = $('#lcCur'); if (!c) return; const x0 = 36, x1 = 632; labStop(); const tok = LAB.tok; c.setAttribute('opacity', '1'); tween2(2400, u => { const x = x0 + u * (x1 - x0); c.setAttribute('x1', x); c.setAttribute('x2', x); }, tok); }
+function labForm(spec){
+  const b = $('#labbody'), V = {}; spec.ctl.forEach(c => V[c.id] = c.val);
+  const ctl = spec.ctl.map(c => c.opts ? `<label>${c.label} <select data-k="${c.id}">${c.opts.map(([v, n]) => `<option value="${v}" ${v == c.val ? 'selected' : ''}>${esc2(n)}</option>`).join('')}</select></label>` : c.chk ? `<label><input type="checkbox" data-k="${c.id}" ${c.val ? 'checked' : ''}> ${c.label}</label>` : `<label>${c.label} <b data-v="${c.id}">${c.val}</b> ${c.unit || ''}<input type="range" data-k="${c.id}" min="${c.min}" max="${c.max}" step="${c.step || 1}" value="${c.val}"></label>`).join('');
+  b.innerHTML = `<div class="labctl">${ctl}</div>${spec.sweep ? '<button class="btn" id="labPlay">▶ Play</button>' : ''}<div id="labout"></div><p class="hint">${spec.note || ''}</p>`;
+  const run = () => { b.querySelectorAll('[data-k]').forEach(e => { const k = e.dataset.k; V[k] = e.type === 'checkbox' ? e.checked : (e.tagName === 'SELECT' ? (isNaN(+e.value) ? e.value : +e.value) : +e.value); const l = b.querySelector(`[data-v="${k}"]`); if (l) l.textContent = e.value; }); $('#labout').innerHTML = spec.view(spec.calc(V), V); };
+  b.querySelectorAll('[data-k]').forEach(e => e.addEventListener('input', run)); const p = $('#labPlay'); if (p) p.addEventListener('click', labSweep); run(); return V;
+}
+/* ---------- the labs ---------- */
+function labCc(){ labForm({ctl:[{id:'bw', label:'Bottleneck', min:10, max:1000, step:10, val:100, unit:'Mbit/s'}, {id:'rtt', label:'RTT', min:5, max:300, step:5, val:60, unit:'ms'}, {id:'buf', label:'Buffer', min:0.05, max:8, step:0.05, val:0.5, unit:'MB'}, {id:'loss', label:'Random loss', min:0, max:5, step:0.1, val:0, unit:'%'}],
+  sweep:true, calc:v => ccSim(v), note:'Fluid model, one step per round trip. CUBIC treats loss as congestion and backs off; BBR estimates bandwidth and RTT and mostly ignores random loss, but can fill shallow buffers when sharing with CUBIC.',
+  view:r => labChart([{n:'CUBIC', c:'var(--chg)', v:r.cubic}, {n:'BBR', c:'var(--ok)', v:r.bbr}], {x:'round trips', y:'Mbit/s'}) + `<table class="labtbl"><tr><th></th><th>Average rate</th><th>Average queue delay</th></tr><tr><td>CUBIC</td><td>${r.cubicAvg.toFixed(1)} Mbit/s</td><td>${r.cubicQavg.toFixed(0)} ms</td></tr><tr><td>BBR</td><td>${r.bbrAvg.toFixed(1)} Mbit/s</td><td>${r.bbrQavg.toFixed(0)} ms</td></tr></table>`}); }
+function labEcmp(){
+  labForm({ctl:[{id:'n', label:'Links', min:2, max:8, val:4}, {id:'flows', label:'Flows', min:4, max:400, step:4, val:80}, {id:'ele', label:'Elephant flows', min:0, max:6, val:1}, {id:'f', label:'Hash on', val:'5', opts:[['2', 'src+dst IP only'], ['5', '5-tuple (IPs, ports, protocol)'], ['1', 'dst IP only']]}],
+  calc:v => { const fl = []; for (let i = 0; i < v.flows; i++) fl.push({s:'10.0.' + (i % 7) + '.' + (i * 13 % 250), d:'10.9.0.' + (1 + i % 3), sp:20000 + i * 37 % 40000, dp:443, p:6, mbps:i < v.ele ? 4000 : 20}); const fs = v.f == 5 ? ['s', 'd', 'sp', 'dp', 'p'] : v.f == 2 ? ['s', 'd'] : ['d']; return ecmpHash(fl, v.n, fs); },
+  note:'A hash keeps every packet of a flow on one link, so ordering is preserved. It spreads flows, not bytes: a few big flows or too few hash fields make one link run hot while others idle. Real devices use vendor hash functions and can add entropy such as flowlets or a label.',
+  view:r => { const mx = Math.max(...r.links.map(l => l.mbps), 1); return `<svg class="labchart" viewBox="0 0 640 ${20 + r.links.length * 28}">` + r.links.map((l, i) => `<rect x="70" y="${10 + i * 28}" width="${Math.max(2, l.mbps / mx * 440)}" height="18" rx="3" fill="${l.mbps === mx && r.balance < 0.8 ? 'var(--bad)' : 'var(--ok)'}"/><text x="4" y="${24 + i * 28}" font-size="11" fill="var(--dim)">link ${i + 1}</text><text x="${76 + Math.max(2, l.mbps / mx * 440)}" y="${24 + i * 28}" font-size="11" fill="var(--text)">${Math.round(l.mbps)} Mbit/s · ${l.flows} flows</text>`).join('') + `</svg><p>Utilisation balance: <b>${Math.round(r.balance * 100)}%</b> (100% = perfectly even; the hottest link sets the limit).</p>`; }}); }
+function labBgpsel(){
+  labForm({ctl:[{id:'lpA', label:'Local pref, route A', min:50, max:300, step:10, val:100}, {id:'aspB', label:'AS-path length, route B', min:1, max:6, val:2}, {id:'aspA', label:'AS-path length, route A', min:1, max:6, val:3}, {id:'medC', label:'MED, route C', min:0, max:200, step:10, val:50}, {id:'ibgpB', label:'Route B learnt via iBGP', chk:true, val:false}],
+  calc:v => bgpBest([{name:'A (ISP 1)', weight:0, lp:v.lpA, local:0, asp:v.aspA, origin:0, med:100, ebgp:1, igp:10, rid:3}, {name:'B (ISP 2)', weight:0, lp:100, local:0, asp:v.aspB, origin:0, med:80, ebgp:v.ibgpB ? 0 : 1, igp:20, rid:2}, {name:'C (ISP 1, 2nd link)', weight:0, lp:100, local:0, asp:v.aspA, origin:0, med:v.medC, ebgp:1, igp:5, rid:1}]),
+  note:'Routes are compared rule by rule; the first rule that separates them decides. Local preference beats AS-path length, which beats MED. MED is only compared between routes from the same neighbouring AS (simplified here: A and C share one).',
+  view:r => `<p>Winner: <b>${esc2(r.winner.name)}</b></p><table class="labtbl"><tr><th>Rule</th><th>Kept</th><th>Eliminated</th></tr>${r.trace.map(t => `<tr class="${t.decided ? 'hit' : ''}"><td>${t.rule}${t.decided ? ' ◀ decided here' : ''}</td><td>${t.kept.join(', ')}</td><td>${t.dropped.join(', ') || '-'}</td></tr>`).join('')}</table>`}); }
+function labOspfAreas(){
+  labForm({ctl:[{id:'routers', label:'Routers', min:10, max:1000, step:10, val:200}, {id:'areas', label:'Areas', min:1, max:20, val:4}, {id:'prefixesPerArea', label:'Summary routes per area', min:1, max:50, val:5}],
+  calc:v => ospfAreas(v), note:'Within an area every router holds every router and link record, and any change re-runs SPF on all of them. Between areas only summaries cross, so a flap in one area stays there. Too many areas adds summary routes and path stretch. IS-IS levels work the same way. Numbers are a rough model.',
+  view:r => `<table class="labtbl"><tr><th></th><th>Database entries</th><th>Relative SPF cost</th></tr><tr><td>Single flat area</td><td>${r.flat}</td><td>${r.spfFlat}</td></tr><tr><td>With areas (${r.per} routers each)</td><td>${r.area}</td><td>${r.spfArea}</td></tr></table><p>Database reduced by <b>${Math.round(r.saving * 100)}%</b>.</p>`}); }
+function labMacmob(){
+  labForm({ctl:[{id:'vteps', label:'VTEPs in the fabric', min:2, max:100, val:20}, {id:'anycast', label:'Anycast gateway on every VTEP', chk:true, val:true}, {id:'grat', label:'VM sends gratuitous ARP / RARP', chk:true, val:true}],
+  calc:v => evpnMove(v), note:'The sequence number in the MAC mobility extended community tells every VTEP which advertisement is newest. Anycast gateways mean the VM never has to change its gateway when it moves. Timings are illustrative.',
+  view:r => `<ol class="labsteps">${r.events.map(e => `<li><b>${e[0]}</b> ${esc2(e[1])}</li>`).join('')}</ol><p>Estimated blackhole: <b>~${r.blackholeMs} ms</b>. ${esc2(r.note)}</p>`}); }
+function labDdos(){
+  labForm({ctl:[{id:'rate', label:'Attack SYN rate', min:100, max:200000, step:100, val:20000, unit:'/s'}, {id:'backlog', label:'Backlog', min:128, max:65536, step:128, val:4096, unit:'entries'}, {id:'timeout', label:'Half-open timeout', min:1, max:63, val:30, unit:'s'}, {id:'limit', label:'Rate limit (0 = off)', min:0, max:50000, step:500, val:0, unit:'/s'}, {id:'cookies', label:'SYN cookies', chk:true, val:false}],
+  calc:v => synFlood(v), note:'Without cookies each SYN reserves a half-open entry until it times out; when the backlog fills, real clients are refused. Cookies encode the state in the sequence number and keep none. Amplification works differently: a small spoofed request makes a service send a much larger reply to the victim.',
+  view:r => `<p>Half-open entries: <b>${Math.round(r.halfOpen)}</b> · backlog ${r.full ? '<b style="color:var(--bad,#e5484d)">FULL</b>' : 'has room'} · real clients succeed: <b>${Math.round(r.legitOk * 100)}%</b></p><p class="hint">${esc2(r.cpuNote)}</p><table class="labtbl"><tr><th>Amplification vector</th><th>Request</th><th>Reply</th><th>Factor</th></tr>${AMP.map(a => `<tr><td>${a[0]}</td><td>${a[1]} B</td><td>${a[2]} B</td><td>×${(a[2] / a[1]).toFixed(1)}</td></tr>`).join('')}</table><p class="hint">Example sizes are typical, not exact. Defence: BCP 38 source address validation, response rate limiting, disabling open services.</p>`}); }
+function labScan(){
+  labForm({ctl:[{id:'type', label:'Scan type', val:'syn', opts:[['syn', 'SYN (half-open)'], ['connect', 'TCP connect'], ['udp', 'UDP']]}, {id:'state', label:'Target port is', val:'open', opts:[['open', 'open'], ['closed', 'closed'], ['filtered', 'filtered by a firewall']]}],
+  calc:v => scanResp(v.type, v.state), note:'Only scan systems you own or are allowed to test. This shows what the scanner sees, not how to evade detection.',
+  view:r => `<table class="labtbl"><tr><th>Target answers</th><td>${esc2(r[0])}</td></tr><tr><th>Scanner reports</th><td><b>${esc2(r[1])}</b></td></tr><tr><th>Why</th><td>${esc2(r[2])}</td></tr></table>`}); }
+function labDnsatk(){
+  labForm({ctl:[{id:'ports', label:'Source ports used', min:1, max:64000, step:1, val:1}, {id:'pps', label:'Forged replies per second', min:1000, max:100000, step:1000, val:20000}, {id:'window', label:'Race window', min:0.01, max:0.5, step:0.01, val:0.05, unit:'s'}, {id:'races', label:'Attempts (cache misses forced)', min:1, max:100000, step:1, val:5000}],
+  calc:v => poisonP(v), note:'An off-path attacker must guess the 16-bit transaction ID and, if ports are randomised, the source port too. The answer must arrive before the real one. Randomising the port multiplies the work by about 60,000. DNSSEC and DNS cookies close the hole properly.',
+  view:r => `<table class="labtbl"><tr><th>Guess space</th><td>${r.space.toLocaleString('en-US')} (${r.bits.toFixed(1)} bits)</td></tr><tr><th>Forged replies in the window</th><td>${r.tries.toLocaleString('en-US')}</td></tr><tr><th>Success per race</th><td>${(r.perRace * 100).toFixed(4)}%</td></tr><tr><th>Cumulative success</th><td><b>${(r.cum * 100).toFixed(1)}%</b></td></tr></table>`}); }
+function labIce(){
+  const N = [['open', 'Public IP / open'], ['cone', 'Full-cone NAT'], ['restricted', 'Port-restricted NAT'], ['symmetric', 'Symmetric NAT'], ['blocked', 'UDP blocked']];
+  labForm({ctl:[{id:'a', label:'Peer A', val:'cone', opts:N}, {id:'b', label:'Peer B', val:'symmetric', opts:N}], calc:v => iceResult(v.a, v.b),
+  note:'ICE gathers host, server-reflexive (from STUN) and relayed (from TURN) candidates, tests pairs and picks the best that works. Roughly 8–20% of real calls need a relay, which is why TURN servers cost real bandwidth.',
+  view:r => `<table class="labtbl"><tr><th>Selected path</th><td><b>${esc2(r.path)}</b></td></tr><tr><th>Candidate type</th><td>${r.cand}</td></tr><tr><th>Why</th><td>${esc2(r.why)}</td></tr><tr><th>Latency</th><td>${esc2(r.rtt)}</td></tr></table>`}); }
+function labNtp(){
+  labForm({ctl:[{id:'off', label:'True client offset', min:-500, max:500, step:5, val:120, unit:'ms'}, {id:'up', label:'Delay out', min:1, max:200, val:20, unit:'ms'}, {id:'dn', label:'Delay back', min:1, max:200, val:20, unit:'ms'}, {id:'srv', label:'Server processing', min:0, max:50, val:1, unit:'ms'}],
+  calc:v => { const t1 = 1000, t2 = t1 + v.up - v.off, t3 = t2 + v.srv, t4 = t3 + v.dn + v.off; const r = ntpCalc(t1, t2, t3, t4); return Object.assign({t1, t2, t3, t4, err:r.offset - (-v.off), true_:-v.off}, r); },
+  note:'The client records T1 and T4, the server T2 and T3. Offset = ((T2−T1)+(T3−T4))/2, delay = (T4−T1)−(T3−T2). If the path is asymmetric (delay out ≠ back) the offset is wrong by half the difference, which no software can detect. PTP uses hardware timestamps to remove most of this.',
+  view:r => `<table class="labtbl"><tr><th>T1 / T2 / T3 / T4</th><td>${r.t1} / ${r.t2.toFixed(0)} / ${r.t3.toFixed(0)} / ${r.t4.toFixed(0)} ms</td></tr><tr><th>Computed offset</th><td><b>${r.offset.toFixed(1)} ms</b> (server minus client)</td></tr><tr><th>Round-trip delay</th><td>${r.delay.toFixed(1)} ms</td></tr><tr><th>Error from asymmetry</th><td>${Math.abs(r.err).toFixed(1)} ms</td></tr></table>`}); }
+function labSlow(){
+  labForm({ctl:[{id:'rtt', label:'Network RTT', min:5, max:300, val:40, unit:'ms'}, {id:'dns', label:'DNS', min:1, max:2000, val:30, unit:'ms'}, {id:'connect', label:'TCP connect', min:1, max:3000, val:45, unit:'ms'}, {id:'tls', label:'TLS handshake', min:1, max:3000, val:90, unit:'ms'}, {id:'ttfb', label:'Server wait (TTFB)', min:1, max:5000, val:120, unit:'ms'}, {id:'dl', label:'Download', min:1, max:20000, val:300, unit:'ms'}, {id:'size', label:'Response size', min:1000, max:50000000, step:1000, val:800000, unit:'bytes'}],
+  calc:v => slowDiag(v), note:'Enter the timings from curl -w or the browser network panel. The slowest phase usually points at the layer to look at.',
+  view:r => { const mx = Math.max(...r.parts.map(p => p[1])); return `<svg class="labchart" viewBox="0 0 640 ${r.parts.length * 28 + 8}">` + r.parts.map((p, i) => `<rect x="150" y="${6 + i * 28}" width="${Math.max(2, p[1] / mx * 380)}" height="18" rx="3" fill="${p[1] === mx ? 'var(--chg)' : 'var(--ok)'}"/><text x="4" y="${20 + i * 28}" font-size="11" fill="var(--dim)">${p[0]}</text><text x="${156 + Math.max(2, p[1] / mx * 380)}" y="${20 + i * 28}" font-size="11" fill="var(--text)">${p[1]} ms</text>`).join('') + `</svg><p>Total: <b>${r.total} ms</b></p><ul>${r.hints.map(h => `<li><b>${esc2(h[0])}.</b> ${esc2(h[1])}</li>`).join('')}</ul>`; }}); }
+function labPcaptour(){
+  const b = $('#labbody'); let i = 0;
+  const draw = () => { const p = PCAP[i]; b.innerHTML = `<p class="hint">Step ${i + 1} of ${PCAP.length}</p><h3>${esc2(p[0])}</h3><pre class="cap">${esc2(p[1])}</pre><p>${esc2(p[2])}</p><p class="hint">${esc2(p[3])}</p><div class="labctl"><button class="btn" id="pcP" ${i === 0 ? 'disabled' : ''}>◀ Previous</button> <button class="btn" id="pcN" ${i === PCAP.length - 1 ? 'disabled' : ''}>Next ▶</button></div><p class="hint">This is a short constructed example, not a real capture. Try the Import page to annotate your own tcpdump output.</p>`; $('#pcP').onclick = () => { i--; draw(); }; $('#pcN').onclick = () => { i++; draw(); }; };
+  draw();
+}
+Object.assign(LABX, {cc:labCc, ecmp:labEcmp, bgpsel:labBgpsel, ospfareas:labOspfAreas, macmob:labMacmob, ddos:labDdos, scan:labScan, dnsatk:labDnsatk, ice:labIce, ntp:labNtp, slow:labSlow, pcaptour:labPcaptour});
+
+"use strict";
 /* ================= custom.js (v7): build your own path + import real data ================= */
 const CKINDS = {
   host:{n:'Host', code:'PC', type:'host', d:'A client or machine.'},
@@ -4850,6 +5372,7 @@ function bindCustom(){
 function importDetect(t){
   const fw = fwDetect(t); if (fw) return fw;
   if (/^\s*\d{2}:\d{2}:\d{2}\.\d+\s+(IP6?|ARP)\s/m.test(t)) return 'tcpdump';
+  const nk = netDetect(t); if (nk) return nk;
   if (/^\s*\d+\s+.*(\d+\.\d+\s*ms|\*)/m.test(t) || /traceroute to|Tracing route|HOST:\s/i.test(t)) return 'trace';
   return null;
 }
@@ -4905,7 +5428,7 @@ function drawImport(){
   P.dataset.ready = '1';
   P.innerHTML = `<h2>Import real data</h2><p class="hint">Paste the output of <code>traceroute</code>, <code>tracert</code>, <code>mtr -r</code> or <code>tcpdump -nn</code>, or a firewall config (<code>iptables-save</code>, <code>nft list ruleset</code>, a Kubernetes NetworkPolicy). The format is detected automatically and parsed in this page: nothing is uploaded.</p>
   <textarea id="imTxt" spellcheck="false" aria-label="Pasted output" placeholder="Paste traceroute or tcpdump -nn output here"></textarea>
-  <div class="cact"><button class="btn" id="imTr">Sample: traceroute</button><button class="btn" id="imTd">Sample: tcpdump</button><button class="btn" id="imTdBad">Sample: tcpdump (failing)</button><button class="btn" id="imIpt">Sample: iptables</button><button class="btn" id="imNft">Sample: nftables</button><button class="btn" id="imK8s">Sample: NetworkPolicy</button><button class="btn" id="imClear">Clear</button><span class="hint" id="imFmt"></span></div><div id="imOut"></div>`;
+  <div class="cact"><button class="btn" id="imTr">Sample: traceroute</button><button class="btn" id="imTd">Sample: tcpdump</button><button class="btn" id="imTdBad">Sample: tcpdump (failing)</button><button class="btn" id="imIpt">Sample: iptables</button><button class="btn" id="imNft">Sample: nftables</button><button class="btn" id="imK8s">Sample: NetworkPolicy</button><button class="btn" id="imSs">Sample: ss</button><button class="btn" id="imIp">Sample: ip addr/route</button><button class="btn" id="imCt">Sample: conntrack</button><button class="btn" id="imClear">Clear</button><span class="hint" id="imFmt"></span></div><div id="imOut"></div>`;
   importPrefill(); importRun(false);
 }
 const SAMPLE_TD = `12:00:01.000100 IP 10.0.0.5.51234 > 93.184.216.34.443: Flags [S], seq 1000, win 64240, length 0
@@ -4928,6 +5451,7 @@ function bindImport(){
   P.addEventListener('change', e => { if (/^fw/.test(e.target.id || '')) fwInput(e.target); });
   P.addEventListener('click', e => { const id = e.target.id;
     if (id === 'imIpt'){ $('#imTxt').value = SAMPLE_IPT; FWS.src = '10.1.2.30'; FWS.dst = '192.168.50.10'; FWS.dport = 22; FWS.proto = 'tcp'; FWS.chain = 'auto'; importRun(true); } else if (id === 'imNft'){ $('#imTxt').value = SAMPLE_NFT; FWS.src = '203.0.113.7'; FWS.dst = '192.168.50.10'; FWS.dport = 3306; FWS.proto = 'tcp'; FWS.chain = 'auto'; importRun(true); } else if (id === 'imK8s'){ $('#imTxt').value = SAMPLE_K8S; FWS.dport = 5432; FWS.proto = 'tcp'; importRun(true); }
+    else if (id === 'imSs' || id === 'imIp' || id === 'imCt'){ $('#imTxt').value = {imSs:SAMPLE_SS, imIp:SAMPLE_IP, imCt:SAMPLE_CT}[id]; importRun(true); }
     else if (id === 'fwReplay'){ const kind = importDetect($('#imTxt').value), r = fwRun(kind, $('#imTxt').value); if (r.error){ toast(r.error); return; } const j = fwJourney(kind, r); if (j.error){ toast(j.error); return; } SC.imported = j.journey; CACHE.clear(); setJourney('imported'); if (j.denied) setFault('drop'); }
     else if (id === 'imMine'){ const tr = importTrace($('#imTxt').value); if (mynetSave(tr)){ const my = mynetLoad(); Object.assign(CB, {name:'Home to my destination', proto:'tcp', dport:443, fault:'none', faultAt:1, nodes:[{k:'host', name:'My laptop', ip:'192.168.1.20', zone:'Home'}, {k:'mynet', name:'My internet', ip:my.dest, zone:'Internet'}, {k:'server', name:'Destination', ip:my.dest, zone:'Destination'}]}); app.page = 'build'; renderAll(false); toast('Saved on this device. Added to the builder.'); } else toast('No hops with an address to save.'); }
     else if (id === 'imTr'){ $('#imTxt').value = SAMPLE_TR; importRun(true); } else if (id === 'imTd'){ $('#imTxt').value = SAMPLE_TD; importRun(true); } else if (id === 'imTdBad'){ $('#imTxt').value = SAMPLE_TD_BAD; importRun(true); } else if (id === 'imClear'){ $('#imTxt').value = ''; importRun(true); }
@@ -4935,15 +5459,16 @@ function bindImport(){
   const ta = P.querySelector('#imTxt'); if (ta) ta.addEventListener('drop', () => {});
 }
 function importRun(){
-  const ta = $('#imTxt'); if (!ta) return; const t = ta.value, fmt = importDetect(t), O = $('#imOut'); $('#imFmt').textContent = t.trim() ? (fmt ? 'Detected: ' + ({trace:'traceroute / mtr', tcpdump:'tcpdump -nn', ipt:'iptables-save', nft:'nftables ruleset', k8s:'Kubernetes NetworkPolicy'})[fmt] : 'Format not recognised') : '';
-  if (!t.trim()){ O.innerHTML = emptyState('notrace', 'Nothing to import yet', 'Paste text or load a sample. A traceroute can be replayed as a journey; a tcpdump capture becomes a flow table and a sequence diagram.', ''); return; }
+  const ta = $('#imTxt'); if (!ta) return; const t = ta.value, fmt = importDetect(t), O = $('#imOut'); $('#imFmt').textContent = t.trim() ? (fmt ? 'Detected: ' + ({trace:'traceroute / mtr', tcpdump:'tcpdump -nn', ipt:'iptables-save', nft:'nftables ruleset', k8s:'Kubernetes NetworkPolicy', ss:'ss socket table', iproute:'ip addr / ip route', conntrack:'conntrack table'})[fmt] : 'Format not recognised') : '';
+  if (!t.trim()){ O.innerHTML = emptyState('notrace', 'Nothing to import yet', 'Paste text or load a sample. A traceroute can be replayed as a journey; a tcpdump capture becomes a flow table and a sequence diagram.', '<button class="btn pri" data-es-click="imTr">Load a sample traceroute</button>'); return; }
   if (fmt === 'ipt' || fmt === 'nft' || fmt === 'k8s'){ O.innerHTML = fwForm(fmt) + '<div id="fwOut"></div>'; fwPaint(fmt); return; }
+  if (fmt === 'ss' || fmt === 'iproute' || fmt === 'conntrack'){ O.innerHTML = netHtml(fmt, t); return; }
   if (fmt === 'trace'){ const tr = importTrace(t); if (!tr.hops.length){ O.innerHTML = emptyState('bad', 'No hops found', 'Expected lines such as "1  192.168.1.1  1.2 ms".', ''); return; }
     const r = traceToJourney(tr, 'Imported trace'), ann = annotate(tr.hops), bad = ann.flatMap(h => h.notes.filter(n => n.k === 'bad').map(n => `Hop ${h.n}: ${n.t}`));
     O.innerHTML = `<div class="tiles"><div class="tile"><b>${tr.hops.length}</b><span>hops</span></div><div class="tile"><b>${tr.hops.filter(h => !h.ip).length}</b><span>silent</span></div><div class="tile"><b>${(tr.hops.filter(h => h.avg != null).pop() || {avg:null}).avg == null ? '—' : tr.hops.filter(h => h.avg != null).pop().avg.toFixed(1) + ' ms'}</b><span>final RTT</span></div></div>${bad.length ? bad.map(b => `<p class="note2 bad">${esc(b)}</p>`).join('') : '<p class="note2 ok">Nothing alarming in this trace.</p>'}${r.error ? `<p class="note2 bad">${esc(r.error)}</p>` : `<div class="cact"><button class="btn pri" id="imReplay">▶ Replay as a journey</button><button class="btn" id="imMine">Use as my internet path</button><span class="hint">${r.trailing ? 'The trace ends silently, so the replay includes a "goes silent" fault.' : 'Each hop becomes a device; time on the map is half the round trip.'}</span></div>`}`; return; }
   if (fmt === 'tcpdump'){ const pk = parseTcpdump(t), fl = flowAnalyze(pk); if (!pk.length){ O.innerHTML = emptyState('bad', 'No packets parsed', 'Use tcpdump -nn so addresses and ports stay numeric.', ''); return; }
     O.innerHTML = `<div class="tiles"><div class="tile"><b>${pk.length}</b><span>packets</span></div><div class="tile"><b>${fl.length}</b><span>flows</span></div><div class="tile"><b>${fl.reduce((s, f) => s + f.rst, 0)}</b><span>resets</span></div><div class="tile"><b>${fl.reduce((s, f) => s + f.rtx, 0)}</b><span>retransmits</span></div></div>` + fl.map(f => `<div class="cflow"><h3 class="mono">${esc(f.a)} ⇄ ${esc(f.b)}</h3>${f.notes.map(n => `<p class="note2 ${n.k}">${esc(n.t)}</p>`).join('')}${flowSvg(f)}</div>`).join(''); return; }
-  O.innerHTML = emptyState('bad', 'Format not recognised', 'Supported: traceroute, tracert, mtr -r, tcpdump -nn, iptables-save, nft list ruleset and Kubernetes NetworkPolicy YAML.', '');
+  O.innerHTML = emptyState('bad', 'Format not recognised', 'Supported: traceroute, tracert, mtr -r, tcpdump -nn, ss -tan, ip addr / ip route, conntrack -L, iptables-save, nft list ruleset and Kubernetes NetworkPolicy YAML.', '');
 }
 function flowSvg(f){
   const rows = f.pk.slice(0, 40), H = 40 + rows.length * 22, t0 = rows[0].ts; let h = `<svg class="cseq" viewBox="0 0 640 ${H}" role="img" aria-label="Packet sequence"><text x="110" y="16" class="gt c b">${esc(f.a)}</text><text x="530" y="16" class="gt c b">${esc(f.b)}</text><line x1="110" y1="24" x2="110" y2="${H - 6}" class="bl"/><line x1="530" y1="24" x2="530" y2="${H - 6}" class="bl"/>`;
@@ -4990,6 +5515,131 @@ spec:
       ports:
         - protocol: TCP
           port: 5432`;
+
+"use strict";
+/* ================= netcmd.js (v9): read `ss`, `ip addr` / `ip route` and `conntrack -L` output ================= */
+const SS_STATES = ['ESTAB', 'LISTEN', 'TIME-WAIT', 'SYN-SENT', 'SYN-RECV', 'CLOSE-WAIT', 'FIN-WAIT-1', 'FIN-WAIT-2', 'LAST-ACK', 'CLOSING', 'UNCONN'];
+function netDetect(t){
+  if (/^\s*(State|Netid)\s+Recv-Q\s+Send-Q/mi.test(t) || /^\s*(tcp\s+)?(ESTAB|LISTEN|TIME-WAIT|SYN-SENT|SYN-RECV|CLOSE-WAIT|FIN-WAIT-[12]|LAST-ACK)\s+\d+\s+\d+\s+\S+\s+\S+/m.test(t)) return 'ss';
+  if (/^\s*(tcp|udp|icmp|sctp)\s+\d+\s+\d+\s+.*src=\S+\s+dst=\S+/m.test(t) || /^\s*(ipv4|ipv6)\s+\d+\s+(tcp|udp|icmp)\s+\d+\s+\d+/m.test(t)) return 'conntrack';
+  if (/^\d+:\s+\S+:\s+<[^>]*>\s+mtu\s+\d+/m.test(t) || /^\s*(default|unreachable|blackhole|\d{1,3}(\.\d{1,3}){3}(\/\d+)?|[0-9a-f:]+\/\d+)\s+(via|dev|proto|scope)\b/m.test(t)) return 'iproute';
+  return null;
+}
+function ssSplit(a){ const i = a.lastIndexOf(':'); return i < 0 ? [a, ''] : [a.slice(0, i).replace(/^\[|\]$/g, ''), a.slice(i + 1)]; }
+function ssParse(t){
+  const rows = [];
+  for (const line of t.split('\n')){
+    const m = line.match(/^\s*(?:(tcp|udp)\s+)?(ESTAB|LISTEN|TIME-WAIT|SYN-SENT|SYN-RECV|CLOSE-WAIT|FIN-WAIT-1|FIN-WAIT-2|LAST-ACK|CLOSING|UNCONN)\s+(\d+)\s+(\d+)\s+(\S+)\s+(\S+)(?:\s+(.*))?$/);
+    if (!m) continue; const l = ssSplit(m[5]), p = ssSplit(m[6]); rows.push({st:m[2], rq:+m[3], sq:+m[4], lip:l[0], lport:l[1], pip:p[0], pport:p[1], proc:(m[7] || '').trim()});
+  } return rows;
+}
+function ssAnalyze(rows){
+  const by = {}; rows.forEach(r => by[r.st] = (by[r.st] || 0) + 1); const f = [], n = s => by[s] || 0;
+  rows.filter(r => r.st === 'LISTEN' && r.rq > 0).forEach(r => f.push({k:'bad', t:`Accept queue backing up on port ${r.lport}: Recv-Q ${r.rq} of backlog ${r.sq}`, d:'On a LISTEN socket Recv-Q is connections waiting for accept() and Send-Q is the backlog. A non-zero Recv-Q means the application is not accepting fast enough; when it reaches the backlog, new SYNs or final ACKs are dropped (see nstat TcpExtListenOverflows).'}));
+  if (n('SYN-RECV') >= 20) f.push({k:'bad', t:`${n('SYN-RECV')} sockets in SYN-RECV`, d:'Many half-open connections: a SYN flood, a client population that never completes the handshake, or a return path that drops the ACK. Check SYN cookies (net.ipv4.tcp_syncookies) and the backlog.'});
+  else if (n('SYN-RECV')) f.push({k:'warn', t:`${n('SYN-RECV')} socket(s) in SYN-RECV`, d:'A few are normal while handshakes are in flight; persistent entries are not.'});
+  if (n('CLOSE-WAIT') >= 10) f.push({k:'bad', t:`${n('CLOSE-WAIT')} sockets in CLOSE-WAIT`, d:'The peer closed, but the local application never called close(). This is almost always a connection or file-descriptor leak in the application, not a network problem.'});
+  if (n('TIME-WAIT') >= 1000) f.push({k:'warn', t:`${n('TIME-WAIT')} sockets in TIME-WAIT`, d:'Normal after many short connections, but a client opening thousands per second to a single address and port can run out of ephemeral ports (about 28k by default). Reuse connections with keep-alive or pooling.'});
+  if (n('SYN-SENT') >= 5) f.push({k:'warn', t:`${n('SYN-SENT')} outgoing connections stuck in SYN-SENT`, d:'We sent SYNs and got no answer: the peer is down, a firewall drops the packets, or the route is wrong. Compare the destinations in the list.'});
+  rows.filter(r => r.st === 'ESTAB' && r.sq > 50000).forEach(r => f.push({k:'warn', t:`Large send queue to ${r.pip}:${r.pport} (${r.sq} bytes unsent)`, d:'Data is waiting to be acknowledged: the peer is slow, the path is lossy or the window is small. Run ss -ti on that socket for rtt, retrans and cwnd.'}));
+  rows.filter(r => r.st === 'ESTAB' && r.rq > 50000).forEach(r => f.push({k:'warn', t:`Large receive queue on ${r.lip}:${r.lport} (${r.rq} bytes unread)`, d:'The kernel has data the local application has not read yet: the application is slow or blocked, not the network.'}));
+  const peers = {}; rows.filter(r => r.st === 'ESTAB').forEach(r => peers[r.pip] = (peers[r.pip] || 0) + 1); const top = Object.entries(peers).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  if (!f.length) f.push({k:'ok', t:'Nothing unusual in the socket table', d:'No queue build-up and no suspicious state counts.'});
+  return {by, findings:f, top, total:rows.length, listen:rows.filter(r => r.st === 'LISTEN')};
+}
+function ipParse(t){
+  const ifs = [], routes = []; let cur = null;
+  for (const line of t.split('\n')){
+    let m = line.match(/^\d+:\s+(\S+?)(?:@\S+)?:\s+<([^>]*)>\s+mtu\s+(\d+).*?state\s+(\S+)/); if (m){ cur = {name:m[1], flags:m[2].split(','), mtu:+m[3], state:m[4], v4:[], v6:[]}; ifs.push(cur); continue; }
+    m = line.match(/^\d+:\s+(\S+?)(?:@\S+)?:\s+<([^>]*)>\s+mtu\s+(\d+)/); if (m){ cur = {name:m[1], flags:m[2].split(','), mtu:+m[3], state:m[2].includes('UP') ? 'UP' : 'DOWN', v4:[], v6:[]}; ifs.push(cur); continue; }
+    m = line.match(/^\s+inet\s+(\S+)/); if (m && cur){ cur.v4.push(m[1]); continue; } m = line.match(/^\s+inet6\s+(\S+)\s+scope\s+(\S+)/); if (m && cur){ cur.v6.push({a:m[1], scope:m[2]}); continue; }
+    m = line.match(/^(default|unreachable\s+\S+|blackhole\s+\S+|\S+\/\d+|\d{1,3}(?:\.\d{1,3}){3})\s+(.*)$/); if (m && !/^\d+:/.test(line)){ const rest = m[2], via = (rest.match(/via\s+(\S+)/) || [])[1], dev = (rest.match(/dev\s+(\S+)/) || [])[1], metric = +((rest.match(/metric\s+(\d+)/) || [])[1] || 0), proto = (rest.match(/proto\s+(\S+)/) || [])[1]; routes.push({dst:m[1], via, dev, metric, proto, raw:line.trim()}); }
+  }
+  return {ifs, routes};
+}
+function ipAnalyze(p){
+  const f = [], v4def = p.routes.filter(r => r.dst === 'default');
+  if (p.routes.length && !v4def.length) f.push({k:'bad', t:'No default route', d:'Anything outside the directly connected subnets has nowhere to go. Packets to the internet fail immediately with "Network is unreachable".'});
+  if (v4def.length > 1){ const ms = new Set(v4def.map(r => r.metric)); f.push({k:ms.size === v4def.length ? 'warn' : 'bad', t:`${v4def.length} default routes`, d:ms.size === v4def.length ? 'The lowest metric wins; the others are backups. Check that is what you intended (for example Wi-Fi and Ethernet together).' : 'Two defaults with the same metric: traffic may split or flip unpredictably between interfaces.'}); }
+  p.ifs.filter(i => i.name !== 'lo').forEach(i => {
+    if (i.state === 'DOWN' || (i.flags.includes('NO-CARRIER'))) f.push({k:'bad', t:`Interface ${i.name} is down${i.flags.includes('NO-CARRIER') ? ' (no carrier)' : ''}`, d:i.flags.includes('NO-CARRIER') ? 'The link has no signal: cable, switch port or Wi-Fi association.' : 'The interface is administratively down. Bring it up with ip link set up.'});
+    else if (i.state === 'UP' && !i.v4.length && !i.v6.some(x => x.scope === 'global')) f.push({k:'warn', t:`${i.name} is up but has no usable address`, d:'No IPv4 address and no global IPv6 address: DHCP or router advertisements are not reaching this interface.'});
+    if (i.v6.length && !i.v6.some(x => x.scope === 'global') && i.state === 'UP') f.push({k:'warn', t:`${i.name} has only a link-local IPv6 address`, d:'No Router Advertisement was accepted, so IPv6 only works on this link. See the IPv6 autoconfiguration journey.'});
+    if (i.mtu !== 1500 && i.mtu > 0) f.push({k:'warn', t:`${i.name} MTU is ${i.mtu}`, d:i.mtu < 1500 ? 'A smaller MTU is normal for tunnels, PPPoE and some clouds, but it must match the path or large packets vanish (see the MTU journey).' : 'A jumbo MTU only works if every device on the path supports it.'});
+  });
+  const dev = new Set(p.ifs.map(i => i.name)); p.routes.filter(r => r.dev && !dev.has(r.dev) && p.ifs.length).forEach(r => f.push({k:'warn', t:`Route uses unknown interface ${r.dev}`, d:r.raw}));
+  p.routes.filter(r => /^(unreachable|blackhole)/.test(r.dst)).forEach(r => f.push({k:'warn', t:`Explicit ${r.dst}`, d:'A deliberate drop route: check it is not catching traffic you want.'}));
+  if (!f.length) f.push({k:'ok', t:'Interfaces and routes look consistent', d:'A default route exists and the interfaces are up with addresses.'});
+  return {findings:f};
+}
+function ctParse(t){
+  const rows = [];
+  for (const line of t.split('\n')){
+    const m = line.match(/^\s*(?:(ipv4|ipv6)\s+\d+\s+)?(tcp|udp|icmp|icmpv6|sctp)\s+(\d+)\s+(\d+)\s*([A-Z_]+)?\s+(.*)$/); if (!m) continue;
+    const kv = [...m[6].matchAll(/(\w+)=(\S+)/g)].map(x => [x[1], x[2]]); const o = {}, r = {}; let seen = {};
+    kv.forEach(([k, v]) => { if (!['src', 'dst', 'sport', 'dport'].includes(k)) return; if (seen[k]) r[k] = v; else { seen[k] = 1; o[k] = v; } });
+    rows.push({proto:m[2], ttl:+m[4], st:m[5] || '', o, r, unreplied:/\[UNREPLIED\]/.test(m[6]), assured:/\[ASSURED\]/.test(m[6]), nat:r.dst && o.src && r.dst !== o.src});
+  } return rows;
+}
+function ctAnalyze(rows, max){
+  const f = [], by = {}; rows.forEach(r => { const k = r.proto + (r.st ? ' ' + r.st : ''); by[k] = (by[k] || 0) + 1; });
+  const un = rows.filter(r => r.unreplied); if (un.length >= 10) f.push({k:'bad', t:`${un.length} entries are UNREPLIED`, d:'The first packet was seen but no reply ever came. Typical causes: a filter dropping the traffic, a missing return route or a port scan / flood. Check the destinations in the table.'}); else if (un.length) f.push({k:'warn', t:`${un.length} UNREPLIED entr${un.length === 1 ? 'y' : 'ies'}`, d:'No reply seen yet; fine if recent.'});
+  const sr = rows.filter(r => r.st === 'SYN_RECV' || r.st === 'SYN_SENT'); if (sr.length >= 20) f.push({k:'bad', t:`${sr.length} half-open TCP entries`, d:'Many handshakes that never complete: a SYN flood or a scan.'});
+  const nat = rows.filter(r => r.nat); if (nat.length) f.push({k:'ok', t:`${nat.length} NAT'd flow${nat.length === 1 ? '' : 's'}`, d:'The reply tuple differs from the original, so source or destination NAT is in effect. The original and reply tuples are listed side by side.'});
+  if (max && rows.length > max * 0.8) f.push({k:'bad', t:`Table is ${Math.round(rows.length / max * 100)}% full`, d:'At 100% the kernel drops new connections ("nf_conntrack: table full, dropping packet").'});
+  const src = {}; rows.forEach(r => src[r.o.src] = (src[r.o.src] || 0) + 1); const top = Object.entries(src).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  if (rows.length >= 10 && top[0] && top[0][1] / rows.length > 0.6) f.push({k:'warn', t:`One source (${top[0][0]}) owns ${Math.round(top[0][1] / rows.length * 100)}% of entries`, d:'A single host dominating the table is a heavy client, a scan or a leak.'});
+  if (!f.length) f.push({k:'ok', t:'Connection tracking looks healthy', d:'No unreplied floods and no near-full table.'});
+  return {findings:f, by, top, total:rows.length};
+}
+function netHtml(kind, t){
+  const fi = x => `<ul class="findings">${x.map(i => `<li class="${i.k}"><b>${esc(i.t)}</b><br><span>${esc(i.d)}</span></li>`).join('')}</ul>`;
+  const tile = (n, l) => `<div class="tile"><b>${n}</b><span>${l}</span></div>`;
+  if (kind === 'ss'){ const rows = ssParse(t); if (!rows.length) return emptyState('bad', 'No sockets parsed', 'Paste the output of ss -tan (or ss -tanp).', ''); const a = ssAnalyze(rows);
+    return `<div class="tiles">${tile(a.total, 'sockets')}${tile(a.by['ESTAB'] || 0, 'established')}${tile(a.listen.length, 'listening')}${tile((a.by['TIME-WAIT'] || 0) + (a.by['CLOSE-WAIT'] || 0), 'closing')}</div>` + fi(a.findings) + '<table class="labtbl"><tr><th>State</th><th>Count</th></tr>' + Object.entries(a.by).sort((x, y) => y[1] - x[1]).map(([s, c]) => `<tr><td>${s}</td><td>${c}</td></tr>`).join('') + '</table>' + (a.listen.length ? '<h4>Listening ports</h4><table class="labtbl"><tr><th>Address</th><th>Port</th><th>Process</th></tr>' + a.listen.map(r => `<tr><td>${esc(r.lip)}</td><td>${esc(r.lport)}</td><td>${esc(r.proc)}</td></tr>`).join('') + '</table>' : ''); }
+  if (kind === 'iproute'){ const p = ipParse(t); const a = ipAnalyze(p);
+    return `<div class="tiles">${tile(p.ifs.length, 'interfaces')}${tile(p.routes.length, 'routes')}${tile(p.routes.filter(r => r.dst === 'default').length, 'default routes')}</div>` + fi(a.findings) + (p.ifs.length ? '<table class="labtbl"><tr><th>Interface</th><th>State</th><th>MTU</th><th>Addresses</th></tr>' + p.ifs.map(i => `<tr><td>${esc(i.name)}</td><td>${esc(i.state)}</td><td>${i.mtu}</td><td>${esc(i.v4.concat(i.v6.map(x => x.a + ' (' + x.scope + ')')).join(', ') || '-')}</td></tr>`).join('') + '</table>' : '') + (p.routes.length ? '<table class="labtbl"><tr><th>Destination</th><th>Via</th><th>Device</th><th>Metric</th></tr>' + p.routes.map(r => `<tr><td>${esc(r.dst)}</td><td>${esc(r.via || '-')}</td><td>${esc(r.dev || '-')}</td><td>${r.metric}</td></tr>`).join('') + '</table>' : ''); }
+  if (kind === 'conntrack'){ const rows = ctParse(t); if (!rows.length) return emptyState('bad', 'No entries parsed', 'Paste the output of conntrack -L.', ''); const a = ctAnalyze(rows, 0);
+    return `<div class="tiles">${tile(a.total, 'entries')}${tile(rows.filter(r => r.unreplied).length, 'unreplied')}${tile(rows.filter(r => r.nat).length, 'NAT\'d')}</div>` + fi(a.findings) + '<table class="labtbl"><tr><th>Proto</th><th>State</th><th>Original</th><th>Reply</th></tr>' + rows.slice(0, 60).map(r => `<tr><td>${r.proto}</td><td>${esc(r.st || (r.unreplied ? 'UNREPLIED' : ''))}</td><td>${esc(r.o.src)}:${esc(r.o.sport || '')} → ${esc(r.o.dst)}:${esc(r.o.dport || '')}</td><td>${esc(r.r.src || '')}:${esc(r.r.sport || '')} → ${esc(r.r.dst || '')}:${esc(r.r.dport || '')}</td></tr>`).join('') + '</table>' + (rows.length > 60 ? `<p class="hint">Showing 60 of ${rows.length}.</p>` : ''); }
+  return '';
+}
+const SAMPLE_SS = `State      Recv-Q Send-Q Local Address:Port   Peer Address:Port Process
+LISTEN     129    128    0.0.0.0:8080         0.0.0.0:*     users:(("java",pid=812,fd=45))
+LISTEN     0      128    0.0.0.0:22           0.0.0.0:*     users:(("sshd",pid=611,fd=3))
+ESTAB      0      0      10.0.0.5:8080        10.0.0.9:51234
+ESTAB      0      184320 10.0.0.5:8080        10.0.1.77:40012
+ESTAB      0      0      10.0.0.5:22          203.0.113.7:50111
+CLOSE-WAIT 1      0      10.0.0.5:8080        10.0.0.21:50100 users:(("java",pid=812,fd=60))
+CLOSE-WAIT 1      0      10.0.0.5:8080        10.0.0.21:50101 users:(("java",pid=812,fd=61))
+CLOSE-WAIT 1      0      10.0.0.5:8080        10.0.0.21:50102 users:(("java",pid=812,fd=62))
+CLOSE-WAIT 1      0      10.0.0.5:8080        10.0.0.21:50103 users:(("java",pid=812,fd=63))
+CLOSE-WAIT 1      0      10.0.0.5:8080        10.0.0.21:50104 users:(("java",pid=812,fd=64))
+CLOSE-WAIT 1      0      10.0.0.5:8080        10.0.0.21:50105 users:(("java",pid=812,fd=65))
+CLOSE-WAIT 1      0      10.0.0.5:8080        10.0.0.21:50106 users:(("java",pid=812,fd=66))
+CLOSE-WAIT 1      0      10.0.0.5:8080        10.0.0.21:50107 users:(("java",pid=812,fd=67))
+CLOSE-WAIT 1      0      10.0.0.5:8080        10.0.0.21:50108 users:(("java",pid=812,fd=68))
+CLOSE-WAIT 1      0      10.0.0.5:8080        10.0.0.21:50109 users:(("java",pid=812,fd=69))
+SYN-SENT   0      1      10.0.0.5:44100       198.51.100.9:443
+SYN-SENT   0      1      10.0.0.5:44101       198.51.100.9:443
+SYN-SENT   0      1      10.0.0.5:44102       198.51.100.9:443
+SYN-SENT   0      1      10.0.0.5:44103       198.51.100.9:443
+SYN-SENT   0      1      10.0.0.5:44104       198.51.100.9:443`;
+const SAMPLE_IP = `1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    inet 127.0.0.1/8 scope host lo
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
+    inet 192.168.1.50/24 brd 192.168.1.255 scope global dynamic eth0
+    inet6 fe80::a8bb:ccff:fe00:1/64 scope link
+3: wlan0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
+    inet 192.168.1.60/24 brd 192.168.1.255 scope global dynamic wlan0
+4: wg0: <POINTOPOINT,NOARP,UP,LOWER_UP> mtu 1420 qdisc noqueue state UNKNOWN group default qlen 1000
+    inet 10.9.0.2/32 scope global wg0
+5: eth1: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc fq_codel state DOWN group default qlen 1000
+default via 192.168.1.1 dev eth0 proto dhcp metric 100
+default via 192.168.1.1 dev wlan0 proto dhcp metric 100
+192.168.1.0/24 dev eth0 proto kernel scope link src 192.168.1.50 metric 100
+10.9.0.0/16 dev wg0 scope link`;
+const SAMPLE_CT = (() => { const L = []; for (let i = 0; i < 12; i++) L.push(`tcp      6 ${60 - i} SYN_SENT src=10.1.0.${20 + i} dst=198.51.100.9 sport=${40000 + i} dport=443 [UNREPLIED] src=198.51.100.9 dst=10.1.0.${20 + i} sport=443 dport=${40000 + i} mark=0 use=1`);
+  L.push('tcp      6 431990 ESTABLISHED src=10.1.0.5 dst=93.184.216.34 sport=51234 dport=443 src=93.184.216.34 dst=203.0.113.1 sport=443 dport=61001 [ASSURED] mark=0 use=1', 'udp      17 25 src=10.1.0.5 dst=1.1.1.1 sport=40111 dport=53 src=1.1.1.1 dst=203.0.113.1 sport=53 dport=40111 mark=0 use=1', 'tcp      6 118 TIME_WAIT src=10.1.0.8 dst=93.184.216.34 sport=51300 dport=443 src=93.184.216.34 dst=203.0.113.1 sport=443 dport=61007 [ASSURED] mark=0 use=1'); return L.join('\n'); })();
 
 "use strict";
 /* ================= live.js (v8): live network - pull the cable, many flows, time-scrub, perspectives ================= */
@@ -5280,6 +5930,231 @@ function bindPwa(){
   PWA.hadController = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register('./sw.js').then(reg => { PWA.reg = reg; pwaWatch(reg); setInterval(() => reg.update().catch(() => {}), 3600e3); }).catch(() => {});
   navigator.serviceWorker.ready.then(() => { PWA.ready = true; const m = new MessageChannel(); navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.version){ PWA.ver = e.data.version; const v = $('#pwaVer'); if (v) v.textContent = 'offline copy ' + PWA.ver; } }); if (navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage('version'); });
+}
+
+"use strict";
+/* ================= ui2.js (v9): home, command palette, header popovers, lab grid, footer, shortcuts ================= */
+const HBH_VERSION = '9.0', REPO_URL = 'https://github.com/eknatha/hopbyhop';
+const lsGet = (k, d) => { try{ const v = localStorage.getItem(k); return v === null ? d : v; }catch(_){ return d; } };
+const lsSet = (k, v) => { try{ localStorage.setItem(k, v); }catch(_){} };
+const railOrder = () => { const gs = [...new Set(Object.values(SC).map(s => s.group))]; return gs.flatMap(g => Object.keys(SC).filter(k => SC[k].group === g)); };
+
+/* ---------- home ---------- */
+function heroSvg(){
+  const N = [['Laptop', 40], ['Home NAT', 150], ['ISP', 260], ['CDN edge', 370], ['Server', 480]], path = 'M40,110 L150,110 L260,110 L370,110 L480,110', anim = !reduced;
+  const cap = (t, a, b) => `<text x="260" y="168" text-anchor="middle" font-size="12" fill="var(--text)" opacity="${anim ? 0 : (a === 0 ? 1 : 0)}">${t}${anim ? `<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;${a};${a + .03};${b};${b + .03};1" dur="10s" repeatCount="indefinite"/>` : ''}</text>`;
+  return `<svg class="hhsvg" viewBox="0 0 520 200" role="img" aria-label="A packet travelling from a laptop through a home router, an ISP and a CDN edge to a server. The router rewrites the source address.">
+    <path d="${path}" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+    ${N.map(([n, x], i) => `<g><rect x="${x - 22}" y="88" width="44" height="44" rx="9" fill="var(--panel2)" stroke="${i === 1 ? 'var(--accent)' : 'var(--line)'}" stroke-width="${i === 1 ? 2 : 1.5}"/><text x="${x}" y="115" text-anchor="middle" font-size="12" fill="var(--dim)">${i + 1}</text><text x="${x}" y="152" text-anchor="middle" font-size="11" fill="var(--dim)">${n}</text></g>`).join('')}
+    ${cap('10.0.0.5 → 93.184.216.34 · TTL 64', .02, .3)}${cap('NAT rewrote the source: 203.0.113.1 · TTL 63', .34, .6)}${cap('Every router lowers the TTL by one · 61', .64, .95)}
+    <g>${anim ? `<circle r="9" fill="var(--accent)" opacity=".92"><animateMotion dur="10s" repeatCount="indefinite" path="${path}" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle>` : '<circle cx="40" cy="110" r="9" fill="var(--accent)"/>'}</g></svg>`;
+}
+function drawHome(){
+  const el = $('#homepane'), nJ = Object.keys(SC).length, nL = LABS.length, nD = Object.keys(DOCS).length, gs = [...new Set(Object.values(SC).map(s => s.group))];
+  const cont = Object.keys(app.prog || {}).find(k => SC[k] && app.prog[k] && app.prog[k].max > 0 && !app.prog[k].done);
+  const door = (k, ic, t, d) => `<button class="door" data-door="${k}"><span class="dic" aria-hidden="true">${ic}</span><b>${t}</b><span>${d}</span></button>`;
+  el.innerHTML = `<div class="home"><div class="hhero"><div class="htxt"><h1>Follow one packet.<br>See every hop.</h1><p>Real bytes, real checksums, and every rewrite explained. ${nJ} journeys and ${nL} interactive labs, free and offline.</p><div class="hcta"><button class="btn pri" data-door="follow">Follow a packet</button><button class="btn" id="hCmd">Search everything · Ctrl K</button></div></div>${heroSvg()}</div>
+  <div class="doors" role="list">${door('follow', '➜', 'Follow a packet', 'Pick a journey and step through every device. Watch each header change.')}${door('break', '✕', 'Break something', 'Switch on a real failure, such as a firewall drop or an MTU black hole, and see the symptoms.')}${door('learn', '◇', 'Learn a protocol', nL + ' small labs: TCP, BGP, DNS, BBR, ECMP, DDoS and more.')}${door('data', '▤', 'Use your own data', 'Paste a traceroute, tcpdump, ss, ip, conntrack or firewall rules.')}</div>
+  ${cont ? `<p class="hcont">Pick up where you left off: <button class="btn" data-j="${cont}">${esc(SC[cont].short)}</button></p>` : ''}
+  <h3>Browse by topic</h3><div class="chips hgroups">${gs.map(g => `<button class="chip" data-grp="${esc(g)}">${esc(g)} <small>${Object.values(SC).filter(s => s.group === g).length}</small></button>`).join('')}</div>
+  <p class="hint">Simplified teaching models of real protocols. Everything runs in your browser and nothing is uploaded.</p></div>`;
+}
+function homeGo(k){
+  lsSet('hbh-home', '1'); stopPlay();
+  if (k === 'follow'){ app.page = 'journey'; renderAll(true); maybeTour(); }
+  else if (k === 'break'){ const f = SCN().faults[0]; app.page = 'journey'; if (f) setFault(f.id); else renderAll(true); toast('Try the "What if…?" chips under the map to switch failures on and off.'); }
+  else if (k === 'learn'){ app.page = 'labs'; renderAll(true); }
+  else if (k === 'data'){ app.page = 'import'; renderAll(true); }
+}
+
+/* ---------- command palette ---------- */
+const CMD = {open:false, items:[], sel:0};
+function cmdItems(){
+  const it = [];
+  const act = (g, t, h, fn) => it.push({g, t, h, fn});
+  Object.entries(SC).forEach(([k, s]) => act('Journey', s.short, s.group + ' · ' + s.sub, () => { setJourney(k); }));
+  const S = SCN(); S.faults.forEach(f => act('Fault', f.label, 'in ' + S.short, () => { if (app.page !== 'journey') app.page = 'journey'; setFault(f.id); }));
+  LABS.forEach(([k, n, d]) => act('Lab', n, d + ' · ' + ((LABMETA[k] || [])[2] || ''), () => { app.lab = k; app.page = 'labs'; LABUI.keep = true; LABUI.open = false; renderAll(true); }));
+  Object.entries(PAGES).forEach(([k, n]) => act('Page', n, '', () => { app.page = k; renderAll(true); }));
+  act('Page', 'Home', 'The four doors', () => { app.page = 'home'; renderAll(true); });
+  act('Action', 'Switch theme', 'Dark, light, high contrast', () => $('#bTheme').click()); act('Action', 'Colour-blind safe mode', 'Patterns and icons as well as colour', () => cbToggle());
+  act('Action', 'Keyboard shortcuts', 'The ? sheet', () => shortOpen()); act('Action', 'Replay the tour', 'Three quick spots', () => { app.page = 'journey'; renderAll(false); tourStart(); });
+  Object.entries(DOCS).forEach(([k, d]) => act('Reference', d.l, d.k + (d.s ? ' · ' + d.s : ''), () => { window.open(d.u, '_blank', 'noopener'); }));
+  return it;
+}
+function cmdScore(it, q){ const hay = (it.t + ' ' + it.h + ' ' + it.g).toLowerCase(); let sc = 0; for (const w of q){ const i = hay.indexOf(w); if (i < 0) return -1; sc += it.t.toLowerCase().startsWith(w) ? 30 : it.t.toLowerCase().includes(w) ? 15 : 3; } return sc - (it.g === 'Reference' ? 8 : 0); }
+function cmdFilter(q){ const w = q.toLowerCase().split(/\s+/).filter(Boolean); if (!w.length) return CMD.all.filter(i => i.g !== 'Reference').slice(0, 30); return CMD.all.map(i => [cmdScore(i, w), i]).filter(x => x[0] >= 0).sort((a, b) => b[0] - a[0]).slice(0, 40).map(x => x[1]); }
+function cmdPaint(){
+  const l = $('#cmdList'); l.innerHTML = CMD.items.length ? CMD.items.map((i, n) => `<li role="option" id="cmd${n}" data-n="${n}" aria-selected="${n === CMD.sel}" class="${n === CMD.sel ? 'on' : ''}"><i>${i.g}</i><b>${esc(i.t)}</b><span>${esc(i.h)}</span></li>`).join('') : '<li class="none">Nothing matches. Try a protocol name, a failure or a lab.</li>';
+  $('#cmdIn').setAttribute('aria-activedescendant', CMD.items.length ? 'cmd' + CMD.sel : ''); const s = $('#cmd' + CMD.sel); if (s) s.scrollIntoView({block:'nearest'});
+}
+function cmdOpen(){
+  if (CMD.open) return; CMD.open = true; CMD.all = cmdItems(); CMD.sel = 0; CMD.prev = document.activeElement;
+  const d = document.createElement('div'); d.id = 'cmdk'; d.className = 'cmdk'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Search');
+  d.innerHTML = `<div class="cmdbox"><input id="cmdIn" type="search" autocomplete="off" spellcheck="false" placeholder="Search journeys, failures, labs, pages, RFCs…" role="combobox" aria-expanded="true" aria-controls="cmdList"><ul id="cmdList" role="listbox" aria-label="Results"></ul><div class="cmdft"><span>↑↓ choose</span><span>Enter open</span><span>Esc close</span></div></div>`;
+  document.body.appendChild(d); CMD.items = cmdFilter(''); cmdPaint(); $('#cmdIn').focus();
+  $('#cmdIn').addEventListener('input', e => { CMD.items = cmdFilter(e.target.value); CMD.sel = 0; cmdPaint(); });
+  d.addEventListener('mousedown', e => { if (e.target === d) cmdClose(); }); $('#cmdList').addEventListener('click', e => { const li = e.target.closest('li[data-n]'); if (li) cmdRun(+li.dataset.n); });
+}
+function cmdClose(){ const d = $('#cmdk'); if (d) d.remove(); CMD.open = false; try{ if (CMD.prev && CMD.prev.focus) CMD.prev.focus(); }catch(_){} }
+function cmdRun(n){ const it = CMD.items[n]; if (!it) return; cmdClose(); lsSet('hbh-home', '1'); try{ it.fn(); }catch(e){ toast('Could not open that: ' + e.message); } }
+
+/* ---------- shortcuts sheet and colour-blind mode ---------- */
+const SHORTCUTS = [['Ctrl/Cmd K', 'Search everything'], ['?', 'This sheet'], ['← →', 'Previous / next step'], ['Home End', 'First / last step'], ['Space', 'Play or pause'], ['D', 'Simple / detailed headers'], ['S', 'Story mode'], ['E', 'Explode the header stack'], ['X', 'Raw bytes (X-ray)'], ['A', 'Ambient demo'], ['T', 'Traffic'], ['Esc', 'Close a dialog']];
+function shortOpen(){ if ($('#shortk')) return; const d = document.createElement('div'); d.id = 'shortk'; d.className = 'cmdk'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Keyboard shortcuts'); d.innerHTML = `<div class="cmdbox shortbox"><h3>Keyboard shortcuts</h3><dl>${SHORTCUTS.map(([k, t]) => `<dt><kbd>${esc(k)}</kbd></dt><dd>${esc(t)}</dd>`).join('')}</dl><button class="btn pri" id="shortX">Close</button></div>`; document.body.appendChild(d); $('#shortX').focus(); $('#shortX').addEventListener('click', shortClose); d.addEventListener('mousedown', e => { if (e.target === d) shortClose(); }); }
+function shortClose(){ const d = $('#shortk'); if (d) d.remove(); }
+function cbApply(on){ document.body.classList.toggle('cb', !!on); const b = $('#bCb'); if (b){ b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.classList.toggle('on', !!on); } }
+function cbToggle(){ const on = !document.body.classList.contains('cb'); lsSet('hbh-cb', on ? '1' : '0'); cbApply(on); toast(on ? 'Colour-blind safe mode on: patterns and icons now back up the colours.' : 'Colour-blind safe mode off.'); }
+
+/* ---------- header popovers ---------- */
+function regroupHeader(){
+  const top = document.querySelector('header.top'); if (!top || top.querySelector('.hpop')) return;
+  const g = id => document.getElementById(id), mk = (id, label, nodes) => { const w = document.createElement('span'); w.className = 'hpop'; w.innerHTML = `<button class="btn hpt" data-pop="${id}" aria-haspopup="true" aria-expanded="false">${label} <i aria-hidden="true">▾</i></button><div class="hdrop" id="pop_${id}" hidden></div>`; const d = w.querySelector('.hdrop'); nodes.forEach(n => n && d.appendChild(n)); return w; };
+  const lab = t => { const s = document.createElement('div'); s.className = 'hlab'; s.textContent = t; return s; };
+  const cb = document.createElement('button'); cb.className = 'btn'; cb.id = 'bCb'; cb.textContent = 'Colour-blind safe'; cb.setAttribute('aria-pressed', 'false');
+  const sh = document.createElement('button'); sh.className = 'btn'; sh.id = 'bKeys'; sh.textContent = 'Keyboard shortcuts (?)';
+  const hm = document.createElement('button'); hm.className = 'btn'; hm.id = 'bHome'; hm.textContent = 'Home';
+  const search = document.createElement('button'); search.className = 'btn'; search.id = 'bCmd'; search.title = 'Search (Ctrl/Cmd K)'; search.innerHTML = 'Search <kbd>Ctrl K</kbd>';
+  const jn = mk('journey', 'Journey', [lab('What if…?'), g('selF'), lab('Presentation'), g('bStory'), g('bCine'), g('bExplode'), hm]);
+  const vw = mk('view', 'View', [lab('Layer, view, zoom, detail'), top.querySelector('.hgrp'), lab('Appearance'), g('bTheme'), g('lang'), cb, sh]);
+  const ex = mk('export', 'Export', [g('bShare'), g('bExport')]);
+  const anchor = g('bInstall'); [search, jn, vw, ex].forEach(n => top.insertBefore(n, anchor));
+}
+function popClose(){ document.querySelectorAll('.hdrop').forEach(d => { d.hidden = true; }); document.querySelectorAll('.hpt').forEach(b => b.setAttribute('aria-expanded', 'false')); }
+function popToggle(id){ const d = document.getElementById('pop_' + id), was = d.hidden; popClose(); d.hidden = !was; const b = document.querySelector(`.hpt[data-pop="${id}"]`); if (b) b.setAttribute('aria-expanded', String(was)); }
+
+/* ---------- lab grid ---------- */
+const LABMETA = {
+  tcp:['Transport', 1, 'congestion window slow start'], mac:['LAN & L2', 1, 'switch learning flooding'], bgp:['Routing', 2, 'path internet AS'], lb:['Apps & cloud', 1, 'load balancing'], dns:['Naming & apps', 1, 'resolver cache'], tls:['Security', 2, 'handshake certificate'],
+  ospf:['Routing', 2, 'link-state spf'], cidr:['Addressing', 1, 'subnet prefix'], qos:['Performance', 2, 'queue priority'], stp:['LAN & L2', 2, 'spanning tree loops'], dhcp:['Addressing', 1, 'lease dora'], arp:['LAN & L2', 1, 'neighbour cache'],
+  sack:['Transport', 3, 'loss recovery retransmit'], aqm:['Performance', 3, 'bufferbloat codel'], loss:['Transport', 2, 'mathis throughput'], phys:['Performance', 1, 'latency light distance'], egress:['Apps & cloud', 1, 'cost nat transfer'],
+  cc:['Transport', 3, 'bbr cubic congestion'], ecmp:['Routing', 2, 'lacp hash balance'], bgpsel:['Routing', 3, 'local-pref med as-path'], ospfareas:['Routing', 2, 'is-is lsdb area'], macmob:['Routing', 3, 'evpn vxlan anycast'],
+  ddos:['Security', 2, 'syn flood amplification'], scan:['Security', 1, 'nmap ports'], dnsatk:['Security', 3, 'poisoning kaminsky'], ice:['Apps & cloud', 2, 'webrtc stun turn nat'], ntp:['Naming & apps', 2, 'time offset delay'], slow:['Performance', 1, 'diagnose curl timings'], pcaptour:['Troubleshooting', 1, 'tcpdump wireshark']
+};
+const LVL = ['', 'Beginner', 'Intermediate', 'Advanced'], LABUI = {q:'', cat:'', lvl:0, open:true, keep:false};
+function labSeen(id){ try{ const o = JSON.parse(lsGet('hbh-labseen', '{}')); o[id] = Date.now(); lsSet('hbh-labseen', JSON.stringify(o)); }catch(_){} }
+function ago(ts){ if (!ts) return ''; const m = Math.round((Date.now() - ts) / 60000); return m < 2 ? 'visited just now' : m < 90 ? 'visited ' + m + ' min ago' : m < 2880 ? 'visited ' + Math.round(m / 60) + ' h ago' : 'visited ' + Math.round(m / 1440) + ' days ago'; }
+function labGridHtml(){
+  let seen = {}; try{ seen = JSON.parse(lsGet('hbh-labseen', '{}')); }catch(_){}
+  const q = LABUI.q.toLowerCase(), cats = [...new Set(LABS.map(l => (LABMETA[l[0]] || ['Other'])[0]))];
+  const vis = LABS.filter(([k, n, d]) => { const m = LABMETA[k] || ['Other', 1, '']; return (!LABUI.cat || m[0] === LABUI.cat) && (!LABUI.lvl || m[1] === LABUI.lvl) && (!q || (n + ' ' + d + ' ' + m[0] + ' ' + m[2]).toLowerCase().includes(q)); });
+  const tools = `<div class="labtools"><input type="search" id="labQ" placeholder="Filter labs: bgp, loss, tls…" value="${esc(LABUI.q)}" aria-label="Filter labs"><div class="chips" id="labCats"><button class="chip ${LABUI.cat ? '' : 'on'}" data-cat="">All <small>${LABS.length}</small></button>${cats.map(c => `<button class="chip ${LABUI.cat === c ? 'on' : ''}" data-cat="${esc(c)}">${esc(c)} <small>${LABS.filter(l => (LABMETA[l[0]] || ['Other'])[0] === c).length}</small></button>`).join('')}</div><div class="chips" id="labLvl">${[0, 1, 2, 3].map(v => `<button class="chip ${LABUI.lvl === v ? 'on' : ''}" data-lvl="${v}">${v ? LVL[v] : 'Any level'}</button>`).join('')}</div></div>`;
+  const grid = vis.map(([k, n, d]) => { const m = LABMETA[k] || ['Other', 1, '']; return `<button data-lab="${k}" class="${app.lab === k ? 'on' : ''}"><b>${esc(n)}</b><span>${esc(d)}</span><small><u class="lv${m[1]}">${LVL[m[1]]}</u> · ${esc(m[0])}</small>${seen[k] ? `<em>${ago(seen[k])}</em>` : ''}</button>`; }).join('');
+  return {tools, grid: grid || '<p class="hint">No lab matches those filters.</p>', n: vis.length};
+}
+function labPickHtml(){
+  const r = labGridHtml(), cur = LABS.find(l => l[0] === app.lab) || LABS[0];
+  return `<details class="labpick" ${LABUI.open ? 'open' : ''}><summary><span class="lpn">${esc(cur[1])}</span><span class="lpd">${esc(cur[2])}</span><em>Browse all ${LABS.length} labs</em></summary>${r.tools}<div class="labtabs" id="labgrid">${r.grid}</div></details>`;
+}
+function labGridPaint(){ const g = $('#labgrid'); if (!g) return; const r = labGridHtml(); g.innerHTML = r.grid; const c = $('#labCats'), l = $('#labLvl'), t = document.querySelector('.labtools'); if (t){ const tmp = document.createElement('div'); tmp.innerHTML = r.tools; c.innerHTML = tmp.querySelector('#labCats').innerHTML; l.innerHTML = tmp.querySelector('#labLvl').innerHTML; } }
+
+/* ---------- footer ---------- */
+function drawFooter(){
+  const f = document.querySelector('footer.foot'); if (!f) return;
+  const sw = ('serviceWorker' in navigator && navigator.serviceWorker.controller) ? 'Works offline: cached on this device' : (location.protocol === 'file:' ? 'Works offline: this is a single file' : 'Works offline once cached');
+  f.innerHTML = `<div class="fmeta"><b>Hop by Hop ${HBH_VERSION}</b><span>${sw}</span><span>Nothing is uploaded</span><span>No cookies or analytics</span><a href="${REPO_URL}" target="_blank" rel="noopener">Source on GitHub</a><span>EknathaLabs</span></div><div class="fnote">Only your theme, language, progress and settings are saved on this device. Journeys are simplified teaching models: real devices vary.</div>`;
+}
+
+function bindUi2(){
+  regroupHeader(); cbApply(lsGet('hbh-cb', '0') === '1'); drawFooter();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('controllerchange', drawFooter);
+  document.addEventListener('click', e => {
+    const pt = e.target.closest('.hpt'); if (pt){ popToggle(pt.dataset.pop); return; }
+    if (!e.target.closest('.hpop')) popClose();
+    if (e.target.id === 'bCmd' || e.target.id === 'hCmd'){ popClose(); cmdOpen(); }
+    else if (e.target.id === 'bKeys'){ popClose(); shortOpen(); } else if (e.target.id === 'bCb') cbToggle();
+    else if (e.target.id === 'bHome'){ popClose(); app.page = 'home'; renderAll(true); }
+    const brand = e.target.closest('.brand'); if (brand){ app.page = 'home'; renderAll(true); }
+    const d = e.target.closest('[data-door]'); if (d && d.closest('#homepane')) homeGo(d.dataset.door);
+    const gr = e.target.closest('[data-grp]'); if (gr){ lsSet('hbh-home', '1'); const k = railOrder().find(x => SC[x].group === gr.dataset.grp); if (k) setJourney(k); }
+    const hj = e.target.closest('#homepane [data-j]'); if (hj){ lsSet('hbh-home', '1'); setJourney(hj.dataset.j); }
+    const es = e.target.closest('[data-es-click]'); if (es){ const b = document.getElementById(es.dataset.esClick); if (b) b.click(); }
+    const ct = e.target.closest('#labCats [data-cat]'); if (ct){ LABUI.cat = ct.dataset.cat; labGridPaint(); }
+    const lv = e.target.closest('#labLvl [data-lvl]'); if (lv){ LABUI.lvl = +lv.dataset.lvl; labGridPaint(); }
+  });
+  document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('labpick')) LABUI.open = e.target.open; }, true);
+  document.addEventListener('input', e => { if (e.target.id === 'labQ'){ LABUI.q = e.target.value; labGridPaint(); } });
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); if (CMD.open) cmdClose(); else cmdOpen(); return; }
+    if (CMD.open){
+      if (e.key === 'Escape'){ e.preventDefault(); cmdClose(); } else if (e.key === 'ArrowDown'){ e.preventDefault(); CMD.sel = Math.min(CMD.items.length - 1, CMD.sel + 1); cmdPaint(); } else if (e.key === 'ArrowUp'){ e.preventDefault(); CMD.sel = Math.max(0, CMD.sel - 1); cmdPaint(); } else if (e.key === 'Enter'){ e.preventDefault(); cmdRun(CMD.sel); }
+      e.stopPropagation(); return;
+    }
+    if ($('#shortk') && e.key === 'Escape'){ shortClose(); return; }
+    if (e.key === 'Escape') popClose();
+    if ((e.key === '?' || (e.key === '/' && e.shiftKey)) && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){ e.preventDefault(); shortOpen(); }
+  }, true);
+}
+
+"use strict";
+/* ================= ui3.js (v9): core screen. breadcrumb and path, what-if chips, story timeline, accordion inspector, pin and compare, mobile sheet and step button ================= */
+const ACC = {hdr:true, why:false, raw:false}; let PIN = null;
+function ensureCore(){
+  const c = $('#center'); if (!c || $('#crumb')) return;
+  const mk = (id, cls, after) => { const d = document.createElement('div'); d.id = id; d.className = cls; after.after(d); return d; };
+  mk('tline', 'tline', c.querySelector('.stagewrap')); const narr = c.querySelector('.narr'); mk('crumb', 'crumb', c.querySelector('.ctl')); mk('whatif', 'whatif', narr);
+  const sr = document.createElement('div'); sr.id = 'sr'; sr.className = 'sr'; sr.setAttribute('aria-live', 'polite'); sr.setAttribute('role', 'status'); document.body.appendChild(sr);
+  const fab = document.createElement('button'); fab.id = 'fab'; fab.className = 'fab'; fab.setAttribute('aria-label', 'Next step'); fab.textContent = '▶'; document.body.appendChild(fab);
+  const sh = document.createElement('button'); sh.id = 'sheetH'; sh.className = 'sheeth'; sh.innerHTML = '<i></i><span>Inspector</span>'; sh.setAttribute('aria-expanded', 'false'); $('#right').prepend(sh);
+}
+function crumbHtml(){
+  const g = geom(), S = g.S, ord = railOrder(), i = ord.indexOf(app.j), grp = ord.filter(k => SC[k].group === S.group), gi = grp.indexOf(app.j), done = grp.filter(k => (app.prog[k] || {}).done).length, nxt = ord[i + 1];
+  return `<nav class="crumbs" aria-label="Where you are"><button data-cr="home">Home</button><span>›</span><button data-cr="grp">${esc(S.group)}</button><span>›</span><b>${esc(S.short)}</b><span>›</span><span>step ${app.s + 1} of ${g.count}</span></nav>
+  <div class="pathbar" title="${done} of ${grp.length} in this topic completed"><span>${esc(S.group)}: journey ${gi + 1} of ${grp.length}</span><div class="pbar2" role="progressbar" aria-valuemin="0" aria-valuemax="${grp.length}" aria-valuenow="${done}"><i style="width:${Math.round(done / grp.length * 100)}%"></i></div><small>${done}/${grp.length} done</small>${nxt ? `<button class="btn pri" data-next="${nxt}" title="Next in the learning path">Next: ${esc(SC[nxt].short)} →</button>` : ''}</div>`;
+}
+function whatifHtml(){
+  const S = SCN(); if (!S.faults.length) return '';
+  return `<span class="wl">What if…?</span><button class="chip ${app.f === 'none' ? 'on' : ''}" data-wf="none">Everything works</button>` + S.faults.map(f => `<button class="chip bad ${app.f === f.id ? 'on' : ''}" data-wf="${esc(f.id)}" title="${esc(f.title)}">${esc(f.label)}</button>`).join('');
+}
+function tlineHtml(){
+  const g = geom(), S = g.S, n = S.nodes.length, pos = nodePos(app.s, g), ret = app.s > g.F, x = i => (n === 1 ? 0 : i / (n - 1) * 100);
+  let h = `<div class="tltrack"><i class="tlfill" style="width:${x(pos)}%"></i>`;
+  S.nodes.forEach((nd, i) => { const bad = g.f && i === g.F, cur = i === pos, past = i < pos || (ret && i <= g.F); h += `<button class="tln ${cur ? 'cur' : ''} ${past ? 'past' : ''} ${bad ? 'bad' : ''}" style="left:${x(i)}%" data-tn="${i}" aria-label="${esc(nd.name)}${bad ? ' (where it fails)' : ''}"${cur ? ' aria-current="step"' : ''}><i></i><span>${bad ? '✕ ' : ''}${esc(nd.name.length > 14 ? nd.name.slice(0, 13) + '…' : nd.name)}</span></button>`; });
+  return h + '</div>' + (ret ? '<small class="tlret">↩ return path</small>' : g.f ? `<small class="tlret bad">✕ fails at ${esc(S.nodes[g.F].name)}</small>` : '');
+}
+function renderCore(){
+  ensureCore(); const jr = app.page === 'journey'; ['tline', 'crumb', 'whatif'].forEach(k => { const e = $('#' + k); if (e) e.hidden = !jr; });
+  const sr = $('#sr'); if (!jr){ if (sr) sr.textContent = (PAGES[app.page] || '') + ' page'; return; }
+  $('#tline').innerHTML = tlineHtml(); $('#crumb').innerHTML = crumbHtml(); $('#whatif').innerHTML = whatifHtml();
+  const g = geom(), nd = g.S.nodes[stepInfo(app.s, g).j]; if (sr) sr.textContent = `${g.S.short}, step ${app.s + 1} of ${g.count}: ${nd.name}. ${narration(app.s)}`;
+  const fab = $('#fab'); if (fab){ const last = app.s >= g.count - 1; fab.textContent = last ? '↺' : '▶'; fab.setAttribute('aria-label', last ? 'Restart' : 'Next step'); }
+}
+/* ---------- accordion inspector + pin and compare ---------- */
+const accSec = (k, t, body) => `<details class="acc" data-acc="${k}" ${ACC[k] ? 'open' : ''}><summary>${t}</summary><div class="accb">${body}</div></details>`;
+function rawHtml(){
+  const o = view(app.s), pk = o.pk, b = pk.bytes; let h = '<div class="hexw">';
+  for (let r = 0; r < b.length; r += 16){ let row = '', asc = ''; for (let k = r; k < Math.min(r + 16, b.length); k++){ const reg = pk.regions.find(x => k >= x.s && k < x.e) || {c:'pay'}; row += `<span class="hb ${reg.c}">${h2(b[k])}</span>`; asc += asciiOf(b[k]); } h += `<div class="hrow"><span class="hoff">${r.toString(16).padStart(4, '0')}</span><span>${row}</span><span class="hasc">${esc(asc)}</span></div>`; }
+  return h + `</div><p class="hint">${b.length} bytes. ${pk.regions.map(r => esc(r.n) + ' ' + (r.e - r.s)).join(' · ')}</p>`;
+}
+function pinDiff(){
+  if (!PIN || PIN.j !== app.j) return []; const o = view(app.s), out = [];
+  const keys = new Set([...Object.keys(PIN.v), ...Object.keys(o.pk.v)]); keys.forEach(k => { const a = PIN.v[k], b = o.pk.v[k]; if (String(a) !== String(b)){ const F = FI(k, o); out.push({k, l:F ? F.l : k, a:a === undefined ? '—' : a, b:b === undefined ? '—' : b}); } }); return out;
+}
+function pinHtml(){
+  if (PIN && PIN.j !== app.j) PIN = null;
+  if (!PIN) return `<div class="pinbox"><button class="btn" data-pin="set">📌 Pin this packet</button><span class="hint">Pin it, step somewhere else, and see which header fields differ.</span></div>`;
+  const d = pinDiff(); return `<div class="pinbox on"><div class="pinhd">📌 Pinned: <b>${esc(PIN.name)}</b> (step ${PIN.s + 1}${PIN.s === app.s ? ', the one you are on' : ''}) <button class="btn" data-pin="clear">Unpin</button></div>` + (PIN.s === app.s ? '<p class="hint">Step to another device to compare.</p>' : d.length ? `<table class="pintbl"><tr><th>Field</th><th>Pinned</th><th>Now</th></tr>${d.map(r => `<tr><td>${esc(r.l)}</td><td>${esc(r.a)}</td><td class="pinchg">${esc(r.b)}</td></tr>`).join('')}</table>` : '<p class="hint">No header field differs from the pinned packet.</p>') + '</div>';
+}
+(function wrapInspector(){
+  const dp = drawPassport; drawPassport = function(){
+    const head = dp(), why = (() => { try{ return drawHow(); }catch(_){ return ''; } })(), docs = docsFor(app.s).slice(0, 6).map(docChip).join('');
+    return pinHtml() + accSec('hdr', 'Header', head) + accSec('why', 'Why this happens', why + (docs ? `<div class="chips">${docs}</div>` : '')) + accSec('raw', 'Raw bytes', rawHtml());
+  };
+})();
+(function wrapRender(){ const ra = renderAll; renderAll = function(a){ ra.apply(this, arguments); try{ renderCore(); }catch(e){ if (window.console) console.error(e); } }; })();
+function bindCore(){
+  ensureCore();
+  document.addEventListener('click', e => {
+    if (!$('#center') || $('#center').hidden && !e.target.closest('#right')) { /* fallthrough for global controls */ }
+    const cr = e.target.closest('[data-cr]'); if (cr){ if (cr.dataset.cr === 'home'){ app.page = 'home'; renderAll(true); } else { const r = $('#rail'), h = r && [...r.querySelectorAll('.rg')].find(x => x.textContent === cr.textContent); if (window.matchMedia('(max-width:860px)').matches) $('#bMenu').click(); if (h){ h.scrollIntoView({block:'start'}); h.classList.add('flash'); setTimeout(() => h.classList.remove('flash'), 1200); } } return; }
+    const nx = e.target.closest('[data-next]'); if (nx){ setJourney(nx.dataset.next); return; }
+    const wf = e.target.closest('[data-wf]'); if (wf){ setFault(wf.dataset.wf); return; }
+    const tn = e.target.closest('[data-tn]'); if (tn){ stopPlay(); goto(nodeFirstStep(+tn.dataset.tn)); return; }
+    const pn = e.target.closest('[data-pin]'); if (pn){ if (pn.dataset.pin === 'set'){ const o = view(app.s), g = geom(); PIN = {j:app.j, s:app.s, v:Object.assign({}, o.pk.v), name:g.S.nodes[o.info.j].name + (o.info.dir === 'r' ? ' (return)' : '')}; toast('Pinned. Step to another device to compare.'); } else PIN = null; drawInspector(); return; }
+    if (e.target.id === 'fab'){ stopPlay(); const g = geom(); if (app.s >= g.count - 1) goto(0); else goto(app.s + 1); return; }
+    const sh = e.target.closest('#sheetH'); if (sh){ const on = document.body.classList.toggle('sheet'); sh.setAttribute('aria-expanded', String(on)); return; }
+  });
+  $('#ibody').addEventListener('toggle', e => { const d = e.target; if (d && d.dataset && d.dataset.acc) ACC[d.dataset.acc] = d.open; }, true);
 }
 
 "use strict";
@@ -5706,16 +6581,16 @@ function renderPanels(){
   if (app.view === 'seq') drawSeq(); if (app.view === 'lanes') drawLanes(); if (app.view === 'race') drawRace(); if (app.view === 'compare') drawCompare(); if (app.view !== 'race') raceStop(); if (app.view !== 'compare') cmpStop(); if (app.story) drawStory();
   syncHash();
 }
-const PAGES = {why:'Why is it failing?', pcap:'PCAP viewer', trace:'Traceroute decoder', labs:'Protocol labs', ch:'Challenge mode', build:'Build your own path', import:'Import real data', live:'Live network'};
+const PAGES = {home:'Home', why:'Why is it failing?', pcap:'PCAP viewer', trace:'Traceroute decoder', labs:'Protocol labs', ch:'Challenge mode', build:'Build your own path', import:'Import real data', live:'Live network'};
 function renderAll(animate){
   const pg = app.page, jr = pg === 'journey'; ROLL = !!animate;
   $('#app').classList.toggle('trace', !jr);
   $('#center').hidden = $('#right').hidden = !jr;
-  ['trace', 'why', 'pcap', 'labs', 'ch', 'build', 'import', 'live'].forEach(k => { $('#' + k + 'pane').hidden = pg !== k; }); if (pg !== 'labs') labStop(); if (pg !== 'live') lvStop();
+  ['home', 'trace', 'why', 'pcap', 'labs', 'ch', 'build', 'import', 'live'].forEach(k => { $('#' + k + 'pane').hidden = pg !== k; }); if (pg !== 'labs') labStop(); if (pg !== 'live') lvStop();
   applyI18n();
   if (!jr){
     drawHeader(); drawRail(); $('#nowTitle').textContent = PAGES[pg];
-    if (pg === 'why') $('#whypane').innerHTML = drawWhy(); else if (pg === 'labs') drawLabs(); else if (pg === 'ch') drawChallenge(); else if (pg === 'build') drawBuilder(); else if (pg === 'import') drawImport(); else if (pg === 'live') drawLive(); else if (pg === 'pcap') drawPcap(); else drawTrace(app._pg !== 'trace');
+    if (pg === 'why') $('#whypane').innerHTML = drawWhy(); else if (pg === 'labs') drawLabs(); else if (pg === 'ch') drawChallenge(); else if (pg === 'build') drawBuilder(); else if (pg === 'import') drawImport(); else if (pg === 'home') drawHome(); else if (pg === 'live') drawLive(); else if (pg === 'pcap') drawPcap(); else drawTrace(app._pg !== 'trace');
     app._pg = pg; syncHash(); return;
   }
   app._pg = pg; renderPanels(); updateMap(animate);
@@ -5849,7 +6724,7 @@ function bind(){
   $('#detSel').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) setDetail(b.dataset.d === '1'); });
   $('#lang').addEventListener('change', e => { app.lang = e.target.value; try{ localStorage.setItem('hbh-lang', app.lang); }catch(_){} renderAll(false); });
   $('#tin').addEventListener('input', drawTrace);
-  bindPcap(); bindFx(); bindFx2(); bindFx3(); bindFx4(); bindLabs(); bindCh(); bindCustom(); bindPwa(); bindMobile();
+  bindPcap(); bindFx(); bindFx2(); bindFx3(); bindFx4(); bindLabs(); bindCh(); bindCustom(); bindPwa(); bindMobile(); bindUi2(); bindCore();
   $('#bMenu').addEventListener('click', () => $('#rail').classList.toggle('open'));
   $('#whypane').addEventListener('click', e => {
     const sy = e.target.closest('[data-sym]'), rj = e.target.closest('[data-rj]');
@@ -5888,15 +6763,16 @@ function bind(){
   if (['all', 'L2', 'L3', 'L4', 'L7'].includes(q.get('l'))) app.layer = q.get('l');
   if (['passport', 'l7', 'how', 'xray', 'whatif', 'docs'].includes(q.get('i'))) app.itab = q.get('i');
   if (['fit', 'follow'].includes(q.get('z'))) app.zoom = q.get('z');
-  if (['trace', 'why', 'pcap', 'labs', 'ch', 'build', 'import', 'live'].includes(q.get('p'))) app.page = q.get('p');
-  if (LABS.some(l => l[0] === q.get('lab'))) app.lab = q.get('lab');
+  if (['home', 'trace', 'why', 'pcap', 'labs', 'ch', 'build', 'import', 'live'].includes(q.get('p'))) app.page = q.get('p');
+  if (LABS.some(l => l[0] === q.get('lab'))){ app.lab = q.get('lab'); LABUI.keep = true; LABUI.open = false; }
+  if (q.get('home') === '1' || (!navigator.webdriver && !['p', 'j', 'b', 's', 'amb'].some(k => q.get(k)) && lsGet('hbh-home', '0') !== '1')) app.page = 'home';
   if (!q.get('z') && matchMedia('(max-width:860px)').matches) app.zoom = 'follow';
   $('#lang').value = app.lang; $('#tin').value = SAMPLE_TR;
   bind(); drawMap(); introBuild();
   app.s = Math.max(0, Math.min(geom().count - 1, parseInt(q.get('s') || '0', 10) || 0)); app.t = app.s;
   markProg(); renderAll(false);
   if (q.get('j') && !SC[q.get('j')]) toast('That link points to a journey that does not exist. Showing the default one.');
-  if (q.get('amb') === '1') ambStart(); else maybeTour();
+  if (q.get('amb') === '1') ambStart(); else if (app.page === 'journey') maybeTour();
   window.__hbh = {playHandshake, playStream, tourStart, ambStart, ambStop, hashParams, shareURL, emptyState, drawTraceAnim, markEvents, PC, PCS, samplePoints, pcapLoad, replayFromCaptures, parsePcap, decodePkt, pcapLoad, samplePcap, drawPcap, drawWhy, app, geom, view, infoText, howBlocks, l7Of, buildPacket, cksum16, goto, setJourney, setFault, SC, drawSeq, exportPNG};
 })();
 </script>

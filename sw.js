@@ -1,5 +1,5 @@
 /* Hop by Hop service worker. VERSION is stamped by build.js from the content hash, so every release updates the cache. */
-const VERSION = 'ffa56ed91c';
+const VERSION = 'af9d40fb52';
 const CACHE = 'hopbyhop-' + VERSION;
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE))); });

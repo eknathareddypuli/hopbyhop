@@ -6,11 +6,12 @@ const LAB = {tok:0, t:null, raf:null};
 function labStop(){ LAB.tok++; clearTimeout(LAB.t); cancelAnimationFrame(LAB.raf); }
 const labWait = ms => new Promise(r => { LAB.t = setTimeout(r, reduced ? 0 : ms / app.speed); });
 function drawLabs(){
+  if (app._pg !== 'labs' && !LABUI.keep) LABUI.open = true; LABUI.keep = false;
   labStop(); const el = $('#labspane');
-  el.innerHTML = `<h2>Protocol labs</h2><p class="hint">Small interactive models. Change a setting and watch what the protocol does. Simplified on purpose: real stacks add many more details.</p><div class="labtabs">${LABS.map(([k, n, d]) => `<button data-lab="${k}" class="${app.lab === k ? 'on' : ''}"><b>${n}</b><span>${d}</span></button>`).join('')}</div><div id="labbody" class="labbody"></div>`;
-  ({tcp:labTcp, mac:labMac, bgp:labBgp, lb:labLb, ...LABX})[app.lab]();
+  el.innerHTML = `<h2>Protocol labs</h2><p class="hint">Small interactive models. Change a setting and watch what the protocol does. Simplified on purpose: real stacks add many more details.</p>${labPickHtml()}<div id="labbody" class="labbody"></div>`;
+  labSeen(app.lab); ({tcp:labTcp, mac:labMac, bgp:labBgp, lb:labLb, ...LABX})[app.lab]();
 }
-function bindLabs(){ $('#labspane').addEventListener('click', e => { const t = e.target.closest('[data-lab]'); if (t){ app.lab = t.dataset.lab; app.touched = true; drawLabs(); syncHash(); } }); }
+function bindLabs(){ $('#labspane').addEventListener('click', e => { const t = e.target.closest('[data-lab]'); if (t){ app.lab = t.dataset.lab; app.touched = true; LABUI.open = false; drawLabs(); syncHash(); } }); }
 
 /* ---------- TCP: slow start, congestion avoidance, loss ---------- */
 function tcpSim(o){

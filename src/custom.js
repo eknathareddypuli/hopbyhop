@@ -108,6 +108,7 @@ function bindCustom(){
 function importDetect(t){
   const fw = fwDetect(t); if (fw) return fw;
   if (/^\s*\d{2}:\d{2}:\d{2}\.\d+\s+(IP6?|ARP)\s/m.test(t)) return 'tcpdump';
+  const nk = netDetect(t); if (nk) return nk;
   if (/^\s*\d+\s+.*(\d+\.\d+\s*ms|\*)/m.test(t) || /traceroute to|Tracing route|HOST:\s/i.test(t)) return 'trace';
   return null;
 }
@@ -163,7 +164,7 @@ function drawImport(){
   P.dataset.ready = '1';
   P.innerHTML = `<h2>Import real data</h2><p class="hint">Paste the output of <code>traceroute</code>, <code>tracert</code>, <code>mtr -r</code> or <code>tcpdump -nn</code>, or a firewall config (<code>iptables-save</code>, <code>nft list ruleset</code>, a Kubernetes NetworkPolicy). The format is detected automatically and parsed in this page: nothing is uploaded.</p>
   <textarea id="imTxt" spellcheck="false" aria-label="Pasted output" placeholder="Paste traceroute or tcpdump -nn output here"></textarea>
-  <div class="cact"><button class="btn" id="imTr">Sample: traceroute</button><button class="btn" id="imTd">Sample: tcpdump</button><button class="btn" id="imTdBad">Sample: tcpdump (failing)</button><button class="btn" id="imIpt">Sample: iptables</button><button class="btn" id="imNft">Sample: nftables</button><button class="btn" id="imK8s">Sample: NetworkPolicy</button><button class="btn" id="imClear">Clear</button><span class="hint" id="imFmt"></span></div><div id="imOut"></div>`;
+  <div class="cact"><button class="btn" id="imTr">Sample: traceroute</button><button class="btn" id="imTd">Sample: tcpdump</button><button class="btn" id="imTdBad">Sample: tcpdump (failing)</button><button class="btn" id="imIpt">Sample: iptables</button><button class="btn" id="imNft">Sample: nftables</button><button class="btn" id="imK8s">Sample: NetworkPolicy</button><button class="btn" id="imSs">Sample: ss</button><button class="btn" id="imIp">Sample: ip addr/route</button><button class="btn" id="imCt">Sample: conntrack</button><button class="btn" id="imClear">Clear</button><span class="hint" id="imFmt"></span></div><div id="imOut"></div>`;
   importPrefill(); importRun(false);
 }
 const SAMPLE_TD = `12:00:01.000100 IP 10.0.0.5.51234 > 93.184.216.34.443: Flags [S], seq 1000, win 64240, length 0
@@ -186,6 +187,7 @@ function bindImport(){
   P.addEventListener('change', e => { if (/^fw/.test(e.target.id || '')) fwInput(e.target); });
   P.addEventListener('click', e => { const id = e.target.id;
     if (id === 'imIpt'){ $('#imTxt').value = SAMPLE_IPT; FWS.src = '10.1.2.30'; FWS.dst = '192.168.50.10'; FWS.dport = 22; FWS.proto = 'tcp'; FWS.chain = 'auto'; importRun(true); } else if (id === 'imNft'){ $('#imTxt').value = SAMPLE_NFT; FWS.src = '203.0.113.7'; FWS.dst = '192.168.50.10'; FWS.dport = 3306; FWS.proto = 'tcp'; FWS.chain = 'auto'; importRun(true); } else if (id === 'imK8s'){ $('#imTxt').value = SAMPLE_K8S; FWS.dport = 5432; FWS.proto = 'tcp'; importRun(true); }
+    else if (id === 'imSs' || id === 'imIp' || id === 'imCt'){ $('#imTxt').value = {imSs:SAMPLE_SS, imIp:SAMPLE_IP, imCt:SAMPLE_CT}[id]; importRun(true); }
     else if (id === 'fwReplay'){ const kind = importDetect($('#imTxt').value), r = fwRun(kind, $('#imTxt').value); if (r.error){ toast(r.error); return; } const j = fwJourney(kind, r); if (j.error){ toast(j.error); return; } SC.imported = j.journey; CACHE.clear(); setJourney('imported'); if (j.denied) setFault('drop'); }
     else if (id === 'imMine'){ const tr = importTrace($('#imTxt').value); if (mynetSave(tr)){ const my = mynetLoad(); Object.assign(CB, {name:'Home to my destination', proto:'tcp', dport:443, fault:'none', faultAt:1, nodes:[{k:'host', name:'My laptop', ip:'192.168.1.20', zone:'Home'}, {k:'mynet', name:'My internet', ip:my.dest, zone:'Internet'}, {k:'server', name:'Destination', ip:my.dest, zone:'Destination'}]}); app.page = 'build'; renderAll(false); toast('Saved on this device. Added to the builder.'); } else toast('No hops with an address to save.'); }
     else if (id === 'imTr'){ $('#imTxt').value = SAMPLE_TR; importRun(true); } else if (id === 'imTd'){ $('#imTxt').value = SAMPLE_TD; importRun(true); } else if (id === 'imTdBad'){ $('#imTxt').value = SAMPLE_TD_BAD; importRun(true); } else if (id === 'imClear'){ $('#imTxt').value = ''; importRun(true); }
@@ -193,15 +195,16 @@ function bindImport(){
   const ta = P.querySelector('#imTxt'); if (ta) ta.addEventListener('drop', () => {});
 }
 function importRun(){
-  const ta = $('#imTxt'); if (!ta) return; const t = ta.value, fmt = importDetect(t), O = $('#imOut'); $('#imFmt').textContent = t.trim() ? (fmt ? 'Detected: ' + ({trace:'traceroute / mtr', tcpdump:'tcpdump -nn', ipt:'iptables-save', nft:'nftables ruleset', k8s:'Kubernetes NetworkPolicy'})[fmt] : 'Format not recognised') : '';
-  if (!t.trim()){ O.innerHTML = emptyState('notrace', 'Nothing to import yet', 'Paste text or load a sample. A traceroute can be replayed as a journey; a tcpdump capture becomes a flow table and a sequence diagram.', ''); return; }
+  const ta = $('#imTxt'); if (!ta) return; const t = ta.value, fmt = importDetect(t), O = $('#imOut'); $('#imFmt').textContent = t.trim() ? (fmt ? 'Detected: ' + ({trace:'traceroute / mtr', tcpdump:'tcpdump -nn', ipt:'iptables-save', nft:'nftables ruleset', k8s:'Kubernetes NetworkPolicy', ss:'ss socket table', iproute:'ip addr / ip route', conntrack:'conntrack table'})[fmt] : 'Format not recognised') : '';
+  if (!t.trim()){ O.innerHTML = emptyState('notrace', 'Nothing to import yet', 'Paste text or load a sample. A traceroute can be replayed as a journey; a tcpdump capture becomes a flow table and a sequence diagram.', '<button class="btn pri" data-es-click="imTr">Load a sample traceroute</button>'); return; }
   if (fmt === 'ipt' || fmt === 'nft' || fmt === 'k8s'){ O.innerHTML = fwForm(fmt) + '<div id="fwOut"></div>'; fwPaint(fmt); return; }
+  if (fmt === 'ss' || fmt === 'iproute' || fmt === 'conntrack'){ O.innerHTML = netHtml(fmt, t); return; }
   if (fmt === 'trace'){ const tr = importTrace(t); if (!tr.hops.length){ O.innerHTML = emptyState('bad', 'No hops found', 'Expected lines such as "1  192.168.1.1  1.2 ms".', ''); return; }
     const r = traceToJourney(tr, 'Imported trace'), ann = annotate(tr.hops), bad = ann.flatMap(h => h.notes.filter(n => n.k === 'bad').map(n => `Hop ${h.n}: ${n.t}`));
     O.innerHTML = `<div class="tiles"><div class="tile"><b>${tr.hops.length}</b><span>hops</span></div><div class="tile"><b>${tr.hops.filter(h => !h.ip).length}</b><span>silent</span></div><div class="tile"><b>${(tr.hops.filter(h => h.avg != null).pop() || {avg:null}).avg == null ? '—' : tr.hops.filter(h => h.avg != null).pop().avg.toFixed(1) + ' ms'}</b><span>final RTT</span></div></div>${bad.length ? bad.map(b => `<p class="note2 bad">${esc(b)}</p>`).join('') : '<p class="note2 ok">Nothing alarming in this trace.</p>'}${r.error ? `<p class="note2 bad">${esc(r.error)}</p>` : `<div class="cact"><button class="btn pri" id="imReplay">▶ Replay as a journey</button><button class="btn" id="imMine">Use as my internet path</button><span class="hint">${r.trailing ? 'The trace ends silently, so the replay includes a "goes silent" fault.' : 'Each hop becomes a device; time on the map is half the round trip.'}</span></div>`}`; return; }
   if (fmt === 'tcpdump'){ const pk = parseTcpdump(t), fl = flowAnalyze(pk); if (!pk.length){ O.innerHTML = emptyState('bad', 'No packets parsed', 'Use tcpdump -nn so addresses and ports stay numeric.', ''); return; }
     O.innerHTML = `<div class="tiles"><div class="tile"><b>${pk.length}</b><span>packets</span></div><div class="tile"><b>${fl.length}</b><span>flows</span></div><div class="tile"><b>${fl.reduce((s, f) => s + f.rst, 0)}</b><span>resets</span></div><div class="tile"><b>${fl.reduce((s, f) => s + f.rtx, 0)}</b><span>retransmits</span></div></div>` + fl.map(f => `<div class="cflow"><h3 class="mono">${esc(f.a)} ⇄ ${esc(f.b)}</h3>${f.notes.map(n => `<p class="note2 ${n.k}">${esc(n.t)}</p>`).join('')}${flowSvg(f)}</div>`).join(''); return; }
-  O.innerHTML = emptyState('bad', 'Format not recognised', 'Supported: traceroute, tracert, mtr -r, tcpdump -nn, iptables-save, nft list ruleset and Kubernetes NetworkPolicy YAML.', '');
+  O.innerHTML = emptyState('bad', 'Format not recognised', 'Supported: traceroute, tracert, mtr -r, tcpdump -nn, ss -tan, ip addr / ip route, conntrack -L, iptables-save, nft list ruleset and Kubernetes NetworkPolicy YAML.', '');
 }
 function flowSvg(f){
   const rows = f.pk.slice(0, 40), H = 40 + rows.length * 22, t0 = rows[0].ts; let h = `<svg class="cseq" viewBox="0 0 640 ${H}" role="img" aria-label="Packet sequence"><text x="110" y="16" class="gt c b">${esc(f.a)}</text><text x="530" y="16" class="gt c b">${esc(f.b)}</text><line x1="110" y1="24" x2="110" y2="${H - 6}" class="bl"/><line x1="530" y1="24" x2="530" y2="${H - 6}" class="bl"/>`;

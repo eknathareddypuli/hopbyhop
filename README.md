@@ -87,3 +87,24 @@ Docs links must come from official sources only (see `DOCS`).
 - **6 new journeys** (58 total): QUIC/HTTP3 (UDP block, MTU, NAT idle), Wi-Fi join, email (port 25, SPF, DMARC), CDN cache, mesh mTLS (authz, expired cert), LEO satellite.
 - **Mobile-first**: bottom navigation, compact header with a "..." panel, swipe the map to step, scrollable control chips and diagrams, 40+ px touch targets, safe-area insets.
 - Tests: 58 journeys / 1091 packets with valid checksums; plus lab, live, firewall-config, builder, import, PWA and mobile suites.
+
+## v9
+
+**New journeys (16, now 74 in total).** IPv6 autoconfiguration and neighbour discovery, multicast and IGMP, VRRP failover, TLS inspection and pinning, 802.1X and RADIUS, zero-trust access, Kubernetes Service data path (kube-proxy and conntrack), Azure UDR/NVA/NSG, GCP VPC peering limits, Direct Connect failover, gRPC over HTTP/2 (flow control, GOAWAY), MQTT, CoAP, SIP and RTP, Kerberos, IPsec/IKEv2. Topics that already had a journey (WireGuard, DNS over HTTPS, MPLS L3VPN, Transit Gateway, PrivateLink, Application Load Balancer, MTU black hole, SYN flood, DNS poisoning) were not duplicated.
+
+**New labs (12, now 29).** BBR vs CUBIC, ECMP/LACP hashing, BGP path selection, OSPF/IS-IS areas, EVPN MAC mobility, DDoS (SYN flood, cookies, amplification), port scanning, DNS cache poisoning, WebRTC ICE, NTP offset and delay, "Why is it slow?", and a guided packet-capture tour. Each lab is a pure model function plus a small renderer, and the models are deliberately simple.
+
+**Import.** `ss -tan`, `ip addr` / `ip route` and `conntrack -L` are detected and annotated (accept-queue overflow, CLOSE-WAIT leaks, no default route, UNREPLIED floods, NAT'd flows and so on). Each has a sample button.
+
+**Interface.**
+- Home screen with four doors (follow a packet, break something, learn a protocol, use your own data) and a quiet looping hero animation. It shows on a first visit with no deep link; `?home=1` forces it and the brand button returns to it.
+- Command palette on Ctrl/Cmd K: journeys, failures, labs, pages and RFCs. `?` opens the shortcut sheet.
+- Header grouped into three popovers (Journey, View, Export). On phones they flatten into the existing "more" panel.
+- Lab picker with search, category and level filters, and a "visited" note. It collapses once you pick a lab.
+- Breadcrumb, a "Next in path" button and a per-topic progress bar; "What if...?" chips for each failure; a story timeline under the map with fault markers and click to jump.
+- Inspector Header / Why / Raw bytes accordion, plus pin and compare for header fields.
+- Colour-blind safe mode (View menu): palette plus icons and patterns. Contrast of the new components was checked in the dark, light and high-contrast themes.
+- Mobile: bottom-sheet inspector, a one-hand floating step button, and a short landscape layout.
+- Three-spot first-run tour (once), and a footer with version, offline status and the repository link.
+
+**Honest limits.** Not tested on real phones or with real screen-reader audio. English only. Models are simplified. Several vendor and RFC links are not link-checked.
