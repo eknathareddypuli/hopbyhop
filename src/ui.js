@@ -243,7 +243,7 @@ function drawNarration(){
   const g = geom(), o = view(app.s), nd = g.S.nodes[o.info.j];
   $('#sdots').innerHTML = Array.from({length:g.count}, (_, s) => `<i class="${s === app.s ? 'on' : s < app.s ? 'past' : ''}${s > g.F ? ' r' : ''}" data-s="${s}" title="${esc(infoText(s))}"></i>`).join('');
   $('#stepTxt').textContent = `${app.s + 1} / ${g.count} · ${o.info.dir === 'f' ? t('forward') : t('ret')} · ${nd.name}`;
-  $('#cap').innerHTML = `<b>${esc(nd.name)}</b> — ${esc(narration(app.s))}`;
+  $('#cap').innerHTML = `<b>${esc(nd.name)}</b> — ${esc(typeof depthNarr === 'function' ? depthNarr(app.s) : narration(app.s))}`;
   $('#capDocs').innerHTML = docsFor(app.s).slice(0, 6).map(docChip).join('');
   $('#bPrev').disabled = $('#bFirst').disabled = app.s <= 0; $('#bNext').disabled = $('#bLast').disabled = app.s >= g.count - 1;
   $('#bPlay').textContent = app.playing ? t('pause') : t('play');
@@ -383,7 +383,7 @@ function drawHeader(){
   $('#progTxt').textContent = `${done}/${keys.length} ${t('complete')} · ${prog} ${t('inProgress')}`;
   $('#viewSel').innerHTML = [['map', t('map')], ['seq', t('sequence')], ['lanes', 'Layers'], ['race', 'Race'], ['compare', 'Compare']].map(([k, l]) => `<button data-v="${k}" class="${app.view === k ? 'on' : ''}">${l}</button>`).join('');
   $('#zoomSel').innerHTML = [['fit', t('fit')], ['follow', t('follow')]].map(([k, l]) => `<button data-z="${k}" class="${app.zoom === k ? 'on' : ''}">${l}</button>`).join('');
-  $('#detSel').innerHTML = [[0, 'Simple'], [1, 'Detailed']].map(([k, l]) => `<button data-d="${k}" class="${(+app.detail) === k ? 'on' : ''}">${l}</button>`).join('');
+  $('#detSel').innerHTML = [[0, 'Story'], [1, 'Engineer'], [2, 'Expert']].map(([k, l]) => `<button data-d="${k}" class="${(app.depth | 0) === k ? 'on' : ''}" title="${['Plain words, no hex', 'Headers and reasons', 'Raw bytes and every field'][k]}">${l}</button>`).join('');
   $('#zoomSel').style.visibility = app.view === 'map' ? 'visible' : 'hidden';
   $('#stage').style.display = app.view === 'map' ? '' : 'none'; document.querySelector('.stagewrap').style.minHeight = app.view === 'map' ? '' : 'min(640px,calc(100vh - 330px))'; $('#seq').style.display = app.view === 'seq' ? 'block' : 'none'; $('#lanes').style.display = app.view === 'lanes' ? 'block' : 'none'; $('#race').style.display = app.view === 'race' ? 'block' : 'none'; $('#compare').style.display = app.view === 'compare' ? 'block' : 'none'; $('#bTraffic').style.display = $('#bFrag').style.display = $('#bTls').style.display = $('#bDetect').style.display = app.view === 'map' ? '' : 'none'; $('#bExplode').style.display = app.view === 'map' ? '' : 'none';
   $('#mini').style.display = app.view === 'map' && app.zoom === 'follow' ? '' : 'none';
@@ -410,7 +410,7 @@ function applyI18n(){
 /* ================= render orchestration ================= */
 function hashParams(full){
   const mob = matchMedia('(max-width:860px)').matches, dflt = {p:'journey', j:'web', s:'0', f:'none', v:'map', l:'all', i:'passport', z:mob ? 'follow' : 'fit', g:'en', d:'0'},
-    cur = {p:app.page, j:app.j, s:String(app.s), f:app.f, v:app.view, l:app.layer, i:app.itab, z:app.zoom, g:app.lang, d:app.detail ? '1' : '0'}, o = new URLSearchParams();
+    cur = {p:app.page, j:app.j, s:String(app.s), f:app.f, v:app.view, l:app.layer, i:app.itab, z:app.zoom, g:app.lang, d:app.detail ? '1' : '0', dp:String(app.depth | 0)}, o = new URLSearchParams();
   for (const k in cur) if (full || cur[k] !== dflt[k]) o.set(k, cur[k]);
   if (app.page === 'labs') o.set('lab', app.lab);
   return o.toString();
@@ -428,11 +428,11 @@ function renderAll(animate){
   const pg = app.page, jr = pg === 'journey'; ROLL = !!animate;
   $('#app').classList.toggle('trace', !jr);
   $('#center').hidden = $('#right').hidden = !jr;
-  ['home', 'trace', 'why', 'pcap', 'labs', 'ch', 'build', 'import', 'live'].forEach(k => { $('#' + k + 'pane').hidden = pg !== k; }); if (pg !== 'labs') labStop(); if (pg !== 'live') lvStop();
+  ['home', 'trace', 'why', 'pcap', 'labs', 'ch', 'dbg', 'build', 'import', 'live'].forEach(k => { $('#' + k + 'pane').hidden = pg !== k; }); if (pg !== 'labs') labStop(); if (pg !== 'live') lvStop();
   applyI18n();
   if (!jr){
     drawHeader(); drawRail(); $('#nowTitle').textContent = PAGES[pg];
-    if (pg === 'why') $('#whypane').innerHTML = drawWhy(); else if (pg === 'labs') drawLabs(); else if (pg === 'ch') drawChallenge(); else if (pg === 'build') drawBuilder(); else if (pg === 'import') drawImport(); else if (pg === 'home') drawHome(); else if (pg === 'live') drawLive(); else if (pg === 'pcap') drawPcap(); else drawTrace(app._pg !== 'trace');
+    if (pg === 'why') $('#whypane').innerHTML = drawWhy(); else if (pg === 'labs') drawLabs(); else if (pg === 'ch') drawChallenge(); else if (pg === 'dbg') drawDebug(); else if (pg === 'build') drawBuilder(); else if (pg === 'import') drawImport(); else if (pg === 'home') drawHome(); else if (pg === 'live') drawLive(); else if (pg === 'pcap') drawPcap(); else drawTrace(app._pg !== 'trace');
     app._pg = pg; syncHash(); return;
   }
   app._pg = pg; renderPanels(); updateMap(animate);
@@ -462,7 +462,7 @@ function exportPNG(){
 function applyDetail(){ const a = $('#secHops'), b = $('#secBytes'); if (a) a.open = app.detail; if (b) b.open = app.detail; }
 const THEMES = ['dark', 'light', 'hc'], TNAME = {dark:'Dark', light:'Light', hc:'Contrast'};
 function setTheme(t){ app.theme = t; document.documentElement.dataset.theme = t; GEO.base = null; if (typeof geoDraw === 'function' && GEO.pts) setTimeout(geoDraw, 30); try{ localStorage.setItem('hbh-theme', t); }catch(_){} const b = $('#bTheme'); if (b){ b.textContent = TNAME[t]; b.title = 'Theme: ' + TNAME[t] + ' (click to change)'; } }
-function setDetail(v){ app.detail = !!v; try{ localStorage.setItem('hbh-detail', v ? '1' : '0'); }catch(_){} applyDetail(); if (app.page === 'journey') renderPanels(); }
+function setDetail(v){ app.depth = v === true ? 2 : v === false ? 1 : Math.max(0, Math.min(2, +v | 0)); app.detail = app.depth === 2; document.body.dataset.depth = app.depth; try{ localStorage.setItem('hbh-depth', String(app.depth)); localStorage.setItem('hbh-detail', app.detail ? '1' : '0'); }catch(_){} applyDetail(); const d = $('#detSel'); if (d) d.querySelectorAll('[data-d]').forEach(b => b.classList.toggle('on', +b.dataset.d === app.depth)); if (app.page === 'journey'){ renderPanels(); if (typeof renderScrub === 'function') renderScrub(); } }
 function closeMenu(){ $('#rail').classList.remove('open'); }
 function toast(m){ const e = $('#toast'); e.textContent = m; e.classList.add('on'); setTimeout(() => e.classList.remove('on'), 1600); }
 
@@ -563,10 +563,10 @@ function bind(){
   $('#bShare').addEventListener('click', async () => { try{ await navigator.clipboard.writeText(shareURL()); toast(t('linkCopied')); }catch(_){ toast('Copy the address bar link'); } });
   $('#bExport').addEventListener('click', () => { if (app.page === 'journey' && app.view === 'map') exportPNG(); else toast('Switch to the Map view to export'); });
   $('#bTheme').addEventListener('click', () => setTheme(THEMES[(THEMES.indexOf(app.theme) + 1) % THEMES.length]));
-  $('#detSel').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) setDetail(b.dataset.d === '1'); });
+  $('#detSel').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) setDetail(+b.dataset.d); });
   $('#lang').addEventListener('change', e => { app.lang = e.target.value; try{ localStorage.setItem('hbh-lang', app.lang); }catch(_){} renderAll(false); });
   $('#tin').addEventListener('input', drawTrace);
-  bindPcap(); bindFx(); bindFx2(); bindFx3(); bindFx4(); bindLabs(); bindCh(); bindCustom(); bindPwa(); bindMobile(); bindUi2(); bindCore(); bindLearn(); bindFx5();
+  bindPcap(); bindFx(); bindFx2(); bindFx3(); bindFx4(); bindLabs(); bindCh(); bindCustom(); bindPwa(); bindMobile(); bindUi2(); bindCore(); bindLearn(); bindFx5(); bindDbg(); bindVoice(); cntInit();
   $('#bMenu').addEventListener('click', () => $('#rail').classList.toggle('open'));
   $('#whypane').addEventListener('click', e => {
     const sy = e.target.closest('[data-sym]'), rj = e.target.closest('[data-rj]');
@@ -581,7 +581,7 @@ function bind(){
     if (e.key === 'ArrowRight'){ stopPlay(); goto(app.s + 1); } else if (e.key === 'ArrowLeft'){ stopPlay(); goto(app.s - 1); }
     else if (e.key === 'Home'){ stopPlay(); goto(0); } else if (e.key === 'End'){ stopPlay(); goto(geom().count - 1); }
     else if (e.key === ' '){ e.preventDefault(); if (app.playing) stopPlay(); else startPlay(); }
-    else if (e.key.toLowerCase() === 'd'){ setDetail(!app.detail); }
+    else if (e.key.toLowerCase() === 'd'){ setDetail(((app.depth | 0) + 1) % 3); }
     else if (e.key.toLowerCase() === 'a'){ if (app.fx.amb) ambStop(); else ambStart(); }
     else if (e.key.toLowerCase() === 't'){ TR.on = !TR.on; trafSync(); }
     else if (e.key.toLowerCase() === 's'){ app.story ? storyOff() : storyOn(); }
@@ -593,8 +593,8 @@ function bind(){
 /* ================= boot ================= */
 (function init(){
   const q = new URLSearchParams(location.hash.slice(1)); new URLSearchParams(location.search).forEach((v, k) => { if (!q.has(k)) q.set(k, v); });
-  try{ const st = localStorage.getItem('hbh-theme'); app.theme = THEMES.includes(st) ? st : matchMedia('(prefers-contrast: more)').matches ? 'hc' : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; app.lang = localStorage.getItem('hbh-lang') || 'en'; app.detail = localStorage.getItem('hbh-detail') === '1'; }catch(_){}
-  if (q.get('d')) app.detail = q.get('d') === '1';
+  try{ const st = localStorage.getItem('hbh-theme'); app.theme = THEMES.includes(st) ? st : matchMedia('(prefers-contrast: more)').matches ? 'hc' : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; app.lang = localStorage.getItem('hbh-lang') || 'en'; app.depth = localStorage.getItem('hbh-depth') !== null ? Math.max(0, Math.min(2, +localStorage.getItem('hbh-depth') | 0)) : (localStorage.getItem('hbh-detail') === '1' ? 2 : 1); app.detail = app.depth === 2; document.body.dataset.depth = app.depth; }catch(_){}
+  if (q.get('d')) app.detail = q.get('d') === '1'; if (q.get('dp') !== null && q.get('dp') !== '') app.depth = Math.max(0, Math.min(2, +q.get('dp') | 0)); else if (q.get('d')) app.depth = app.detail ? 2 : 1; app.detail = app.depth === 2; document.body.dataset.depth = app.depth;
   setTheme(app.theme); applyDetail(); loadFx();
   loadProg();
   if (q.get('b')) customFromHash(q.get('b'));
@@ -605,7 +605,7 @@ function bind(){
   if (['all', 'L2', 'L3', 'L4', 'L7'].includes(q.get('l'))) app.layer = q.get('l');
   if (['passport', 'l7', 'how', 'xray', 'whatif', 'docs'].includes(q.get('i'))) app.itab = q.get('i');
   if (['fit', 'follow'].includes(q.get('z'))) app.zoom = q.get('z');
-  if (['home', 'trace', 'why', 'pcap', 'labs', 'ch', 'build', 'import', 'live'].includes(q.get('p'))) app.page = q.get('p');
+  if (['home', 'trace', 'why', 'pcap', 'labs', 'ch', 'dbg', 'build', 'import', 'live'].includes(q.get('p'))) app.page = q.get('p');
   if (LABS.some(l => l[0] === q.get('lab'))){ app.lab = q.get('lab'); LABUI.keep = true; LABUI.open = false; }
   if (q.get('home') === '1' || (!navigator.webdriver && !['p', 'j', 'b', 's', 'amb'].some(k => q.get(k)) && lsGet('hbh-home', '0') !== '1')) app.page = 'home';
   if (!q.get('z') && matchMedia('(max-width:860px)').matches) app.zoom = 'follow';

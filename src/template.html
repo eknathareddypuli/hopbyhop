@@ -67,7 +67,7 @@
       <button class="btn fxb" id="bHs" title="Replay the TCP three-way handshake">Handshake</button><button class="btn fxb" id="bStream" title="Many segments in flight: TCP slow start">Stream</button>
       </div>
       <div class="scrubw"><div id="marks" class="marks"></div><input type="range" id="scrub" min="0" max="1" step="0.01" value="0" aria-label="Scrub"></div>
-      <div class="seg" id="spdSel"><button data-v="0.5">0.5×</button><button data-v="1" class="on">1×</button><button data-v="2">2×</button><button data-v="3">3×</button></div>
+      <div class="seg" id="spdSel"><button data-v="0.25">0.25×</button><button data-v="0.5">0.5×</button><button data-v="1" class="on">1×</button><button data-v="2">2×</button><button data-v="3">3×</button></div>
     </div>
     <div class="narr">
       <div class="sdots" id="sdots"></div><div class="ctr" id="stepTxt"></div>
@@ -95,6 +95,7 @@
   <section class="tracepane" id="whypane" hidden></section>
   <section class="tracepane" id="labspane" hidden></section>
   <section class="tracepane" id="chpane" hidden></section>
+  <section class="tracepane" id="dbgpane" hidden></section>
   <section class="tracepane" id="buildpane" hidden></section>
   <section class="tracepane" id="importpane" hidden></section>
   <section class="tracepane" id="livepane" hidden></section>

@@ -21,7 +21,7 @@ function flagsStr(f){ return [[1,'FIN'],[2,'SYN'],[4,'RST'],[8,'PSH'],[16,'ACK']
 const t = k => (I18N[app.lang] && I18N[app.lang][k]) || I18N.en[k] || k;
 
 /* ================= application state ================= */
-const app = {j:'web', f:'none', s:0, t:0, speed:1, layer:'all', view:'map', itab:'passport', zoom:'fit', lang:'en', theme:'dark', playing:false, sel:null, page:'journey', prog:{}};
+const app = {j:'web', f:'none', s:0, t:0, speed:1, layer:'all', view:'map', itab:'passport', zoom:'fit', lang:'en', depth:1, theme:'dark', playing:false, sel:null, page:'journey', prog:{}};
 const CACHE = new Map();
 const SCN = () => SC[app.j];
 const FLT = () => SCN().faults.find(f => f.id === app.f) || null;

@@ -1,0 +1,18 @@
+name = "eknathalabs-count"
+main = "index.mjs"
+compatibility_date = "2024-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "eknathalabs-count"
+database_id = "PASTE_ID_FROM_wrangler_d1_create"
+
+[triggers]
+crons = ["17 3 * * *"]
+
+[vars]
+# Optional: restrict to your tools, e.g. TOOLS = "hopbyhop,kubedrill,marga"
+MAX_NEW_PER_MIN = "120"
+
+# Secrets (never commit): wrangler secret put SECRET ; wrangler secret put ADMIN_TOKEN
+# Route: add a custom domain such as count.eknathalabs.com in the Cloudflare dashboard (Worker > Settings > Domains & Routes).

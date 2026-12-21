@@ -919,6 +919,77 @@ body.lite #map .node{animation:none!important}body.lite .hhsvg *{animation:none!
 
 .hstart small{color:inherit!important}
 :root[data-theme=light] .stamp:not(.bad){color:#8a4f00;border-color:#8a4f00}:root[data-theme=light] .stamp small{opacity:1}
+
+/* ===== v11: what-changed ribbon, depth dial ===== */
+.diff{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:6px 0;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);font-size:13px;min-height:36px}
+.diff[hidden]{display:none}.dfl{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.df{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--chg);border-radius:5px;padding:2px 8px;background:color-mix(in srgb,var(--chg) 10%,var(--panel2));animation:dfIn .5s ease-out}
+.df b{font-weight:600}.df i{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--dim);text-decoration:line-through}.df i.to{color:var(--text);text-decoration:none;font-weight:700}.df em{font-style:normal;color:var(--dim)}
+.df.ttl{border-color:var(--line);background:var(--panel2)}.df.ck{border-style:dashed}.dfn{color:var(--dim)}
+@keyframes dfIn{from{transform:translateY(4px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.df{animation:none}}
+body[data-depth="0"] #ribbon,body[data-depth="0"] #secBytes,body[data-depth="0"] #secHops,body[data-depth="0"] #secGeo{display:none}
+body[data-depth="0"] #diff .df i:not(.to){display:none}body[data-depth="0"] #diff .df em{display:none}
+@media(max-width:860px){.diff{font-size:12px}}
+
+/* misconception cards */
+.lmisc .lqb{display:grid;gap:12px}.mcard{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--panel2)}.mcard h4{margin:0 0 8px;font-size:15px}
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mcol p{margin:4px 0 6px;font-size:14px;line-height:1.45}.mtag{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.mcol.bad .mtag{color:var(--bad)}.mcol.good .mtag{color:var(--ok)}.mcol.bad{opacity:.92}
+svg.ma{width:100%;height:auto;max-height:130px;background:var(--panel);border:1px solid var(--line);border-radius:6px}svg.ma.bad{border-style:dashed}svg.ma.good{border-color:var(--ok)}
+.maln{stroke:var(--line);stroke-width:2}.mast rect{fill:var(--panel2);stroke:var(--line)}.mast.hi rect{stroke:var(--chg);stroke-width:2}.mast.lost rect{stroke:var(--bad)}.mast.dim{opacity:.35}
+.man{font-size:10px;fill:var(--text);font-family:var(--mono)}.mav{font-size:10px;fill:var(--text);font-family:var(--mono);opacity:.2;animation:mshow 7s infinite}.mav.mhi{fill:var(--chg);font-weight:700}.mac{font-size:10.5px;fill:var(--dim)}
+.maxx{font-size:15px;fill:var(--bad)}
+.madot{transform:translateX(var(--x0));animation:mdot 7s linear infinite}.madot.still{animation:none}
+.madot.lose{animation-name:mlose}.madot.retry{opacity:0;animation-name:mretry}
+@keyframes mdot{0%{transform:translateX(var(--x0));opacity:1}85%{transform:translateX(var(--x1));opacity:1}100%{transform:translateX(var(--x1));opacity:0}}
+@keyframes mlose{0%{transform:translateX(var(--x0));opacity:1}35%{transform:translateX(var(--xl));opacity:1}45%{transform:translateX(var(--xl));opacity:0}100%{transform:translateX(var(--xl));opacity:0}}
+@keyframes mretry{0%,50%{transform:translateX(var(--x0));opacity:0}52%{transform:translateX(var(--x0));opacity:1}92%{transform:translateX(var(--x1));opacity:1}100%{transform:translateX(var(--x1));opacity:0}}
+@keyframes mshow{0%{opacity:.2}12%,75%{opacity:1}100%{opacity:.2}}
+@media(prefers-reduced-motion:reduce){.madot{animation:none!important;transform:translateX(var(--x1))}.madot.retry{opacity:1}.madot.lose{opacity:0}.mav{animation:none;opacity:1}}
+body.lite .madot,body.lite .mav{animation-duration:0s}
+@media(max-width:700px){.mcols{grid-template-columns:1fr}}
+
+/* CIDR lab upgrade + debug sessions */
+#cdBits i{transition:background .35s,color .35s,transform .35s,box-shadow .35s}#cdBits i.edge{box-shadow:0 0 0 2px var(--accent);transform:translateY(-2px)}
+.cdx{margin-top:12px}.cdx h4{margin:12px 0 6px}.cdx label{display:inline-flex;gap:8px;align-items:center}.cdb2{margin-top:6px}.cdb2 i.miss{outline:2px solid var(--bad);background:color-mix(in srgb,var(--bad) 40%,transparent)}
+.cdmap{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;height:26px}.cdmap i{background:var(--panel2);border:1px solid var(--line);border-radius:3px;transition:background .3s}.cdmap i.me{background:var(--accent);border-color:var(--accent)}
+.dbglist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:10px}
+.dbgcard{text-align:left;display:grid;gap:3px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);min-height:76px;cursor:pointer}.dbgcard:hover{border-color:var(--accent)}.dbgcard.done{border-color:var(--ok)}
+.dbgl{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}.dbgcard small{color:var(--dim)}
+.dbgcap{background:#05080f;color:#d6e2ff;border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;font-family:var(--mono);font-size:12.5px;line-height:1.5;white-space:pre;max-width:100%}
+:root[data-theme=light] .dbgcap{background:#10172b}
+
+/* Pico, celebration, caption translation, read button */
+.tcap{margin:2px 0 6px;padding:6px 10px;border-left:3px solid var(--accent);background:var(--panel2);border-radius:4px;font-size:15px;line-height:1.6}.tcap[hidden]{display:none}
+.picorow{display:flex;align-items:center;gap:12px;margin:10px 0}.picob{margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:14px;position:relative}
+.picob::before{content:"";position:absolute;left:-7px;top:50%;width:12px;height:12px;background:var(--panel);border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:translateY(-50%) rotate(45deg)}
+.pico .pb1{fill:var(--ink)}.pico .pb2{fill:color-mix(in srgb,var(--ink) 65%,#000)}.pico .pb3{fill:rgba(255,255,255,.55)}.pico .pe{fill:#fff}.pico .pp{fill:#0b1020}.pico .pm{stroke:#0b1020;stroke-width:2.4;stroke-linecap:round}
+:root[data-theme=light] .pico .pm{stroke:#fff}:root[data-theme=light] .pico .pe{fill:#0b1020}:root[data-theme=light] .pico .pp{fill:#fff}
+@media(prefers-reduced-motion:no-preference){body:not(.lite) .pico .pbod{animation:picohop 3.2s ease-in-out infinite;transform-origin:50% 90%}body:not(.lite) .pico .peyes{animation:picoblink 5s infinite;transform-origin:50% 40px}.pico.cheer .pbod{animation-duration:.8s}}
+@keyframes picohop{0%,70%,100%{transform:translateY(0)}78%{transform:translateY(-8px)}88%{transform:translateY(0) scaleY(.94)}}@keyframes picoblink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.cele{position:fixed;inset:0;z-index:200;background:rgba(5,8,16,.78);display:grid;place-items:center;padding:16px;overflow:hidden}
+.celec{position:relative;max-width:460px;width:100%;background:var(--panel);border:1px solid var(--accent);border-radius:14px;padding:22px;display:grid;gap:10px;justify-items:center;text-align:center}.celec h2{margin:0;font-size:22px}.celec h2:focus{outline:2px solid var(--accent);outline-offset:3px}.celec p{margin:0;color:var(--dim)}.celec label{display:grid;gap:4px;font-size:13px;color:var(--dim);width:100%;text-align:left}.celec input{padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--panel2);color:var(--text)}
+.conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}.conf i{position:absolute;top:-20px;left:var(--x);width:8px;height:14px;background:var(--c);transform:rotate(var(--r));animation:confall 3.2s var(--d) ease-in forwards;opacity:0}
+@keyframes confall{0%{opacity:1;transform:translateY(0) rotate(var(--r))}100%{opacity:1;transform:translateY(105vh) rotate(calc(var(--r) + 540deg))}}
+body.lite .conf{display:none}#bRead{white-space:nowrap}
+
+.mh{display:block;margin-bottom:8px;font-size:15px}.cdh{margin:12px 0 6px}.cdh small{color:var(--dim);font-weight:400}
+.chg-item .lay{background:transparent!important;color:var(--text)!important;border:1px solid var(--line)!important}.chg-item .ci-v s{opacity:.85;color:var(--dim)}
+button[data-cat] > small{color:var(--text)}
+.df i{color:var(--text)}
+.mcol.bad{opacity:1}.mcol.bad .mtag{color:#ff8a97;font-weight:700}
+:root[data-theme=light] .mcol.bad .mtag{color:#a3202f}
+.chg-item .ci-v s{color:var(--text);opacity:.8}
+body.lite .madot,body.lite .mav{animation:none!important}
+:root[data-theme=light] .mcol.good .mtag{color:#066b44;font-weight:700}
+:root[data-theme=light] button[data-lab] > span{color:#3f5180}
+:root[data-theme=light] button[data-lab] > small{color:#3f5180}
+:root[data-theme=light] .rL2 > em{color:#8a4f00}
+:root[data-theme=light] [class^=rL] > em{color:#8a4f00}
+:root[data-theme=light] .rseg.rL3 > em,:root[data-theme=light] .rseg.rL4 > em,:root[data-theme=light] .rseg.rL2 > em{color:#8a4f00}
+:root[data-theme=light] .chg-item a em{color:#075f85}
+.diff{box-sizing:border-box;max-width:100%;min-width:0}.diff .df{min-width:0;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -976,7 +1047,7 @@ body.lite #map .node{animation:none!important}body.lite .hhsvg *{animation:none!
       <button class="btn fxb" id="bHs" title="Replay the TCP three-way handshake">Handshake</button><button class="btn fxb" id="bStream" title="Many segments in flight: TCP slow start">Stream</button>
       </div>
       <div class="scrubw"><div id="marks" class="marks"></div><input type="range" id="scrub" min="0" max="1" step="0.01" value="0" aria-label="Scrub"></div>
-      <div class="seg" id="spdSel"><button data-v="0.5">0.5×</button><button data-v="1" class="on">1×</button><button data-v="2">2×</button><button data-v="3">3×</button></div>
+      <div class="seg" id="spdSel"><button data-v="0.25">0.25×</button><button data-v="0.5">0.5×</button><button data-v="1" class="on">1×</button><button data-v="2">2×</button><button data-v="3">3×</button></div>
     </div>
     <div class="narr">
       <div class="sdots" id="sdots"></div><div class="ctr" id="stepTxt"></div>
@@ -1004,6 +1075,7 @@ body.lite #map .node{animation:none!important}body.lite .hhsvg *{animation:none!
   <section class="tracepane" id="whypane" hidden></section>
   <section class="tracepane" id="labspane" hidden></section>
   <section class="tracepane" id="chpane" hidden></section>
+  <section class="tracepane" id="dbgpane" hidden></section>
   <section class="tracepane" id="buildpane" hidden></section>
   <section class="tracepane" id="importpane" hidden></section>
   <section class="tracepane" id="livepane" hidden></section>
@@ -2186,7 +2258,7 @@ function flagsStr(f){ return [[1,'FIN'],[2,'SYN'],[4,'RST'],[8,'PSH'],[16,'ACK']
 const t = k => (I18N[app.lang] && I18N[app.lang][k]) || I18N.en[k] || k;
 
 /* ================= application state ================= */
-const app = {j:'web', f:'none', s:0, t:0, speed:1, layer:'all', view:'map', itab:'passport', zoom:'fit', lang:'en', theme:'dark', playing:false, sel:null, page:'journey', prog:{}};
+const app = {j:'web', f:'none', s:0, t:0, speed:1, layer:'all', view:'map', itab:'passport', zoom:'fit', lang:'en', depth:1, theme:'dark', playing:false, sel:null, page:'journey', prog:{}};
 const CACHE = new Map();
 const SCN = () => SC[app.j];
 const FLT = () => SCN().faults.find(f => f.id === app.f) || null;
@@ -3168,6 +3240,192 @@ Object.assign(STORY, {
   inc_slack:[['A busy morning','Everyone returns at once.'],['The web tier scales','But the network is the limit.'],['The managed gateway saturates','Packets are dropped.'],['Capacity added','Requests complete again.']],
   inc_cf:[['A normal request','Nearest edge site.'],['The edge relies on the backbone','Which is now misrouted.'],['One line, one router','It attracts all traffic.'],['Disable the router','Traffic returns to normal.']],
   inc_cl:[['A normal request','Over the transport network.'],['A faulty module','Creates malformed packets.'],['Broadcast and replicate','Without end.'],['Remove the module','Restart the nodes.']]
+});
+
+"use strict";
+/* ============ v11: foundations primer, TCP and TLS and QUIC deep dives, Kubernetes DNS and eBPF, three more incidents ============ */
+const I13 = (n, src, dst, sp, dp) => ({ethSrc:MK10(400 + n * 2), ethDst:MK10(401 + n * 2), ipSrc:src, ipDst:dst, sport:sp, dport:dp});
+const TCPD = (seq, ack, flags) => ({base:{proto:'tcp', flags:flags || 0x18, seq, ack}, reply:{flags:0x10, seq:ack, ack:seq + 1}});
+DR(793, 'Transmission Control Protocol'); DR(9293, 'Transmission Control Protocol (TCP)'); DR(6298, 'Computing TCP\'s Retransmission Timer'); DR(5681, 'TCP Congestion Control'); DR(7323, 'TCP Extensions for High Performance');
+DR(8446, 'TLS 1.3'); DR(9000, 'QUIC: A UDP-Based Multiplexed and Secure Transport'); DR(9002, 'QUIC Loss Detection and Congestion Control'); DR(1035, 'Domain Names: Implementation and Specification'); DR(791, 'Internet Protocol');
+DV('k8sdns', 'Kubernetes · DNS for Services and Pods', 'https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/', 'Documentation');
+DV('ciliumkp', 'Cilium · Kubernetes without kube-proxy', 'https://docs.cilium.io/en/stable/network/kubernetes/kubeproxy-free/', 'Documentation');
+DV('pm_aws21', 'AWS · Summary of the AWS Service Event in the Northern Virginia (US-EAST-1) Region', 'https://aws.amazon.com/message/12721/', 'Postmortem');
+DV('pm_cf19', 'Cloudflare · Details of the Cloudflare outage on July 2, 2019', 'https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/', 'Postmortem');
+DV('pm_gcp19', 'Google Cloud · Networking incident #19009', 'https://status.cloud.google.com/incident/cloud-networking/19009', 'Incident report');
+const FND = 'Foundations', TR13 = 'Modern transport';
+Object.assign(SC, {
+
+primer: J(FND, 'Zero to hop: what is a packet?', 'Layers · headers · next hop · TTL', 'Your computer → home router → internet router → web server', ['rfc791', 'rfc793'], [
+  N('Your computer', 'PC', 'host', 'Home', 'ORIGIN · WRAP IN LAYERS', 0, '192.168.1.10', 'You press send. Your message is only data, so the computer wraps it, like putting a letter in envelopes: a TCP envelope (which program to talk to), an IP envelope (who the packet is for), and an Ethernet envelope (who gets it next, one step away).',
+    {set:I13(1, '192.168.1.10', '93.184.216.34', 50123, 443), docs:['rfc791'], x:[TBL('The envelopes, outside to inside', ['Layer', 'Says', 'Value'], [['Ethernet', 'who is next, one hop away', 'home router\'s MAC'], ['IP', 'who it is finally for', '93.184.216.34'], ['TCP', 'which program there', 'port 443 (web)'], ['Data', 'your message', 'hello']], [0, 1, 2], 'Only the outer envelope is rewritten at every hop.', {})]}),
+  N('Home router', 'GW', 'nat', 'Home', 'NEW ETHERNET · NAT · TTL−1', 2, '192.168.1.1', 'The router opens the Ethernet envelope and throws it away, reads the IP address, picks the next hop, and puts the packet in a fresh Ethernet envelope. It also swaps your private address for the home\'s public one, and subtracts 1 from the TTL.',
+    {router:true, set:{ipSrc:'203.0.113.7', sport:61001, ethSrc:MK10(410), ethDst:MK10(411)}, nat:{mode:'src', a:'192.168.1.10:50123', b:'203.0.113.7:61001'}, docs:['rfc791']}),
+  N('Internet router', 'R', 'router', 'Internet', 'JUST FORWARD', 12, '198.51.100.1', 'Routers in the middle only look at the IP address and the TTL. They do not care what is inside. Each one gives the packet a new Ethernet envelope for the next hop and lowers the TTL by 1.',
+    {router:true, set:{ethSrc:MK10(412), ethDst:MK10(413)}, docs:['rfc791']}),
+  N('Web server', 'SRV', 'server', 'Data centre', 'DELIVERED · UNWRAP', 24, '93.184.216.34', 'The server unwraps each envelope in turn: Ethernet (for me), IP (for me), TCP (port 443, so the web program), and finally your message. The reply goes back the same way with the addresses swapped.',
+    {set:{ethSrc:MK10(414), ethDst:MK10(415)}, docs:['rfc793']})
+], [
+  {id:'gw', at:1, type:'drop', label:'No default gateway set', short:'NO ROUTE', title:'The computer does not know where to send it', body:'To reach anything outside your own network the computer needs a default gateway, the router to hand packets to. Without one it can still talk to neighbours, but everything else fails immediately. The fix is a gateway from DHCP or a manual entry.', user:'ping 93.184.216.34 → Network is unreachable', d:['rfc791']},
+  {id:'ttl0', at:2, type:'drop', label:'Routing loop: the TTL runs out', short:'TTL = 0', title:'The TTL counts down to zero and the packet is discarded', body:'If two routers each think the other is the way out, the packet bounces between them. Every hop subtracts 1 from the TTL, so after 64 (or 128, or 255) hops the packet is discarded. That is the safety net that stops a mistake from filling the network forever.', user:'traceroute shows the same two routers repeating; ping: Time to live exceeded', d:['rfc791']}
+], {banner:'A teaching model: one home, one internet router and one server, with documentation-range addresses.'}),
+
+tcp_rto: J(TR13, 'TCP loss: timeout and fast retransmit', 'RTO · duplicate ACKs · retransmission', 'Client → congested router → server', ['rfc6298', 'rfc5681', 'rfc9293'], [
+  N('Client', 'PC', 'host', 'Office', 'ORIGIN · SEGMENT 7', 0, '10.1.1.20', 'The client sends numbered segments and starts a retransmission timer for the oldest unacknowledged one. If no ACK arrives before the timer (RTO) fires, it sends that segment again and doubles the timer.',
+    {set:I13(2, '10.1.1.20', '203.0.113.60', 50500, 443), docs:['rfc6298']}),
+  N('Congested router', 'R', 'router', 'Provider', 'QUEUE FULL', 9, '198.51.100.1', 'A router\'s buffer is finite. When it is full, new packets are discarded, and loss is how TCP learns the path is full. That is normal, not a fault: TCP is built to react.',
+    {router:true, docs:['rfc5681']}),
+  N('Server', 'SRV', 'server', 'Data centre', 'ACK / DUPLICATE ACK', 20, '203.0.113.60', 'The server acknowledges the next byte it expects. If segment 7 is missing but 8, 9 and 10 arrive, it keeps repeating "I still need 7". Three duplicate ACKs tell the sender to resend at once, without waiting for the timer.',
+    {docs:['rfc5681']})
+], [
+  {id:'rto', at:1, type:'drop', label:'The segment is lost: only the timer saves it', short:'RTO', title:'A lone loss waits for the retransmission timer', body:'When the last segments of a burst are lost, nothing arrives behind them to trigger duplicate ACKs. The sender must wait for the RTO (at least 200 ms on most systems, then doubling: 400, 800 ms…). Every doubling is a visible stall for the user. Fewer round trips and tail-loss probes help.', user:'Page loads freeze for a second, then continue; ss -ti shows rto:204 and retrans:0/1', d:['rfc6298']},
+  {id:'dupack', at:1, type:'drop', label:'One segment lost in the middle: fast retransmit', short:'3 DUP ACKS', title:'Three duplicate ACKs trigger an immediate resend', body:'Segments after the lost one still arrive, and each makes the server repeat its ACK. After the third duplicate the client resends the missing segment without waiting for the timer, then halves its congestion window. A short slowdown, not a stall.', user:'Brief throughput dip; ss -ti shows retrans:1 and a smaller cwnd', d:['rfc5681']}
+], Object.assign({}, TCPD(0x4a7c1000, 0x2b90e000), {banner:'Teaching model. Real stacks add SACK, tail-loss probes and RACK.'})),
+
+tcp_zwin: J(TR13, 'TCP window: slow receivers and window scaling', 'Receive window · zero window · scale option', 'Sender → middlebox → receiver', ['rfc7323', 'rfc9293'], [
+  N('Sender', 'TX', 'host', 'Site A', 'ORIGIN · BULK DATA', 0, '10.2.0.10', 'The sender may only have as much unacknowledged data in flight as the receiver\'s window allows. The window is advertised in every ACK. Throughput can never exceed window ÷ round-trip time.',
+    {set:I13(3, '10.2.0.10', '10.9.0.20', 50600, 5001), docs:['rfc9293']}),
+  N('Firewall', 'FW', 'router', 'Site edge', 'OPTION INSPECTION', 14, '10.2.0.1', 'The 16-bit window field tops out at 64 KB. The window scale option, sent only in the SYN, multiplies it. A firewall that strips unknown options from the SYN silently caps every connection at 64 KB per round trip.',
+    {router:true, docs:['rfc7323']}),
+  N('Receiver', 'RX', 'server', 'Site B', 'WINDOW ADVERTISED', 80, '10.9.0.20', 'If the application reads slowly the receive buffer fills, and the receiver advertises a window of zero. The sender stops and sends small probes until the window opens again.',
+    {docs:['rfc9293']})
+], [
+  {id:'zwin', at:2, type:'drop', label:'The receiving application stops reading: window = 0', short:'WINDOW 0', title:'The sender is told to stop', body:'A slow or stuck application leaves data unread in the socket buffer. The advertised window shrinks to zero and the sender pauses, sending a one-byte probe every few seconds. The network is fine; the problem is the application. Look at Recv-Q with ss, not at the network.', user:'Transfer stalls with the connection open; ss shows a large Recv-Q on the receiver', d:['rfc9293']},
+  {id:'wscale', at:1, type:'drop', label:'Firewall removes the window-scale option', short:'64 KB CAP', title:'Long fat links crawl at a fraction of their speed', body:'Without scaling, the window is at most 65,535 bytes. On a 100 ms path that is about 5 Mbit/s however fast the link is. Symptoms: nothing is lost, the link is idle, and every connection is slow. Check the SYN for wscale in a capture.', user:'iperf3 gives 5 Mbit/s on a 1 Gbit/s link with 100 ms RTT; tcpdump SYN shows no wscale', d:['rfc7323']}
+], Object.assign({}, TCPD(0x4a7c2000, 0x2b90f000, 0x10), {banner:'Teaching model of window-limited throughput.'})),
+
+tcp_close: J(TR13, 'TCP closing: FIN, TIME_WAIT and RST', 'Four-way close · TIME_WAIT · idle timeout reset', 'Client → stateful firewall → server', ['rfc9293', 'rfc793'], [
+  N('Client', 'PC', 'host', 'Office', 'ORIGIN · FIN', 0, '10.3.0.15', 'The side that closes first sends FIN and ends up in TIME_WAIT for about 60 seconds, so that late duplicate packets from this connection cannot be mistaken for a new one using the same ports.',
+    {set:Object.assign(I13(4, '10.3.0.15', '203.0.113.70', 50700, 443), {}), docs:['rfc9293']}),
+  N('Stateful firewall', 'FW', 'nat', 'Office edge', 'CONNECTION TABLE', 3, '10.3.0.1', 'The firewall remembers each connection in a table with an idle timeout. If a connection is silent longer than that, the entry is deleted without telling either end.',
+    {router:true, docs:['rfc9293']}),
+  N('Server', 'SRV', 'server', 'Data centre', 'ACK + FIN', 18, '203.0.113.70', 'The server acknowledges the FIN and sends its own when its application closes. After both FINs are acknowledged the connection is over. A RST, by contrast, ends it immediately with no handshake.',
+    {docs:['rfc9293']})
+], [
+  {id:'timewait', at:1, type:'drop', label:'Thousands of short connections: ports stuck in TIME_WAIT', short:'NO PORTS', title:'The client runs out of source ports', body:'A client that opens thousands of short connections to one server address and port can use up its ephemeral port range, because each closed connection holds its port in TIME_WAIT. New connects fail with "Cannot assign requested address". Reuse connections (keep-alive, pooling) instead of tuning timers.', user:'connect: Cannot assign requested address; ss -s shows tens of thousands in timewait', d:['rfc9293']},
+  {id:'idle', at:1, type:'drop', label:'Firewall forgets an idle connection, then resets it', short:'RST', title:'The first packet after a long silence is reset', body:'After the idle timeout the firewall deletes its entry. The next packet from either side is not in the table, so it is dropped or answered with a RST. Applications see "connection reset by peer" at random-looking moments. Send TCP keepalives more often than the firewall timeout.', user:'Long-lived DB connections die after 15 minutes idle: connection reset by peer', d:['rfc9293']}
+], Object.assign({}, TCPD(0x4a7c3000, 0x2b910000, 0x11), {banner:'Teaching model of TCP close and state timeouts.'})),
+
+tls13: J(TR13, 'TLS 1.3 handshake in one round trip', 'ClientHello · key share · Finished', 'Client → network → server', ['rfc8446'], [
+  N('Client', 'PC', 'host', 'Home', 'ORIGIN · CLIENTHELLO', 0, '192.168.1.30', 'The client sends ClientHello with a fresh key share and the names it wants (SNI). Guessing the key exchange up front is what removes a round trip compared with TLS 1.2.',
+    {set:I13(5, '192.168.1.30', '203.0.113.80', 50800, 443), docs:['rfc8446'], x:[TBL('ClientHello', ['Field', 'Value'], [['Version', 'TLS 1.3 (via extension)'], ['Key share', 'x25519 public key'], ['SNI', 'shop.example.com'], ['ALPN', 'h2, http/1.1']], [1, 2], 'The server can already derive keys from this.', {})]}),
+  N('Middlebox', 'MB', 'router', 'Corporate network', 'INSPECTS THE HELLO', 8, '10.0.0.1', 'Old security devices were written for TLS 1.2 and may reject anything unfamiliar. TLS 1.3 deliberately looks like 1.2 on the wire to survive them, but some still drop it.',
+    {router:true, docs:['rfc8446']}),
+  N('Server', 'SRV', 'server', 'Data centre', 'SERVERHELLO + CERT + FINISHED', 30, '203.0.113.80', 'The server replies with its key share, then everything after that is encrypted: certificate, signature and Finished. The client verifies, sends Finished, and application data can follow in the same flight.',
+    {docs:['rfc8446'], x:[TBL('Server flight (all encrypted after ServerHello)', ['Message', 'Purpose'], [['ServerHello', 'its key share: keys now agreed'], ['EncryptedExtensions', 'ALPN choice'], ['Certificate', 'who the server is'], ['CertificateVerify', 'proof it holds the key'], ['Finished', 'handshake not tampered with']], [2, 3], 'You can no longer see the certificate in a capture.', {})]})
+], [
+  {id:'ossify', at:1, type:'drop', label:'Old middlebox drops the TLS 1.3 hello', short:'HELLO DROPPED', title:'The handshake hangs after ClientHello', body:'The client sends ClientHello and hears nothing. A device that inspects TLS and does not understand a newer extension may drop the packet instead of ignoring it. Capture shows ClientHello with no ServerHello. Updating or bypassing the device fixes it; this is why TLS 1.3 copies 1.2\'s outer shape.', user:'curl: Connection timed out after the TCP handshake; works from another network', d:['rfc8446']},
+  {id:'certexp', at:2, type:'drop', label:'Certificate expired: fatal alert', short:'ALERT 45', title:'The client rejects the server certificate', body:'The client checks the certificate chain and dates. An expired certificate ends the handshake with a fatal alert (certificate_expired). Since 1.3 encrypts the certificate, a capture shows the alert only through the failure, so check with openssl s_client.', user:'curl: SSL certificate problem: certificate has expired', d:['rfc8446']}
+], {banner:'Teaching model of the TLS 1.3 full handshake without resumption.'}),
+
+quicloss: J(TR13, 'QUIC loss recovery: ACK ranges and probe timeout', 'Packet numbers never repeat · PTO · ACK ranges', 'Client → lossy path → server', ['rfc9002', 'rfc9000'], [
+  N('Client', 'PC', 'host', 'Mobile', 'ORIGIN · PACKET 12', 0, '192.0.2.90', 'QUIC numbers every packet and never reuses a number. A retransmission carries the same data in a new packet with a new number, so the sender can tell the original from the resend and measure round-trip time exactly.',
+    {set:I13(6, '192.0.2.90', '203.0.113.90', 50900, 443), docs:['rfc9002']}),
+  N('Lossy radio path', 'RF', 'router', 'Mobile network', 'PACKET LOSS', 25, 'radio link', 'Wireless links lose packets in bursts. TCP treats a loss as one signal for the whole connection; QUIC streams are independent, so one lost packet stalls only the streams it carried.',
+    {router:true, docs:['rfc9002']}),
+  N('Server', 'SRV', 'server', 'Data centre', 'ACK RANGES', 60, '203.0.113.90', 'The server acknowledges ranges ("1 to 11, 13 to 20"), which shows the exact gap. Once later packets are acknowledged the client declares packet 12 lost and resends its data in packet 21.',
+    {docs:['rfc9002']})
+], [
+  {id:'gap', at:1, type:'drop', label:'One packet lost: a gap in the ACK ranges', short:'PKT 12 LOST', title:'The server\'s ACK skips packet 12', body:'Packets 13 to 20 arrive; the ACK covers 1-11 and 13-20. After three later packets are acknowledged, or after a time threshold, the client marks packet 12 lost, re-sends its frames in packet 21, and reduces its sending rate.', user:'qlog shows packet_lost for 12 and packet_sent 21 with the same stream data', d:['rfc9002']},
+  {id:'pto', at:1, type:'drop', label:'Tail loss: nothing follows, so a probe timeout fires', short:'PTO', title:'The last packets are lost and no ACK can reveal it', body:'When the final packets of a burst are lost, nothing arrives behind them. After the probe timeout (based on measured RTT) the sender sends one or two probe packets to provoke an ACK, rather than waiting for a long fixed timer as TCP historically did.', user:'qlog: loss_timer_updated, then packet_sent as a probe', d:['rfc9002']}
+], Object.assign({}, UDPB([0xc3, 0, 0, 0, 1, 8], 'QUIC short-header packet'), {banner:'Teaching model: a simplified view of RFC 9002.'})),
+
+k8s_ndots: J('Kubernetes', 'DNS in a pod: ndots:5 and the 5-second stall', 'Search domains · NXDOMAIN storm · UDP race', 'App pod → CoreDNS → upstream DNS', ['k8sdns', 'rfc1035'], [
+  N('App pod', 'POD', 'pod', 'Node 1', 'ORIGIN · api.example.com', 0, '10.244.1.5', 'Pods get ndots:5 in resolv.conf. A name with fewer than five dots, like api.example.com, is tried with every search domain first (api.example.com.default.svc.cluster.local, …svc.cluster.local, …cluster.local) before the name itself.',
+    {set:Object.assign(I13(7, '10.244.1.5', '10.96.0.10', 40321, 53), {}), docs:['k8sdns']}),
+  N('CoreDNS', 'DNS', 'server', 'kube-system', 'CLUSTER DNS', 2, '10.96.0.10', 'CoreDNS answers cluster names itself and forwards the rest. Each of those search-list guesses is a real query and gets a real NXDOMAIN answer, doubled because the resolver asks for both A and AAAA records.',
+    {router:true, docs:['k8sdns']}),
+  N('Upstream DNS', 'NS', 'server', 'Provider', 'THE REAL ANSWER', 12, '198.51.100.53', 'Only the last attempt reaches the real name and is answered. One user lookup became up to ten packets and several round trips.',
+    {docs:['rfc1035']})
+], [
+  {id:'ndots', at:1, type:'drop', label:'Short external name: four failed lookups first', short:'SLOW LOOKUP', title:'One lookup becomes many NXDOMAIN round trips', body:'Every external name with fewer than five dots pays for the search list. Fixes: use a fully qualified name with a trailing dot, lower ndots with dnsConfig, or cache with NodeLocal DNSCache. The packets are all answered; the cost is latency and load on CoreDNS.', user:'Calls to external APIs are 20 ms slower than from the node; CoreDNS shows many NXDOMAIN', d:['k8sdns']},
+  {id:'race', at:1, type:'drop', label:'A and AAAA sent together: one UDP reply dropped, 5 s stall', short:'5 S TIMEOUT', title:'A rare race in connection tracking drops one reply', body:'The resolver sends the A and AAAA queries in parallel over the same UDP socket. A race in the kernel\'s connection tracking can drop one of them, so the client waits for its 5-second timeout and retries. Seen as occasional exactly-5-second DNS delays. Fixed in newer kernels; mitigated by NodeLocal DNSCache or single-request-reopen.', user:'Intermittent 5.0 s delays resolving names; conntrack -S shows insert_failed rising', d:['k8sdns']}
+], Object.assign({}, UDPB([0x12, 0x34, 0x01, 0x00, 0x00, 0x01], 'DNS query'), {banner:'Teaching model of pod DNS behaviour.'})),
+
+k8s_ebpf: J('Kubernetes', 'eBPF Service load balancing without kube-proxy', 'Socket-level translation · no per-packet DNAT', 'Client pod → node datapath → backend pod', ['ciliumkp', 'k8sdns'], [
+  N('Client pod', 'POD', 'pod', 'Node 1', 'ORIGIN · connect(10.96.0.50:80)', 0, '10.244.1.5', 'The application calls connect() to the Service address. With the eBPF datapath, a hook at the socket layer rewrites the destination to a chosen backend before the first packet is built.',
+    {set:Object.assign(I13(8, '10.244.1.5', '10.244.2.8', 41000, 8080), {}), docs:['ciliumkp'], x:[TBL('Same Service, two datapaths', ['', 'iptables kube-proxy', 'eBPF'], [['Where the Service IP is replaced', 'each packet, in the kernel', 'once, at connect()'], ['Rules to walk', 'grows with Services', 'hash lookup'], ['tcpdump on the wire shows', 'backend IP after DNAT', 'backend IP directly']], [0, 2], 'The application still thinks it talks to the Service address.', {})]}),
+  N('Node datapath', 'BPF', 'nat', 'Node 1', 'SOCKET LB · POLICY', 3, '10.0.0.11', 'The node already knows the backend, so there is nothing to translate per packet and no conntrack entry for the Service address. Network policy is checked here, identity-based rather than IP-based.',
+    {router:true, docs:['ciliumkp']}),
+  N('Backend pod', 'POD', 'pod', 'Node 2', 'DELIVERED', 6, '10.244.2.8', 'The backend sees the real client pod address, not a masqueraded node address, which makes logs and policies simpler.',
+    {docs:['ciliumkp']})
+], [
+  {id:'policy', at:1, type:'drop', label:'A network policy denies the client\'s identity', short:'POLICY DENY', title:'The connection is refused by policy, not by routing', body:'Everything above works, but the policy engine finds no rule allowing this client identity to reach the backend, so the packet is dropped at the node. In an eBPF datapath, use the policy trace or drop-monitor tool to see the verdict and the rule that caused it; tcpdump alone shows only silence.', user:'Connections time out; hubble observe shows verdict DROPPED, policy denied', d:['ciliumkp']},
+  {id:'stale', at:2, type:'drop', label:'The backend pod is gone but still in the map', short:'STALE BACKEND', title:'Some connections go to a pod that no longer exists', body:'Existing sockets keep the backend they were given. If a pod is deleted and the connection is long-lived, the client keeps sending to a dead address until it times out. Use readiness gates, graceful shutdown with a preStop delay, and client-side retries.', user:'A fraction of requests time out after a rolling update', d:['k8sdns']}
+], Object.assign({}, TCPD(0x4a7c4000, 0x2b911000), {banner:'Teaching model of an eBPF Service datapath; products differ in detail.'})),
+
+inc_aws21: J(INC, 'Dec 2021 · A scaling job congests the internal network', 'Internal network congestion · retries · blind monitoring', 'Customer → API endpoint → internal-network link → internal services', ['pm_aws21'], [
+  N('Customer', 'PC', 'host', 'Internet', 'ORIGIN · API CALL', 0, '192.0.2.77', 'A customer calls a cloud API to launch or describe instances. Instances already running were unaffected in this event; the calls that manage them were not.',
+    {set:I13(9, '192.0.2.77', '203.0.113.100', 50911, 443), docs:['pm_aws21']}),
+  N('Regional API endpoint', 'API', 'server', 'Main network', 'REQUEST ACCEPTED', 4, '203.0.113.100', 'The public front door sits in the main network. To do its work it must call services that live in a separate internal network, through a small number of connecting devices.',
+    {docs:['pm_aws21']}),
+  N('Internal-network link', 'LNK', 'router', 'Between networks', 'CONGESTED', 8, 'network devices', 'An automated activity to scale one internal service triggered an unexpected surge of activity from a large number of internal clients. The devices connecting the two networks became congested, delaying communication, and retries made it worse.',
+    {router:true, docs:['pm_aws21']}),
+  N('Internal services', 'SVC', 'server', 'Internal network', 'DELAYED', 30, 'internal', 'Monitoring and control services also lived behind the congested link, which slowed the team\'s own view of the problem. Access to these services was restored step by step as the congestion was cleared and clients recovered.',
+    {docs:['pm_aws21']})
+], [
+  {id:'congest', at:2, type:'drop', label:'Congested link between the internal and main network', short:'CONGESTION', title:'API calls time out while running workloads continue', body:'The congested devices delayed or dropped calls between the networks. Retrying clients added load, so the congestion persisted. Control-plane calls (launch, describe, change DNS entries) failed with increased errors and latency, while existing instances and answers to DNS queries kept working.', user:'DescribeInstances and RunInstances time out; running instances still serve traffic; console login fails', d:['pm_aws21']},
+  {id:'blind', at:3, type:'drop', label:'Monitoring is behind the same link: operators are half blind', short:'NO VISIBILITY', title:'The tools needed to diagnose it share the failing path', body:'Impaired monitoring and a degraded status dashboard delayed understanding and customer communication. The general lesson is to keep the observability and recovery path independent of the network it observes.', user:'Status page lags behind reality; internal dashboards partially empty', d:['pm_aws21']}
+], {banner:'Simplified reconstruction of AWS\'s own summary. Addresses are documentation ranges; mechanisms are shortened.'}),
+
+inc_cf19: J(INC, 'Jul 2019 · One firewall rule uses all the CPU', 'Regex backtracking · global deploy · 502s', 'User → edge server (WAF) → origin', ['pm_cf19'], [
+  N('User', 'PC', 'host', 'Internet', 'ORIGIN', 0, '192.0.2.88', 'A visitor requests a website that uses the CDN. The request goes to the nearest edge location.',
+    {set:I13(10, '192.0.2.88', '203.0.113.110', 50922, 443), docs:['pm_cf19']}),
+  N('Edge server', 'WAF', 'server', 'Edge location', 'WAF RULES · CPU 100 %', 3, '203.0.113.110', 'Every request passes through the web application firewall rules. A new managed rule contained a regular expression that backtracked enormously on some inputs, exhausting every CPU core that handles web traffic, in every location at once.',
+    {docs:['pm_cf19']}),
+  N('Origin server', 'ORG', 'server', 'Customer', 'NEVER REACHED', 40, '198.51.100.110', 'The customer\'s origin was healthy the whole time. Requests never reached it, because the edge had no CPU left to forward them.',
+    {docs:['pm_cf19']})
+], [
+  {id:'regex', at:1, type:'drop', label:'A new WAF rule deployed globally at once exhausts the CPU', short:'502', title:'Visitors see 502 errors on every site behind the network', body:'The rule was deployed worldwide in one step, in a way that skipped the usual gradual rollout, and a protection against runaway regular expressions was missing. CPU hit 100% on the machines handling web traffic, and traffic dropped sharply until the rule was disabled with a global kill switch about half an hour later.', user:'Every site behind the CDN returns 502 Bad Gateway; origin logs show no requests', d:['pm_cf19']}
+], {banner:'Simplified reconstruction of the published postmortem. Addresses are documentation ranges.'}),
+
+inc_gcp19: J(INC, 'Jun 2019 · A config change reaches too many regions', 'Mis-scoped change · capacity halved · slow repair', 'User → front end → backbone → backend', ['pm_gcp19'], [
+  N('User', 'PC', 'host', 'Internet', 'ORIGIN', 0, '192.0.2.99', 'A user opens a Google service or one hosted on Google Cloud in the eastern US. The path crosses the provider\'s own backbone.',
+    {set:I13(11, '192.0.2.99', '203.0.113.120', 50933, 443), docs:['pm_gcp19']}),
+  N('Front end', 'FE', 'server', 'Edge', 'ACCEPT', 3, '203.0.113.120', 'The front end terminates the request, then forwards it across the backbone to wherever the service runs. Large, less latency-sensitive traffic is dropped first when links are congested, which protects small interactive requests.',
+    {docs:['pm_gcp19']}),
+  N('Backbone regions', 'BB', 'router', 'Backbone', 'CAPACITY HALVED', 12, 'backbone', 'A configuration change meant for a small number of servers in one region was applied to many servers across several neighbouring regions. They stopped using more than half of the available network capacity, so the remaining links congested.',
+    {router:true, docs:['pm_gcp19']}),
+  N('Backend', 'SRV', 'server', 'Data centre', 'DELAYED', 35, '203.0.113.121', 'Services recovered as the network control plane was restarted and its configuration rebuilt and redistributed.',
+    {docs:['pm_gcp19']})
+], [
+  {id:'scope', at:2, type:'drop', label:'The change applies to the wrong, larger set of servers', short:'PACKET LOSS', title:'Elevated packet loss across several US regions for hours', body:'Capacity fell below demand, so congestion and loss followed. The same congestion slowed the engineers\' own tools, which lengthened the repair, as the provider\'s report describes. Takeaways: scope changes tightly, roll out in stages, and keep the repair path off the congested network.', user:'Intermittent timeouts and slow loads to services hosted in the affected regions', d:['pm_gcp19']}
+], {banner:'Simplified reconstruction of the provider\'s incident report. Addresses are documentation ranges.'})
+});
+Object.assign(FMETA, {
+  'primer/gw':{sym:['scope'], cmd:['ip route', 'ping 192.168.1.1', 'ip route add default via 192.168.1.1']},
+  'primer/ttl0':{sym:['timeout', 'trace'], cmd:['traceroute 93.184.216.34', 'ping -t 3 93.184.216.34', 'ip route get 93.184.216.34']},
+  'tcp_rto/rto':{sym:['timeout'], cmd:['ss -ti dst 203.0.113.60', 'tcpdump -ni eth0 host 203.0.113.60', 'nstat -az TcpExtTCPTimeouts']},
+  'tcp_rto/dupack':{sym:['timeout'], cmd:['ss -ti dst 203.0.113.60', 'nstat -az TcpExtTCPFastRetrans', 'tcpdump -ni eth0 "tcp[tcpflags] & tcp-ack != 0"']},
+  'tcp_zwin/zwin':{sym:['timeout'], cmd:['ss -tmn state established', 'tcpdump -ni eth0 "tcp[14:2] = 0"', 'cat /proc/net/sockstat']},
+  'tcp_zwin/wscale':{sym:['big'], cmd:['tcpdump -nni eth0 "tcp[tcpflags] & tcp-syn != 0" -v', 'iperf3 -c 10.9.0.20 -t 10', 'sysctl net.ipv4.tcp_window_scaling']},
+  'tcp_close/timewait':{sym:['refused'], cmd:['ss -s', 'sysctl net.ipv4.ip_local_port_range', 'ss -tan state time-wait | wc -l']},
+  'tcp_close/idle':{sym:['refused', 'timeout'], cmd:['sysctl net.ipv4.tcp_keepalive_time', 'conntrack -L | grep 10.3.0.15', 'tcpdump -ni eth0 "tcp[tcpflags] & tcp-rst != 0"']},
+  'tls13/ossify':{sym:['timeout'], cmd:['openssl s_client -connect shop.example.com:443 -tls1_3', 'curl -v --tlsv1.3 https://shop.example.com', 'tcpdump -ni eth0 port 443']},
+  'tls13/certexp':{sym:['http'], cmd:['openssl s_client -connect shop.example.com:443 -servername shop.example.com </dev/null | openssl x509 -noout -dates', 'curl -v https://shop.example.com']},
+  'quicloss/gap':{sym:['timeout'], cmd:['qlog viewer (qvis)', 'curl --http3 -v https://example.com', 'tcpdump -ni eth0 udp port 443']},
+  'quicloss/pto':{sym:['timeout'], cmd:['qlog viewer (qvis)', 'ping -c 20 203.0.113.90', 'tcpdump -ni eth0 udp port 443']},
+  'k8s_ndots/ndots':{sym:['dns'], cmd:['kubectl exec POD -- cat /etc/resolv.conf', 'kubectl exec POD -- time getent hosts api.example.com', 'kubectl logs -n kube-system -l k8s-app=kube-dns']},
+  'k8s_ndots/race':{sym:['dns', 'timeout'], cmd:['conntrack -S | grep insert_failed', 'kubectl exec POD -- sh -c "time nslookup api.example.com"', 'tcpdump -ni any port 53']},
+  'k8s_ebpf/policy':{sym:['timeout', 'scope'], cmd:['hubble observe --verdict DROPPED', 'cilium monitor --type drop', 'kubectl get networkpolicy -A']},
+  'k8s_ebpf/stale':{sym:['timeout'], cmd:['kubectl get endpointslices', 'kubectl rollout status deploy/web', 'cilium service list']},
+  'inc_aws21/congest':{sym:['timeout'], cmd:['aws ec2 describe-instances --region us-east-1', 'curl -w "%{time_total}\\n" -o /dev/null -s https://ec2.us-east-1.amazonaws.com', 'mtr -rw ec2.us-east-1.amazonaws.com']},
+  'inc_aws21/blind':{sym:['timeout'], cmd:['curl -s https://status.aws.amazon.com', 'aws health describe-events --region us-east-1']},
+  'inc_cf19/regex':{sym:['http'], cmd:['curl -I https://example.com', 'curl -I --resolve example.com:443:ORIGIN_IP https://example.com', 'dig example.com']},
+  'inc_gcp19/scope':{sym:['timeout'], cmd:['mtr -rw 203.0.113.120', 'ping -c 50 203.0.113.120', 'curl -w "%{time_connect} %{time_total}\\n" -o /dev/null -s https://example.com']}
+});
+Object.assign(STORY, {
+  primer:[['You write a message','It is only data. The computer wraps it in three envelopes: TCP, IP and Ethernet.'],['The home router','It opens the outer envelope, reads the IP address and puts the packet in a fresh Ethernet envelope. It swaps your private address for the public one and lowers the TTL by one.'],['Routers in the middle','They read only the IP address and the TTL, and add a new Ethernet envelope for the next hop.'],['The server','It unwraps every envelope in turn and hands your message to the web program.']],
+  tcp_rto:[['A segment is sent','And a timer starts.'],['The router queue is full','A packet is discarded.'],['The ACK stalls','Duplicate ACKs or the timer: the resend comes.']],
+  tcp_zwin:[['Bulk data starts','Limited by the receiver\'s window.'],['A firewall on the way','May strip the window-scale option.'],['The receiver\'s buffer','If it is full, the window is zero.']],
+  tcp_close:[['The client closes','And waits in TIME_WAIT.'],['The firewall table','Remembers the connection, until it forgets.'],['The server finishes','Both FINs acknowledged.']],
+  tls13:[['ClientHello','With a key share, so no extra round trip.'],['A middlebox','Must not drop what it does not understand.'],['The server flight','Everything after ServerHello is encrypted.']],
+  quicloss:[['Packet 12 goes out','Numbers are never reused.'],['The radio link','Loses it.'],['ACK ranges','Show the gap; the data returns in packet 21.']],
+  k8s_ndots:[['The app resolves a name','Fewer than five dots means search domains first.'],['CoreDNS','Answers NXDOMAIN for each guess.'],['The real answer','Arrives after several round trips.']],
+  k8s_ebpf:[['connect() to the Service','Translated at the socket.'],['The node datapath','No per-packet rewrite; policy checked here.'],['The backend pod','Sees the real client address.']],
+  inc_aws21:[['A customer API call','Running instances are fine.'],['The API endpoint','Needs the internal network.'],['The link between networks','Congested by a surge from internal clients.'],['Internal services','Monitoring was behind the same link.']],
+  inc_cf19:[['A normal request','To the nearest edge.'],['The WAF','One new rule uses every CPU.'],['The origin','Healthy, but never reached.']],
+  inc_gcp19:[['A normal request','Eastern US.'],['The front end','Drops large traffic first under congestion.'],['The backbone','Half its capacity unused after a mis-scoped change.'],['The backend','Recovers as the control plane is rebuilt.']]
 });
 
 "use strict";
@@ -5469,6 +5727,31 @@ function labPcaptour(){
 Object.assign(LABX, {cc:labCc, ecmp:labEcmp, bgpsel:labBgpsel, ospfareas:labOspfAreas, macmob:labMacmob, ddos:labDdos, scan:labScan, dnsatk:labDnsatk, ice:labIce, ntp:labNtp, slow:labSlow, pcaptour:labPcaptour});
 
 "use strict";
+/* ============ v11: CIDR lab upgrade: animated bit boundary, "is it inside?" test, subnet map ============ */
+const CIDRX = {chk:'10.20.31.5'};
+function cidrInside(c, ipStr){
+  const a = ip2n(ipStr); if (a === null) return null; const mask = c.prefix === 0 ? 0 : (0xffffffff << (32 - c.prefix)) >>> 0;
+  const inside = ((a & mask) >>> 0) === c.netN; const x = (a ^ c.ip) >>> 0; let first = -1; for (let i = 0; i < 32; i++) if ((x >>> (31 - i)) & 1){ first = i; break; }
+  return {inside, first: inside ? -1 : first, bits: (a >>> 0).toString(2).padStart(32, '0'), mism: first >= 0 && first < c.prefix ? first : -1};
+}
+function cidrExtras(){
+  const c = cidrInfo(CIDRS.v), box = $('#cdX'); if (!c || !box) { if (box) box.innerHTML = ''; return; }
+  const bitsEl = $('#cdBits'); if (bitsEl){ const k = bitsEl.querySelectorAll('i'); k.forEach((e, i) => e.classList.toggle('edge', i === c.prefix - 1 || i === c.prefix)); bitsEl.setAttribute('role', 'img'); bitsEl.setAttribute('aria-label', 'IP address in binary: ' + c.prefix + ' network bits then ' + (32 - c.prefix) + ' host bits'); }
+  const np = Math.max(c.prefix, Math.min(30, +($('#cdS') && $('#cdS').value || c.prefix))), cells = Math.min(32, Math.pow(2, np - c.prefix)), per = Math.pow(2, np - c.prefix), step = Math.pow(2, 32 - np), idx = Math.min(per - 1, Math.floor((c.ip - c.netN) / step));
+  const r = cidrInside(c, CIDRX.chk), show = Math.min(per, 32);
+  let map = ''; for (let i = 0; i < show; i++){ const real = per <= 32 ? i : Math.floor(i * per / show); map += `<i class="${real === idx || (per > 32 && idx >= Math.floor(i * per / show) && idx < Math.floor((i + 1) * per / show)) ? 'me' : ''}" title="${esc(n2ip(c.netN + real * step) + '/' + np)}"></i>`; }
+  box.innerHTML = `<p class="cdh"><b>Is an address inside ${esc(c.net)}/${c.prefix}?</b></p><label>Address <input id="cdChk" value="${esc(CIDRX.chk)}" size="16" spellcheck="false" aria-describedby="cdChkR"></label>
+    <div class="cdchk" id="cdChkR" role="status">${r ? `<b class="${r.inside ? 'ok' : 'bad'}">${esc(CIDRX.chk)} is ${r.inside ? 'INSIDE' : 'OUTSIDE'}</b>${r.inside ? ' · all ' + c.prefix + ' network bits match' : r.mism >= 0 ? ' · it first differs at bit ' + (r.mism + 1) + ', inside the network part' : ''}<div class="strip bits cdb2">${[...r.bits].map((b, i) => `<i class="${i < c.prefix ? 'ack' : 'fly'}${i === r.mism ? ' miss' : ''}${i % 8 === 7 ? ' oct' : ''}">${b}</i>`).join('')}</div>` : '<b class="bad">Not a valid IPv4 address.</b>'}</div>
+    <p class="cdh"><b>The block cut into /${np} subnets</b> <small>${per.toLocaleString()} of them${per > 32 ? ', 32 shown' : ''}; yours is highlighted</small></p><div class="cdmap" aria-hidden="true">${map}</div>`;
+  const inp = $('#cdChk'); if (inp) inp.addEventListener('input', () => { CIDRX.chk = inp.value; const p = inp.selectionStart; cidrExtras(); const n = $('#cdChk'); if (n){ n.focus(); try{ n.setSelectionRange(p, p); }catch(_){} } });
+}
+(function(){
+  const _lc = labCidr; labCidr = function(){ _lc.apply(this, arguments); const b = $('#labbody'); if (b && !$('#cdX')){ const d = document.createElement('div'); d.id = 'cdX'; d.className = 'cdx'; b.appendChild(d); } cidrExtras(); b.querySelectorAll('.mactbl').forEach(e => { e.tabIndex = 0; e.setAttribute('role', 'region'); e.setAttribute('aria-label', 'Subnet table'); }); };
+  const _cd = cidrDraw; cidrDraw = function(c){ _cd.apply(this, arguments); try{ cidrExtras(); }catch(e){ if (window.console) console.error(e); } };
+  LABX.cidr = labCidr;
+})();
+
+"use strict";
 /* ================= custom.js (v7): build your own path + import real data ================= */
 const CKINDS = {
   host:{n:'Host', code:'PC', type:'host', d:'A client or machine.'},
@@ -6140,7 +6423,7 @@ function bindPwa(){
 
 "use strict";
 /* ================= ui2.js (v9): home, command palette, header popovers, lab grid, footer, shortcuts ================= */
-const HBH_VERSION = '10.0';
+const HBH_VERSION = '11.0';
 const lsGet = (k, d) => { try{ const v = localStorage.getItem(k); return v === null ? d : v; }catch(_){ return d; } };
 const lsSet = (k, v) => { try{ localStorage.setItem(k, v); }catch(_){} };
 const railOrder = () => { const gs = [...new Set(Object.values(SC).map(s => s.group))]; return gs.flatMap(g => Object.keys(SC).filter(k => SC[k].group === g)); };
@@ -6208,14 +6491,14 @@ function cmdClose(){ const d = $('#cmdk'); if (d) d.remove(); CMD.open = false; 
 function cmdRun(n){ const it = CMD.items[n]; if (!it) return; cmdClose(); lsSet('hbh-home', '1'); try{ it.fn(); }catch(e){ toast('Could not open that: ' + e.message); } }
 
 /* ---------- shortcuts sheet and colour-blind mode ---------- */
-const SHORTCUTS = [['Ctrl/Cmd K', 'Search everything'], ['?', 'This sheet'], ['← →', 'Previous / next step'], ['Home End', 'First / last step'], ['Space', 'Play or pause'], ['D', 'Simple / detailed headers'], ['S', 'Story mode'], ['E', 'Explode the header stack'], ['X', 'Raw bytes (X-ray)'], ['A', 'Ambient demo'], ['T', 'Traffic'], ['Esc', 'Close a dialog']];
+const SHORTCUTS = [['Ctrl/Cmd K', 'Search everything'], ['?', 'This sheet'], ['← →', 'Previous / next step'], ['Home End', 'First / last step'], ['Space', 'Play or pause'], ['D', 'Story, Engineer or Expert depth'], ['S', 'Story mode'], ['E', 'Explode the header stack'], ['X', 'Raw bytes (X-ray)'], ['A', 'Ambient demo'], ['T', 'Traffic'], ['Esc', 'Close a dialog']];
 function shortOpen(){ if ($('#shortk')) return; const d = document.createElement('div'); d.id = 'shortk'; d.className = 'cmdk'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Keyboard shortcuts'); d.innerHTML = `<div class="cmdbox shortbox"><h3>Keyboard shortcuts</h3><dl>${SHORTCUTS.map(([k, t]) => `<dt><kbd>${esc(k)}</kbd></dt><dd>${esc(t)}</dd>`).join('')}</dl><button class="btn pri" id="shortX">Close</button></div>`; document.body.appendChild(d); $('#shortX').focus(); $('#shortX').addEventListener('click', shortClose); d.addEventListener('mousedown', e => { if (e.target === d) shortClose(); }); }
 function shortClose(){ const d = $('#shortk'); if (d) d.remove(); }
 function cbApply(on){ document.body.classList.toggle('cb', !!on); const b = $('#bCb'); if (b){ b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.classList.toggle('on', !!on); } }
 function cbToggle(){ const on = !document.body.classList.contains('cb'); lsSet('hbh-cb', on ? '1' : '0'); cbApply(on); toast(on ? 'Colour-blind safe mode on: patterns and icons now back up the colours.' : 'Colour-blind safe mode off.'); }
 
 /* ---------- header popovers ---------- */
-const TOOLPAGES = [['ch', 'Challenge mode', 'Find the broken hop, score points'], ['build', 'Build your own path', 'Drag devices, run a packet, share by link'], ['import', 'Import real data', 'traceroute, mtr, tcpdump or firewall config'], ['live', 'Live network', 'Pull the cable, many flows, time-scrub'], ['labs', 'Protocol labs', 'TCP, MAC, BGP, LB, DNS, TLS, OSPF, CIDR, QoS'], ['why', 'Why is it failing?', 'Symptom to fault, with commands'], ['pcap', 'PCAP viewer', 'Open a capture, decode locally'], ['trace', 'Traceroute decoder', 'Paste output, get annotated hops']];
+const TOOLPAGES = [['ch', 'Challenge mode', 'Find the broken hop, score points'], ['build', 'Build your own path', 'Drag devices, run a packet, share by link'], ['import', 'Import real data', 'traceroute, mtr, tcpdump or firewall config'], ['live', 'Live network', 'Pull the cable, many flows, time-scrub'], ['labs', 'Protocol labs', 'TCP, MAC, BGP, LB, DNS, TLS, OSPF, CIDR, QoS'], ['dbg', 'Debug sessions', 'Read a real capture, find the fault'], ['why', 'Why is it failing?', 'Symptom to fault, with commands'], ['pcap', 'PCAP viewer', 'Open a capture, decode locally'], ['trace', 'Traceroute decoder', 'Paste output, get annotated hops']];
 function paintTools(){
   const w = document.querySelector('.hpop.pages'); if (!w) return; let on = false;
   w.querySelectorAll('.tpg').forEach(b => { const a = b.dataset.page === app.page; b.classList.toggle('act', a); if (a){ b.setAttribute('aria-current', 'page'); on = true; } else b.removeAttribute('aria-current'); });
@@ -6271,7 +6554,7 @@ function labGridPaint(){ const g = $('#labgrid'); if (!g) return; const r = labG
 function drawFooter(){
   const f = document.querySelector('footer.foot'); if (!f) return;
   const sw = ('serviceWorker' in navigator && navigator.serviceWorker.controller) ? 'Works offline: cached on this device' : (location.protocol === 'file:' ? 'Works offline: this is a single file' : 'Works offline once cached');
-  f.innerHTML = `<div class="fmeta"><b>Hop by Hop ${HBH_VERSION}</b><span>${sw}</span><span>Nothing is uploaded</span><span>No cookies or analytics</span><span>EknathaLabs</span></div><div class="fnote">Only your theme, language, progress and settings are saved on this device. Journeys and labs are simplified teaching models: real devices, vendors and networks vary. Verify against your own environment, and never test attacks, scans or failures on networks you do not own or have permission to test.</div>`;
+  f.innerHTML = `<div class="fmeta"><b>Hop by Hop ${HBH_VERSION}</b><span>${sw}</span><span>${CNT.on ? 'Your data stays on this device' : 'Nothing is uploaded'}</span><span>${CNT.on ? 'No cookies · anonymous visit count' : 'No cookies or analytics'}</span><span id="visits" ${CNT.total == null ? 'hidden' : ''}>${CNT.total != null ? CNT.total.toLocaleString() + ' visitors (unique per day, approximate)' : ''}</span><span>EknathaLabs</span></div><div class="fnote">Only your theme, language, progress and settings are saved on this device.${CNT.on ? ' The visit count is one anonymous request a day: no cookie, and no IP address is kept, only a one-way hash that is deleted after a day. Turn it off in the View menu.' : ''} Journeys and labs are simplified teaching models: real devices, vendors and networks vary. Verify against your own environment, and never test attacks, scans or failures on networks you do not own or have permission to test.</div>`;
 }
 
 function bindUi2(){
@@ -6383,15 +6666,15 @@ function bindCore(){
 
 /* ---------- 1. learning paths ---------- */
 const PATHS = [
-  {id:'start', title:'Start here: how a packet travels', level:1, mins:25, outcome:'Explain what happens between pressing Enter and seeing a page.', j:['web', 'dns', 'ping', 'dhcp', 'arp', 'vlan', 'cgnatpool']},
-  {id:'fix', title:'Troubleshoot like an SRE', level:2, mins:30, outcome:'Read a symptom, pick the layer, and name the command that proves it.', j:['ping', 'pmtud', 'dnsttl', 'sgnacl', 'netfilter', 'cgnatpool', 'email', 'wifi', 'ipv6nd']},
+  {id:'start', title:'Start here: how a packet travels', level:1, mins:25, outcome:'Explain what happens between pressing Enter and seeing a page.', j:['primer', 'web', 'dns', 'ping', 'dhcp', 'arp', 'vlan', 'cgnatpool']},
+  {id:'fix', title:'Troubleshoot like an SRE', level:2, mins:30, outcome:'Read a symptom, pick the layer, and name the command that proves it.', j:['ping', 'pmtud', 'dnsttl', 'sgnacl', 'netfilter', 'cgnatpool', 'email', 'wifi', 'ipv6nd', 'tcp_rto', 'tcp_zwin', 'tcp_close']},
   {id:'cloud', title:'AWS and hybrid networking', level:2, mins:35, outcome:'Trace traffic through subnets, gateways, peering, PrivateLink and VPN.', j:['aws', 'awspeer', 'awstgw', 'awspl', 'awsalb', 'hybrid', 'xregion', 'dxfail', 'azlb', 'cftun']},
   {id:'multi', title:'Azure and Google Cloud', level:2, mins:35, outcome:'Compare how the other two clouds filter, route and balance traffic.', j:['azpeer', 'aznsg', 'azhub', 'azagw', 'azureudr', 'gcpnat', 'gcplb', 'gcppeer']},
-  {id:'k8s', title:'Kubernetes networking', level:2, mins:30, outcome:'Follow a request from outside the cluster to a pod, and through a mesh.', j:['k8s', 'k8snp', 'k8sing', 'k8spol', 'k8sdp', 'mesh', 'meshmtls']},
+  {id:'k8s', title:'Kubernetes networking', level:2, mins:30, outcome:'Follow a request from outside the cluster to a pod, and through a mesh.', j:['k8s', 'k8snp', 'k8sing', 'k8spol', 'k8sdp', 'mesh', 'meshmtls', 'k8s_ndots', 'k8s_ebpf']},
   {id:'sec', title:'Security you can watch', level:2, mins:35, outcome:'See how attacks and defences change real packets.', j:['sgnacl', 'arp', 'synflood', 'dnsspoof', 'tlsmitm', 'dot1x', 'ztna', 'kerberos', 'ipsec', 'wg', 'gre']},
   {id:'route', title:'Routing and the wide area', level:3, mins:40, outcome:'Reason about BGP, MPLS, EVPN, anycast and what breaks them.', j:['bgpflap', 'bgpleak', 'bgphijack', 'mpls', 'evpn', 'anycast', 'sdwan', 'nat64', 'osfip', 'vrrp', 'multicast', 'gtpu', 'satellite']},
-  {id:'apps', title:'Modern application protocols', level:2, mins:35, outcome:'Know what QUIC, HTTP/2, gRPC, MQTT, CoAP and SIP do differently.', j:['quic', 'quicmig', 'h2hol', 'ws', 'grpc', 'mqtt', 'coap', 'sip', 'cdn', 'api', 'dohj', 'cdncache']},
-  {id:'inc', title:'Real incidents, hop by hop', level:2, mins:45, outcome:'Replay ten public postmortems and name the missing safeguard in each.', j:['inc_fb', 'inc_ptcl', 'inc_leak', 'inc_dyn', 'inc_le', 'inc_rogers', 'inc_ms', 'inc_slack', 'inc_cf', 'inc_cl']},
+  {id:'apps', title:'Modern application protocols', level:2, mins:35, outcome:'Know what QUIC, HTTP/2, gRPC, MQTT, CoAP and SIP do differently.', j:['quic', 'quicmig', 'h2hol', 'ws', 'grpc', 'mqtt', 'coap', 'sip', 'cdn', 'api', 'dohj', 'cdncache', 'tls13', 'quicloss']},
+  {id:'inc', title:'Real incidents, hop by hop', level:2, mins:45, outcome:'Replay ten public postmortems and name the missing safeguard in each.', j:['inc_fb', 'inc_ptcl', 'inc_leak', 'inc_dyn', 'inc_le', 'inc_rogers', 'inc_ms', 'inc_slack', 'inc_cf', 'inc_cl', 'inc_aws21', 'inc_cf19', 'inc_gcp19']},
   {id:'iv', title:'Interview warm-up', level:2, mins:30, outcome:'Rehearse the questions that come up most: web request, DNS, NAT, load balancing, BGP.', j:['web', 'dns', 'netfilter', 'k8sdp', 'awsalb', 'bgpleak', 'quic', 'dnssec']}
 ];
 const LVN = ['', 'Beginner', 'Intermediate', 'Advanced'];
@@ -6644,6 +6927,107 @@ function bindLearn(){
 }
 
 "use strict";
+/* ============ v11: scrub timeline, what-changed ribbon, depth dial text ============ */
+const FIELD_NAMES = {ethSrc:'Source MAC', ethDst:'Destination MAC', ipSrc:'Source IP', ipDst:'Destination IP', ttl:'TTL', sport:'Source port', dport:'Destination port', flags:'TCP flags', outer:'Tunnel header', ipCk:'IP checksum', tcpCk:'TCP checksum', udpCk:'UDP checksum'};
+const CK_KEYS = ['ipCk', 'tcpCk', 'udpCk'];
+/* pure: what changed between two header value maps. Returns {main:[{k,name,from,to}], ck:[...]} */
+function diffFields(a, b){
+  const main = [], ck = []; if (!a || !b) return {main, ck};
+  Object.keys(Object.assign({}, a, b)).forEach(k => {
+    const x = a[k], y = b[k]; if (String(x) === String(y)) return;
+    const row = {k, name: FIELD_NAMES[k] || k, from: x === undefined ? 'absent' : String(x), to: y === undefined ? 'removed' : String(y)};
+    (CK_KEYS.includes(k) ? ck : main).push(row);
+  });
+  return {main, ck};
+}
+function depthNarr(s){
+  const o = view(s), nd = o.g.S.nodes[o.info.j];
+  if ((app.depth | 0) === 0 && typeof STORY !== 'undefined' && STORY[app.j] && STORY[app.j][o.info.j]){ const st = (typeof storyText === 'function' ? storyText(app.j, o.info.j) : null) || STORY[app.j][o.info.j]; return st[0] + '. ' + st[1]; }
+  return narration(s);
+}
+function diffHtml(s){
+  if (s <= 0) return '<span class="dfl">Start</span><span class="dfn">The packet leaves with these headers. Step forward and watch which ones change.</span>';
+  let a, b; try{ a = view(s - 1).pk.v; b = view(s).pk.v; }catch(_){ return ''; }
+  const d = diffFields(a, b), depth = app.depth | 0, chips = d.main.map(r => `<span class="df ${r.k === 'ttl' ? 'ttl' : ''}"><b>${esc(r.name)}</b><i>${esc(r.from)}</i><em aria-hidden="true">→</em><i class="to">${esc(r.to)}</i></span>`);
+  if (depth === 2) d.ck.forEach(r => chips.push(`<span class="df ck"><b>${esc(r.name)}</b><i>${esc(r.from)}</i><em aria-hidden="true">→</em><i class="to">${esc(r.to)}</i></span>`));
+  const core = d.main.filter(r => !/^eth/.test(r.k)), onlyTtl = core.length === 1 && core[0].k === 'ttl' && !d.main.some(r => r.k === 'outer');
+  const note = !d.main.length ? (d.ck.length ? 'Only checksums were recomputed.' : 'Nothing in the headers changed here.') : onlyTtl ? 'Only the link addresses and the TTL changed: a plain forwarding hop.' : depth === 0 ? '' : d.ck.length && depth < 2 ? 'Checksums were recomputed too.' : '';
+  return `<span class="dfl">What changed</span>${chips.join('')}${note ? `<span class="dfn">${esc(note)}</span>` : ''}`;
+}
+function ensureScrub(){
+  if ($('#diff')) return; const w = document.querySelector('.scrubw'); if (!w || !w.parentNode) return;
+  const d = document.createElement('div'); d.id = 'diff'; d.className = 'diff'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Header fields that changed at this hop'); w.parentNode.insertBefore(d, w.nextSibling);
+}
+function renderScrub(){
+  ensureScrub(); const d = $('#diff'); if (!d) return; const jr = app.page === 'journey'; d.hidden = !jr; if (!jr) return;
+  d.innerHTML = diffHtml(app.s);
+  const m = $('#marks'); if (m){ const g = geom(); m.querySelectorAll('[data-s]').forEach(b => { if (!b.title){ try{ b.title = 'Step ' + (+b.dataset.s + 1) + ': ' + g.S.nodes[view(+b.dataset.s).info.j].name; }catch(_){} } }); }
+  const sc = $('#scrub'); if (sc){ try{ sc.setAttribute('aria-valuetext', 'Step ' + (app.s + 1) + ' of ' + geom().count + ': ' + geom().S.nodes[view(app.s).info.j].name); }catch(_){} }
+}
+const _raS = renderAll; renderAll = function(a){ const r = _raS.apply(this, arguments); try{ renderScrub(); }catch(e){ if (window.console) console.error(e); } return r; };
+(function(){ const _rp = renderPanels; renderPanels = function(){ const r = _rp.apply(this, arguments); try{ renderScrub(); }catch(e){ if (window.console) console.error(e); } return r; }; })();
+(function(){ const _dn = drawNarration; drawNarration = function(){ const r = _dn.apply(this, arguments); try{ renderScrub(); }catch(e){ if (window.console) console.error(e); } return r; }; })();
+
+"use strict";
+/* ============ v11: "Most people think..." misconception cards, animated wrong vs right ============ */
+const MISC = [
+  {id:'ttl', j:'ping', topic:'TTL', think:'TTL is a timer: the packet dies after 64 seconds.', truth:'TTL is a hop counter. Every router subtracts 1, so 64 means "at most 64 routers". Time does not matter.', kind:'count',
+    w:{st:['R1','R2','R3','R4'], vals:['64 s','63 s','62 s','61 s'], still:true, sub:'A clock ticking, however far the packet got'}, r:{st:['R1','R2','R3','R4'], vals:['64','63','62','61'], hi:[1,2,3], sub:'One less at every router'}},
+  {id:'nat', j:'web', topic:'NAT', think:'The website sees my laptop\'s address, 192.168.1.10.', truth:'The router swaps in its own public address on the way out. Websites never see your private address.', kind:'swap',
+    w:{st:['Laptop','Router','Internet','Server'], vals:['192.168.1.10','192.168.1.10','192.168.1.10','192.168.1.10'], sub:'Same source address all the way'}, r:{st:['Laptop','Router','Internet','Server'], vals:['192.168.1.10','203.0.113.5','203.0.113.5','203.0.113.5'], hi:[1], sub:'The router rewrites it'}},
+  {id:'arp', j:'arp', topic:'Broadcast', think:'An ARP broadcast reaches every computer on the internet.', truth:'A broadcast stays inside its own network. The first router does not forward it.', kind:'stop',
+    w:{st:['PC','Switch','Router','Far host'], vals:['who-has?','who-has?','who-has?','who-has?'], sub:'Crosses every device'}, r:{st:['PC','Switch','Router','Far host'], vals:['who-has?','who-has?','stops','never sees it'], stopAt:2, sub:'Stops at the router'}},
+  {id:'pmtud', j:'pmtud', topic:'Big packets', think:'A packet that is too big is simply cut into pieces.', truth:'With the Don\'t Fragment bit set (almost always), the router drops it and sends back an ICMP "too big". If that message is blocked, the connection hangs.', kind:'loss',
+    w:{st:['Host','R1','R2','Server'], vals:['1500','1500','1500','1500'], sub:'Arrives in pieces, nobody notices'}, r:{st:['Host','R1','R2','Server'], vals:['1500 B','1500 B','MTU 1400','resend 1360'], lossAt:2, retry:true, sub:'Dropped, then resent smaller after ICMP'}},
+  {id:'dnsttl', j:'dnsttl', topic:'DNS changes', think:'When I change a DNS record the whole world sees it at once.', truth:'Resolvers keep the old answer until its TTL runs out. Lower the TTL before a change, not after.', kind:'stop',
+    w:{st:['Browser','Resolver','Auth server'], vals:['new IP','new IP','new IP'], sub:'Everyone asks the source'}, r:{st:['Browser','Resolver','Auth server'], vals:['old IP','old IP (TTL 300 s)','new IP'], stopAt:1, sub:'The cache answers; the source is never asked'}},
+  {id:'tcp', j:'tcp_rto', topic:'TCP', think:'TCP never loses data.', truth:'The network loses packets all the time. TCP notices the missing acknowledgement and sends the data again.', kind:'loss',
+    w:{st:['Client','R1','R2','Server'], vals:['seg 7','seg 7','seg 7','ack 8'], sub:'Every packet arrives'}, r:{st:['Client','R1','R2','Server'], vals:['seg 7','seg 7','lost','ack 8'], lossAt:2, retry:true, sub:'Lost, timer fires, sent again'}},
+  {id:'padlock', j:'tlsmitm', topic:'The padlock', think:'The padlock means the website is safe and honest.', truth:'It means your connection is encrypted to whoever holds a valid certificate for that name. It says nothing about whether the site is trustworthy.', kind:'plain'},
+  {id:'anycast', j:'anycast', topic:'One address', think:'One IP address means one server in one place.', truth:'With anycast the same address is announced from many sites, and routing sends you to the nearest one.', kind:'plain'},
+  {id:'bgp', j:'bgpleak', topic:'BGP', think:'BGP always picks the fastest path.', truth:'BGP picks by policy and AS-path length, not speed or load. A short but slow or wrong path can win, which is how leaks and hijacks spread.', kind:'plain'},
+  {id:'clusterip', j:'k8sdp', topic:'ClusterIP', think:'A Kubernetes Service IP is a real interface that a machine owns.', truth:'It is a virtual address. kube-proxy rules (or eBPF) rewrite it to a pod address, so nothing answers on it and ping often fails.', kind:'swap',
+    w:{st:['Client pod','Node','Service','Backend'], vals:['10.96.0.10','10.96.0.10','10.96.0.10','10.96.0.10'], sub:'A machine owns the address'}, r:{st:['Client pod','Node','Service','Backend'], vals:['10.96.0.10','10.244.1.7','10.244.1.7','10.244.1.7'], hi:[1], sub:'Rewritten on the node'}},
+  {id:'sg', j:'sgnacl', topic:'Security groups vs NACLs', think:'A security group and a network ACL do the same job.', truth:'Security groups are stateful (replies are allowed automatically). NACLs are stateless, so you must allow the return traffic yourself.', kind:'plain'},
+  {id:'udp', j:'dns', topic:'UDP', think:'UDP is the careless protocol, so nothing serious uses it.', truth:'DNS, QUIC (so HTTP/3), WireGuard and most video use UDP. It leaves reliability to the application, which can do it better for its own needs.', kind:'plain'},
+];
+const MA = {W: 360, H: 118, X: [44, 132, 220, 308]};
+function maPanel(kind, side, e){
+  const c = e[side === 'w' ? 'w' : 'r'] || {}, st = c.st || [], n = st.length, xs = n === 3 ? [50, 180, 310] : MA.X, bad = side === 'w', col = bad ? 'var(--dim)' : 'var(--ok)';
+  const sx = i => xs[i], last = n - 1, stop = c.stopAt !== undefined ? c.stopAt : last;
+  let s = `<svg class="ma ${bad ? 'bad' : 'good'}" viewBox="0 0 ${MA.W} ${MA.H}" role="img" aria-label="${esc((bad ? 'Common belief: ' : 'What happens: ') + (c.sub || ''))}">`;
+  s += `<line x1="${xs[0]}" y1="58" x2="${xs[last]}" y2="58" class="maln"/>`;
+  st.forEach((nm, i) => {
+    const dim = c.stopAt !== undefined && i > c.stopAt, hi = (c.hi || []).includes(i), lost = c.lossAt === i;
+    s += `<g class="mast ${dim ? 'dim' : ''} ${hi ? 'hi' : ''} ${lost ? 'lost' : ''}"><rect x="${sx(i) - 20}" y="44" width="40" height="28" rx="6"/><text x="${sx(i)}" y="62" text-anchor="middle" class="man">${esc(nm.length > 7 ? nm.slice(0, 7) : nm)}</text>`;
+    if (c.vals && c.vals[i] !== undefined) s += `<text x="${sx(i)}" y="34" text-anchor="middle" class="mav ${hi ? 'mhi' : ''}" style="animation-delay:${i * 1.1}s">${esc(c.vals[i])}</text>`;
+    if (lost) s += `<text x="${sx(i)}" y="92" text-anchor="middle" class="maxx">✕</text>`;
+    if (c.stopAt === i) s += `<text x="${sx(i)}" y="92" text-anchor="middle" class="maxx">✋</text>`;
+    s += '</g>';
+  });
+  const endX = c.still ? sx(0) : sx(stop), dur = c.retry ? 9 : 7;
+  s += `<circle r="6" cy="58" class="madot ${c.still ? 'still' : ''} ${c.lossAt !== undefined ? 'lose' : ''}" style="--x0:${sx(0)}px;--x1:${endX}px;--xl:${c.lossAt !== undefined ? sx(c.lossAt) : endX}px;animation-duration:${dur}s" fill="${col}"/>`;
+  if (c.retry) s += `<circle r="6" cy="58" class="madot retry" style="--x0:${sx(0)}px;--x1:${sx(last)}px;animation-duration:${dur}s" fill="${col}"/>`;
+  s += `<text x="${MA.W / 2}" y="${MA.H - 6}" text-anchor="middle" class="mac">${esc(c.sub || '')}</text></svg>`;
+  return s;
+}
+function miscFor(jid){ return MISC.filter(m => m.j === jid); }
+function miscCardHtml(m){
+  const anim = m.kind !== 'plain' && m.w && m.r;
+  return `<article class="mcard"><b class="mh">${esc(m.topic)}</b><div class="mcols"><div class="mcol bad"><span class="mtag">Most people think</span><p>${esc(m.think)}</p>${anim ? maPanel(m.kind, 'w', m) : ''}</div><div class="mcol good"><span class="mtag">What really happens</span><p>${esc(m.truth)}</p>${anim ? maPanel(m.kind, 'r', m) : ''}</div></div></article>`;
+}
+function ensureMisc(){
+  if ($('#lmisc')) return; const q = $('#lquiz'); if (!q || !q.parentNode) return;
+  const d = document.createElement('details'); d.id = 'lmisc'; d.className = 'lquiz lmisc'; d.hidden = true; q.parentNode.insertBefore(d, q.nextSibling);
+}
+function drawMisc(){
+  ensureMisc(); const d = $('#lmisc'); if (!d) return; const l = miscFor(app.j); d.hidden = app.page !== 'journey' || !l.length; if (d.hidden) return;
+  const open = d.open && d.dataset.j === app.j; d.dataset.j = app.j;
+  d.innerHTML = `<summary>Most people think… <span class="lqs">${l.length} common mistake${l.length > 1 ? 's' : ''} about this topic</span></summary><div class="lqb">${l.map(miscCardHtml).join('')}</div>`; d.open = open;
+}
+const _raMisc = renderAll; renderAll = function(a){ const r = _raMisc.apply(this, arguments); try{ drawMisc(); }catch(e){ if (window.console) console.error(e); } return r; };
+
+"use strict";
 /* ================= fx5.js (v10): packet personality, idle breathing, motion budget, quick sound and effects toggles ================= */
 const LITE = {mode:lsGet('hbh-lite', 'auto'), on:false, fps:0};
 function liteDecide(mode, fps, cores, mem){ return mode === '1' || (mode === 'auto' && ((cores || 8) <= 2 || (mem || 8) <= 2 || (fps > 0 && fps < 26))); }
@@ -6668,6 +7052,228 @@ function bindFx5(){
     else if (t.id === 'bSnd'){ app.fx.snd = app.fx.snd ? 0 : 1; saveFx(); fxUI(); sndSync(); if (app.fx.snd) sfx('tick'); }
   });
   document.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.fx === 'snd') setTimeout(sndSync, 0); });
+}
+
+/* Anonymous visitor count. Off until config.json has {"countUrl":"https://count.example.com"}.
+   Sends one tiny request per browser per day, only after the page has been visible for 5 s AND a real touch/key/click happened.
+   No cookie, no IP or user agent stored (see worker/index.mjs). Skipped for Do Not Track, Global Privacy Control, automated browsers and the opt-out switch. */
+const CNT = {url: '', tool: 'hopbyhop', on: false, optout: lsGet('hbh-nocount', '0') === '1', total: null, today: null, visibleMs: 0, touched: false, sent: false};
+function cntSkip(){ return CNT.optout || navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true || navigator.webdriver || location.protocol === 'file:' || !navigator.onLine; }
+function cntDay(){ return new Date().toISOString().slice(0, 10); }
+function cntPaint(){
+  const v = document.getElementById('visits'); if (v){ v.textContent = CNT.total != null ? CNT.total.toLocaleString() + ' visitors (unique per day, approximate)' : ''; v.hidden = CNT.total == null; }
+  const b = document.getElementById('bCnt'); if (b){ b.setAttribute('aria-pressed', String(!CNT.optout)); b.textContent = 'Count my visit: ' + (CNT.optout ? 'off' : 'on'); }
+}
+async function cntStats(){
+  try{ const r = await fetch(CNT.url + '/stats?t=' + CNT.tool, {mode: 'cors', credentials: 'omit'}); if (!r.ok) throw 0; const j = await r.json(); CNT.total = +j.total || 0; CNT.today = +j.today || 0; lsSet('hbh-cnt', JSON.stringify({t: CNT.total, d: cntDay()})); }
+  catch(_){ try{ const c = JSON.parse(lsGet('hbh-cnt', 'null')); if (c) CNT.total = c.t; }catch(__){} }
+  cntPaint();
+}
+async function cntSend(){
+  if (CNT.sent || cntSkip() || lsGet('hbh-counted', '') === cntDay()) return; CNT.sent = true;
+  try{ const r = await fetch(CNT.url + '/hit', {method: 'POST', mode: 'cors', credentials: 'omit', keepalive: true, headers: {'content-type': 'text/plain'}, body: JSON.stringify({t: CNT.tool})}); if (r.ok) lsSet('hbh-counted', cntDay()); }catch(_){ CNT.sent = false; }
+  cntStats();
+}
+function cntArm(){
+  let last = document.hidden ? 0 : Date.now();
+  const tick = () => { if (!document.hidden){ const n = Date.now(); CNT.visibleMs += n - last; last = n; } else last = 0; if (CNT.visibleMs >= 5000 && CNT.touched) cntSend(); };
+  document.addEventListener('visibilitychange', () => { last = document.hidden ? 0 : Date.now(); });
+  ['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, e => { if (e.isTrusted) CNT.touched = true; }, {passive: true, once: false}));
+  setInterval(() => { if (!CNT.sent) tick(); }, 1000);
+}
+async function cntInit(){
+  let cfg = {}; try{ if (location.protocol !== 'file:'){ const r = await fetch('config.json', {cache: 'no-cache'}); if (r.ok) cfg = await r.json(); } }catch(_){}
+  const u = String(cfg.countUrl || '').replace(/\/+$/, ''); if (!/^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(u)) return;
+  CNT.url = u; CNT.tool = /^[a-z0-9-]{2,24}$/.test(cfg.tool || '') ? cfg.tool : 'hopbyhop'; CNT.on = true;
+  const pop = document.getElementById('pop_view');
+  if (pop && !document.getElementById('bCnt')){ const b = document.createElement('button'); b.className = 'btn'; b.id = 'bCnt'; b.setAttribute('aria-pressed', 'true'); pop.appendChild(b); b.addEventListener('click', () => { CNT.optout = !CNT.optout; lsSet('hbh-nocount', CNT.optout ? '1' : '0'); cntPaint(); toast && toast(CNT.optout ? 'Your visits are not counted.' : 'Your visit may be counted (once a day, anonymous).'); }); }
+  if (typeof drawFooter === 'function') drawFooter();
+  cntPaint(); cntStats(); cntArm();
+}
+
+"use strict";
+/* ============ v11: debug sessions. Read the evidence, name the fault, then watch it animated ============ */
+const DBG = [
+  {id:'syn', lvl:1, title:'The connection just hangs', j:'awsalb', f:'sg',
+   ctx:'A user cannot open https://shop.example.com. The page spins forever. You run tcpdump on the client.',
+   cap:'$ sudo tcpdump -ni eth0 host 203.0.113.40 and port 443\n10:02:01.000 IP 10.0.0.5.51044 > 203.0.113.40.443: Flags [S], seq 1001, win 64240\n10:02:02.003 IP 10.0.0.5.51044 > 203.0.113.40.443: Flags [S], seq 1001, win 64240\n10:02:04.011 IP 10.0.0.5.51044 > 203.0.113.40.443: Flags [S], seq 1001, win 64240\n10:02:08.027 IP 10.0.0.5.51044 > 203.0.113.40.443: Flags [S], seq 1001, win 64240\n(no reply of any kind)',
+   opts:['Something on the path silently drops the SYN (firewall or security group)', 'Nothing is listening on port 443', 'The DNS name points to the wrong address', 'The path MTU is too small'], a:0,
+   hint:'Look at the gaps between retries: 1, 2, 4 s. And what did NOT come back?', why:'The SYN is repeated with doubling gaps and nothing at all returns. If nothing were listening you would get an immediate RST. Silence means a device dropped the packet: a firewall rule, a security group or a missing route.'},
+  {id:'refused', lvl:1, title:'Instant "connection refused"', j:'k8sdp', f:'noep',
+   ctx:'A pod calls a Service and fails in a few milliseconds.',
+   cap:'$ curl -sv http://10.96.0.50:80/\n* connect to 10.96.0.50 port 80 failed: Connection refused\n$ sudo tcpdump -ni any host 10.96.0.50\n11:15:00.000100 IP 10.244.1.5.40222 > 10.96.0.50.80: Flags [S], seq 7\n11:15:00.000320 IP 10.96.0.50.80 > 10.244.1.5.40222: Flags [R.], seq 0, ack 8\n$ kubectl get endpoints web\nNAME   ENDPOINTS   AGE\nweb    <none>      3d',
+   opts:['The Service has no ready backends, so the cluster rejects the connection', 'A firewall is dropping SYN packets', 'The TTL is too low', 'DNS returned a stale address'], a:0,
+   hint:'A RST within 0.2 ms came from somewhere very close. Read the last two lines.', why:'A fast RST means something answered "no". The Service exists but its endpoint list is empty (labels do not match, or no pod is ready), so there is no backend to forward to.'},
+  {id:'mtu', lvl:2, title:'Small requests work, big ones hang', j:'pmtud', f:'blackhole',
+   ctx:'A VPN user can log in but file downloads freeze after the first page of data.',
+   cap:'$ ping -c2 -M do -s 1372 files.example.com\n2 packets transmitted, 2 received\n$ ping -c2 -M do -s 1472 files.example.com\n2 packets transmitted, 0 received          # no "need to frag" message either\n$ ss -ti dst files.example.com\nESTAB ... mss:1460 pmtu:1500 ... retrans:0/6 rto:6400',
+   opts:['A smaller MTU on the path and the ICMP "too big" message is blocked', 'The server is overloaded', 'DNS is slow', 'The TLS certificate expired'], a:0,
+   hint:'Which packet size is the first to fail, and does anything come back to explain why?', why:'The handshake and small packets pass, but full-size packets with Don\'t Fragment vanish and no ICMP explains it. A tunnel lowered the MTU, and the router\'s "fragmentation needed" message is filtered, so the sender never learns to shrink. Clamp the MSS or allow ICMP type 3 code 4.'},
+  {id:'dnsfail', lvl:1, title:'Works by IP, fails by name', j:'dns', f:'drop',
+   ctx:'A script fails with "could not resolve host". The same service works when you use its IP.',
+   cap:'$ curl -s https://203.0.113.5/health\nok\n$ curl -s https://api.example.com/health\ncurl: (6) Could not resolve host: api.example.com\n$ dig api.example.com\n;; communications error to 10.0.0.2#53: timed out\n;; no servers could be reached',
+   opts:['The configured DNS resolver is unreachable', 'The API server is down', 'The certificate is wrong', 'A NAT table is full'], a:0,
+   hint:'What does using the IP address prove?', why:'The server and the network path work (the IP request succeeded). Only the name lookup fails, and dig shows the resolver at 10.0.0.2 does not answer. Fix the resolver or point resolv.conf at a working one.'},
+  {id:'stale', lvl:2, title:'The old address keeps coming back', j:'dnsttl', f:'stale',
+   ctx:'You moved a site to a new server 20 minutes ago. Some people still reach the old one.',
+   cap:'$ dig +noall +answer www.example.com @198.51.100.53   # office resolver\nwww.example.com. 247 IN A 192.0.2.10\n$ dig +noall +answer www.example.com @203.0.113.53    # authoritative\nwww.example.com. 3600 IN A 192.0.2.99',
+   opts:['The office resolver cached the old record and it is still within its TTL', 'The authoritative server is misconfigured', 'The new server is down', 'DNSSEC validation failed'], a:0,
+   hint:'Compare the answers and look at the number in the second column.', why:'The authoritative server already returns the new address, while the resolver serves the old one with 247 seconds of TTL left. The cache will refresh by itself. Next time lower the TTL a day before a move.'},
+  {id:'dhcp', lvl:2, title:'A new VLAN never gets an address', j:'dhcp', f:'nohelper',
+   ctx:'A laptop plugged into the new guest VLAN shows 169.254.x.x after a minute.',
+   cap:'$ sudo tcpdump -ni eth0 port 67 or port 68\n09:00:01 IP 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request, Discover\n09:00:03 IP 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request, Discover\n09:00:07 IP 0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request, Discover\n(no Offer. The DHCP server lives in another subnet, 10.0.0.10)',
+   opts:['The VLAN\'s gateway has no DHCP relay (ip helper-address) to the server', 'The lease pool is exhausted on the server', 'The laptop network card is faulty', 'The switch port is shut down'], a:0,
+   hint:'A Discover is a broadcast. How far does a broadcast travel?', why:'Discover is a broadcast and stops at the router. A relay agent on the VLAN gateway must forward it to the server as unicast. Without it the server never hears the request, so no Offer appears.'},
+  {id:'ndots', lvl:3, title:'Pods are slow to call external APIs', j:'k8s_ndots', f:'ndots',
+   ctx:'Calls to api.partner.com take 40 ms longer from pods than from the node.',
+   cap:'$ cat /etc/resolv.conf\nsearch app.svc.cluster.local svc.cluster.local cluster.local\nnameserver 10.96.0.10\noptions ndots:5\n$ tcpdump -ni any port 53 -c 8\nQ api.partner.com.app.svc.cluster.local A?   -> NXDOMAIN\nQ api.partner.com.svc.cluster.local A?       -> NXDOMAIN\nQ api.partner.com.cluster.local A?           -> NXDOMAIN\nQ api.partner.com A?                          -> 198.51.100.7',
+   opts:['ndots:5 makes the resolver try the search domains first, costing extra round trips', 'CoreDNS is crashing', 'The partner\'s DNS is slow', 'A network policy blocks port 53'], a:0,
+   hint:'Count the lookups for one name and read the answers to the first three.', why:'The name has two dots, fewer than five, so the resolver appends each search domain before trying it as-is. Three NXDOMAINs come first. Use a trailing dot (api.partner.com.), lower ndots, or run NodeLocal DNSCache.'},
+  {id:'idle', lvl:3, title:'Resets after exactly 15 minutes idle', j:'tcp_close', f:'idle',
+   ctx:'A service holds database connections in a pool. After quiet periods the first query fails.',
+   cap:'ERROR: connection reset by peer   (always after >900 s without traffic)\n$ ss -tno state established dst 10.50.0.9:5432\n... timer:(keepalive,119min,0)   # tcp_keepalive_time = 7200 s\n$ conntrack -L | grep 5432\n(no entry)                                  # firewall timeout 900 s',
+   opts:['A firewall deleted the idle connection before TCP keepalive ever fired', 'The database crashes every 15 minutes', 'The pool uses too many connections', 'Packet loss on the link'], a:0,
+   hint:'Compare the keepalive timer with the firewall timeout.', why:'Keepalives start after 7200 s but the firewall forgets idle connections after 900 s. The next packet finds no state and is reset. Set the keepalive below the firewall timeout (for example 300 s), or validate pooled connections before use.'},
+  {id:'wscale', lvl:3, title:'A fast link crawls at 5 Mbit/s', j:'tcp_zwin', f:'wscale',
+   ctx:'Two data centres 100 ms apart are joined by a 1 Gbit/s link, yet transfers are slow. Nothing is lost.',
+   cap:'$ iperf3 -c 10.9.0.20\n[ ID] Interval       Transfer     Bitrate\n[  5] 0.00-10.00 sec  6.0 MBytes  5.0 Mbits/sec\n$ ping 10.9.0.20   # rtt avg = 100 ms, loss 0%\n$ tcpdump -nnvi eth0 "tcp[tcpflags] & tcp-syn != 0"\nSYN     ... options [mss 1460,sackOK,TS val 1 ecr 0,nop,nop]            # no wscale\nSYN-ACK ... options [mss 1460,sackOK,TS val 2 ecr 1]',
+   opts:['The window-scale option is missing, capping the window at 64 KB per round trip', 'The link is congested', 'The CPU is too slow', 'TLS is adding overhead'], a:0,
+   hint:'Throughput = window ÷ RTT. What is the largest window without scaling?', why:'65,535 bytes every 100 ms is about 5.2 Mbit/s: exactly what iperf shows. The SYN carries no window-scale option (a firewall stripped it), so the window cannot grow.'}
+];
+const DB = {open:'', picked:{}, hint:{}, seen: {}};
+function dbgSolved(){ try{ return JSON.parse(lsGet('hbh-dbg', '{}')); }catch(_){ return {}; } }
+function dbgSave(id, v){ try{ const o = dbgSolved(); if (!o[id] || v === 1) o[id] = v; lsSet('hbh-dbg', JSON.stringify(o)); }catch(_){} }
+/* options are shuffled per session id, with the answer tracked, so position never gives it away */
+function dbgOrder(s){ const r = chRng(lhash(s.id)); const idx = shuf(r, s.opts.map((_, i) => i)); return idx; }
+function drawDebug(){
+  const el = $('#dbgpane'); if (!el) return; const sol = dbgSolved(), n = Object.keys(sol).length;
+  const s = DBG.find(x => x.id === DB.open);
+  if (!s){
+    el.innerHTML = `<h2>Debug sessions</h2><p class="hint">Real-looking command output, one problem each. Read the evidence, choose the cause, then see it animated. ${n} of ${DBG.length} solved.</p><div class="dbglist">${DBG.map(x => `<button class="dbgcard ${sol[x.id] ? 'done' : ''}" data-dbg="${x.id}"><span class="dbgl">Level ${x.lvl}</span><b>${esc(x.title)}</b><small>${sol[x.id] === 1 ? 'Solved first try' : sol[x.id] ? 'Solved' : 'Not solved yet'}</small></button>`).join('')}</div>`; return;
+  }
+  const ord = dbgOrder(s), pk = DB.picked[s.id], done = pk !== undefined && pk === s.a, hint = DB.hint[s.id];
+  el.innerHTML = `<button class="btn" data-dbg-back>← All sessions</button><h2>${esc(s.title)}</h2><p>${esc(s.ctx)}</p><pre class="dbgcap" tabindex="0" aria-label="Captured command output">${esc(s.cap)}</pre><p class="lqt" id="dbgq">What is the most likely cause?</p>
+  <div class="lqo" role="group" aria-labelledby="dbgq">${ord.map(i => `<button class="lqopt ${DB.tried && DB.tried[s.id] && DB.tried[s.id].includes(i) ? (i === s.a ? 'good' : 'bad') : done && i === s.a ? 'good' : ''}" data-dbg-pick="${i}" ${done || (DB.tried && DB.tried[s.id] && DB.tried[s.id].includes(i)) ? 'disabled' : ''}>${esc(s.opts[i])}</button>`).join('')}</div>
+  ${!done ? `<div class="labctl"><button class="btn" data-dbg-hint>${hint ? 'Hint shown' : 'Show a hint'}</button></div>${hint ? `<p class="coach"><b>Hint</b>${esc(s.hint)}</p>` : ''}${DB.tried && DB.tried[s.id] && DB.tried[s.id].length ? '<p class="lqx" role="status">Not quite. Look at the evidence again.</p>' : ''}` : `<div class="lqx" role="status"><b>Correct.</b> ${esc(s.why)}</div><div class="labctl"><button class="btn pri" data-dbg-see="${s.id}">See it animated</button>${DBG.indexOf(s) < DBG.length - 1 ? '<button class="btn" data-dbg-next>Next session</button>' : ''}</div>`}`;
+}
+function bindDbg(){
+  PAGES.dbg = 'Debug sessions';
+  const el = $('#dbgpane'); if (!el) return;
+  el.addEventListener('click', e => {
+    const t = e.target.closest('button'); if (!t) return; const s = DBG.find(x => x.id === DB.open);
+    if (t.dataset.dbg){ DB.open = t.dataset.dbg; drawDebug(); const q = $('#dbgq'); if (q){ q.tabIndex = -1; q.focus(); } }
+    else if ('dbgBack' in t.dataset){ DB.open = ''; drawDebug(); }
+    else if ('dbgHint' in t.dataset){ DB.hint[s.id] = 1; drawDebug(); }
+    else if (t.dataset.dbgPick !== undefined && s){ const i = +t.dataset.dbgPick; DB.tried = DB.tried || {}; DB.tried[s.id] = DB.tried[s.id] || []; DB.tried[s.id].push(i);
+      if (i === s.a){ DB.picked[s.id] = i; dbgSave(s.id, DB.tried[s.id].length === 1 && !DB.hint[s.id] ? 1 : 2); if (typeof sfx === 'function') try{ sfx('done'); }catch(_){} }
+      drawDebug(); }
+    else if ('dbgNext' in t.dataset){ DB.open = DBG[DBG.indexOf(s) + 1].id; drawDebug(); }
+    else if (t.dataset.dbgSee){ const x = DBG.find(d => d.id === t.dataset.dbgSee); app.page = 'journey'; setJourney(x.j); setFault(x.f); }
+  });
+}
+
+"use strict";
+/* ============ v11: narration in English, Telugu and Hindi, Pico the guide, finish celebration and share card ============ */
+/* Draft translations of the story captions for three journeys. Journeys without a translation are read in English. */
+const TRNS = {
+ te:{
+  primer:[['మీరు సందేశం రాస్తారు','ఇది కేవలం డేటా. కంప్యూటర్ దీన్ని TCP, IP, ఈథర్నెట్ అనే మూడు కవర్లలో చుడుతుంది.'],['హోమ్ రౌటర్','ఇది బయటి కవర్ తెరిచి, IP చిరునామా చదివి, పాకెట్‌ను కొత్త ఈథర్నెట్ కవర్‌లో పెడుతుంది. మీ ప్రైవేట్ చిరునామాను పబ్లిక్ చిరునామాగా మారుస్తుంది, TTL ను ఒకటి తగ్గిస్తుంది.'],['మధ్యలో ఉన్న రౌటర్లు','అవి IP చిరునామా, TTL మాత్రమే చూస్తాయి. తదుపరి హాప్ కోసం కొత్త ఈథర్నెట్ కవర్ వేసి పంపుతాయి.'],['సర్వర్','ఇది ప్రతి కవర్‌ను ఒక్కొక్కటిగా తెరిచి, మీ సందేశాన్ని వెబ్ ప్రోగ్రామ్‌కు అందిస్తుంది.']],
+  web:[['మీ ల్యాప్‌టాప్ ఎవరిని అడగాలో నిర్ణయిస్తుంది','ల్యాప్‌టాప్‌కు ఒక వెబ్ పేజీ కావాలి. సర్వర్ మీ ఇంటి నెట్‌వర్క్‌కు చాలా దూరంగా ఉంది, కాబట్టి నేరుగా అడగదు. తనకు తెలిసిన ఒకే పొరుగువాడైన మీ రౌటర్‌కు పాకెట్ అందిస్తుంది.'],['హోమ్ రౌటర్ పేరు చీటీ మారుస్తుంది','మీ ల్యాప్‌టాప్‌కు ప్రైవేట్ చిరునామా మాత్రమే ఉంది, అది ఇంటర్నెట్‌లో అర్థం కాదు. రౌటర్ తన పబ్లిక్ చిరునామాను పాకెట్‌పై రాసి, ఎవరు అడిగారో గుర్తుపెట్టుకుంటుంది, రిసెప్షనిస్ట్ కాల్స్ నమోదు చేసినట్టు.'],['మీ ISP మళ్లీ అదే చేస్తుంది','ISP వద్ద చిరునామాలు తక్కువ, అందుకే చాలా ఇళ్లు ఒకే చిరునామాను పంచుకుంటాయి. మరో మార్పు, ఖాతాలో మరో నోట్. అందుకే కొన్ని కనెక్షన్లలో ఇంట్లో సర్వర్ పెట్టడం కష్టం.'],['బ్యాక్‌బోన్‌లోకి','ఇప్పుడు పాకెట్ కేవలం సరుకు. రౌటర్ గమ్యం చదివి, ఉత్తమ తదుపరి దారిని ఎంచుకుని ముందుకు పంపుతుంది. లోపల ఏముందో పట్టించుకోదు.'],['ఎక్స్ఛేంజ్ వద్ద అప్పగింత','నెట్‌వర్క్‌లు ఇంటర్నెట్ ఎక్స్ఛేంజ్‌ల వద్ద కలుసుకుని ట్రాఫిక్‌ను అందిస్తాయి. చాలా దూరం, చాలా ఆలస్యం ఇప్పటికే అయిపోయింది.'],['ముందు ద్వారం సర్వర్‌ను ఎంచుకుంటుంది','కంపెనీకి ఒకే చిరునామా వెనుక చాలా సర్వర్లు ఉన్నాయి. లోడ్ బ్యాలెన్సర్ ఆరోగ్యంగా ఉన్నదాన్ని ఎంచుకుని, గమ్యాన్ని దానికి మారుస్తుంది.'],['చేరుకోవడం','సరైన యంత్రం, సరైన తలుపు, వినడానికి సిద్ధంగా ఉన్న ప్రోగ్రామ్. అది జవాబిస్తుంది. ఆ జవాబు అదే దారిలో వెనక్కి వస్తూ, వచ్చేటప్పుడు రాసిన నోట్ల ఆధారంగా ప్రతి మార్పునూ తిరగదీస్తుంది.']],
+  dns:[['ప్రశ్న, డౌన్‌లోడ్ కాదు','ఏదైనా లోడ్ కావడానికి ముందు, ల్యాప్‌టాప్ పేరును సంఖ్యగా మార్చాలి. UDP ద్వారా ఒక చిన్న ప్రశ్న పంపుతుంది: ఈ పేరు చిరునామా ఏమిటి?'],['రౌటర్ అడిగినవారిని గుర్తుంచుకుంటుంది','జవాబు తిరిగి రావడానికి రౌటర్ పంపినవారి చిరునామాను మారుస్తుంది, ఎవరు అడిగారో కొద్దిసేపు నోట్ చేసుకుంటుంది.'],['ISP మళ్లీ మారుస్తుంది','క్యారియర్ చేసే రెండో మార్పు. ప్రశ్న ఇంకా కొన్ని డజన్ల బైట్లు మాత్రమే.'],['బ్యాక్‌బోన్ మీదుగా','సాధారణ రూటింగ్. ప్రతి రౌటర్ హాప్ కౌంటర్‌ను ఒకటి తగ్గించి ముందుకు పంపుతుంది.'],['రిసాల్వర్ జవాబిస్తుంది','పబ్లిక్ రిసాల్వర్ పేరును వెతుకుతుంది లేదా తన జ్ఞాపకంలో నుంచి తీసి, మీకు కావాల్సిన చిరునామాను ఇస్తుంది. వెబ్ పేజీకి వెళ్లే అనేక దశల్లో ఇది మొదటిది.']]
+ },
+ hi:{
+  primer:[['आप संदेश लिखते हैं','यह सिर्फ़ डेटा है। कंप्यूटर इसे TCP, IP और ईथरनेट के तीन लिफ़ाफ़ों में लपेटता है।'],['होम राउटर','यह बाहर का लिफ़ाफ़ा खोलकर IP पता पढ़ता है और पैकेट को नए ईथरनेट लिफ़ाफ़े में रखता है। आपका निजी पता सार्वजनिक पते से बदल देता है और TTL एक घटा देता है।'],['बीच के राउटर','वे सिर्फ़ IP पता और TTL देखते हैं। अगले हॉप के लिए नया ईथरनेट लिफ़ाफ़ा लगाकर आगे भेज देते हैं।'],['सर्वर','यह हर लिफ़ाफ़ा एक-एक करके खोलता है और आपका संदेश वेब प्रोग्राम तक पहुँचाता है।']],
+  web:[['आपका लैपटॉप तय करता है किससे पूछना है','लैपटॉप को एक वेब पेज चाहिए। सर्वर आपके घर के नेटवर्क से बहुत दूर है, इसलिए वह सीधे नहीं पूछता। वह पैकेट अपने एकमात्र जाने-पहचाने पड़ोसी, यानी आपके राउटर को दे देता है।'],['होम राउटर नाम की पर्ची बदलता है','आपके लैपटॉप के पास सिर्फ़ निजी पता है, जो इंटरनेट पर किसी काम का नहीं। राउटर अपना सार्वजनिक पता पैकेट पर लिखता है और याद रखता है कि किसने पूछा था, जैसे रिसेप्शनिस्ट कॉल दर्ज करता है।'],['आपका ISP फिर वही करता है','ISP के पास पते कम हैं, इसलिए कई घर एक पता साझा करते हैं। एक और बदलाव, बही में एक और नोट। इसी वजह से कुछ कनेक्शनों पर घर में सर्वर चलाना मुश्किल होता है।'],['बैकबोन पर','अब पैकेट सिर्फ़ माल है। राउटर गंतव्य पढ़ता है, अगला सबसे अच्छा रास्ता चुनता है और आगे भेज देता है। अंदर क्या है, इससे उसे मतलब नहीं।'],['एक्सचेंज पर हस्तांतरण','नेटवर्क इंटरनेट एक्सचेंज पर मिलते हैं और ट्रैफ़िक एक-दूसरे को सौंपते हैं। ज़्यादातर दूरी और देरी पीछे रह चुकी है।'],['सामने का दरवाज़ा सर्वर चुनता है','कंपनी के एक ही पते के पीछे कई सर्वर हैं। लोड बैलेंसर एक स्वस्थ सर्वर चुनता है और गंतव्य को उसी पर बदल देता है।'],['पहुँचना','सही मशीन, सही दरवाज़ा, और सुनने वाला प्रोग्राम। वह जवाब देता है, और जवाब उसी रास्ते लौटता है, आते समय छोड़े गए नोट देखकर हर बदलाव को उलटता हुआ।']],
+  dns:[['सवाल, डाउनलोड नहीं','कुछ भी लोड होने से पहले लैपटॉप को नाम को संख्या में बदलना होता है। वह UDP पर एक छोटा सवाल भेजता है: इस नाम का पता क्या है?'],['राउटर पूछने वाले को याद रखता है','जवाब सही जगह लौट सके, इसके लिए राउटर भेजने वाले का पता बदलता है और थोड़ी देर के लिए नोट रखता है कि किसने पूछा था।'],['ISP फिर बदलता है','कैरियर का दूसरा बदलाव। सवाल अब भी सिर्फ़ कुछ दर्जन बाइट का है।'],['बैकबोन के पार','सादा रूटिंग। हर राउटर हॉप काउंटर एक घटाकर पैकेट आगे बढ़ा देता है।'],['रिसॉल्वर जवाब देता है','सार्वजनिक रिसॉल्वर नाम खोजता है या अपनी याद से निकालता है, और आपको चाहिए वह पता लौटा देता है। वेब पेज तक पहुँचने के कई चरणों में यह पहला है।']]
+ }
+};
+const VO = {auto: lsGet('hbh-narr', '0') === '1', armed: false, last: '', warned: {}, say: null};
+const VLANG = {en:'en-US', te:'te-IN', hi:'hi-IN'};
+function trText(jid, k){ const l = TRNS[app.lang]; return l && l[jid] && l[jid][k] || null; }
+function narrParts(s){ const o = view(s), tr = trText(app.j, o.info.j); return tr ? {text: tr[0] + '. ' + tr[1], lang: app.lang, tr: true} : {text: (typeof depthNarr === 'function' ? depthNarr(s) : narration(s)), lang: 'en', tr: false}; }
+function voPick(code){ if (!('speechSynthesis' in window)) return null; const vs = speechSynthesis.getVoices() || []; const c = code.toLowerCase(); return vs.find(v => v.lang.toLowerCase().replace('_', '-') === c) || vs.find(v => v.lang.toLowerCase().startsWith(c.slice(0, 2))) || null; }
+function voStop(){ try{ speechSynthesis.cancel(); }catch(_){} }
+function voSay(text, lang, quiet){
+  if (!('speechSynthesis' in window)){ if (!quiet) toast('This browser cannot read aloud.'); return false; }
+  const code = VLANG[lang] || 'en-US', v = voPick(code);
+  if (!v && lang !== 'en'){ if (!quiet || !VO.warned[lang]){ VO.warned[lang] = 1; toast('No ' + (lang === 'te' ? 'Telugu' : 'Hindi') + ' voice is installed on this device, so the text is shown but not spoken.'); } return false; }
+  voStop(); const u = new SpeechSynthesisUtterance(text); u.lang = code; if (v) u.voice = v; u.rate = 0.95; try{ speechSynthesis.speak(u); }catch(_){ return false; } return true;
+}
+function voRead(){ const p = narrParts(app.s); const o = view(app.s), nd = o.g.S.nodes[o.info.j]; voSay((p.tr ? '' : nd.name + '. ') + p.text, p.lang); }
+function ensureVoice(){
+  if (!$('#bRead')){ const r = $('#bReset'); if (r && r.parentNode){ const b = document.createElement('button'); b.className = 'btn'; b.id = 'bRead'; b.setAttribute('aria-label', 'Read this step aloud'); b.textContent = '🔊 Read'; r.parentNode.insertBefore(b, r.nextSibling); } }
+  if (!$('#tcap')){ const c = $('#cap'); if (c && c.parentNode){ const d = document.createElement('p'); d.id = 'tcap'; d.className = 'tcap'; d.hidden = true; c.parentNode.insertBefore(d, c.nextSibling); } }
+  if (!$('#bNarr')){ const pop = $('#pop_view'); if (pop){ const b = document.createElement('button'); b.className = 'btn'; b.id = 'bNarr'; b.setAttribute('aria-pressed', String(VO.auto)); pop.appendChild(b); } }
+  const n = $('#bNarr'); if (n){ n.setAttribute('aria-pressed', String(VO.auto)); n.textContent = 'Narrate each step: ' + (VO.auto ? 'on' : 'off'); }
+}
+function paintTcap(){
+  ensureVoice(); const t = $('#tcap'); if (!t) return; if (app.page !== 'journey'){ t.hidden = true; return; }
+  const p = narrParts(app.s), show = app.lang !== 'en' && p.tr; t.hidden = !show; if (show){ t.lang = app.lang; t.textContent = p.text; }
+  const key = app.j + ':' + app.s + ':' + app.lang;
+  if (VO.auto && VO.armed && key !== VO.last && app.page === 'journey'){ VO.last = key; voRead(); } else if (!VO.auto) VO.last = key;
+}
+(function(){ const _dn = drawNarration; drawNarration = function(){ const r = _dn.apply(this, arguments); try{ paintTcap(); }catch(e){ if (window.console) console.error(e); } return r; }; })();
+
+/* ---------- Pico the guide ---------- */
+function picoSvg(mood){
+  const sm = mood === 'cheer' ? 'M30 47 Q40 58 50 47' : 'M33 48 Q40 54 47 48';
+  return `<svg class="pico ${mood || ''}" viewBox="0 0 80 84" width="64" height="67" role="img" aria-label="Pico, a friendly packet"><g class="pbod"><rect x="10" y="14" width="60" height="56" rx="12" class="pb1"/><rect x="10" y="14" width="60" height="14" rx="8" class="pb2"/><rect x="18" y="19" width="10" height="4" rx="2" class="pb3"/><rect x="32" y="19" width="10" height="4" rx="2" class="pb3"/><g class="peyes"><circle cx="29" cy="39" r="6" class="pe"/><circle cx="51" cy="39" r="6" class="pe"/><circle cx="30" cy="40" r="2.6" class="pp"/><circle cx="52" cy="40" r="2.6" class="pp"/></g><path d="${sm}" class="pm" fill="none"/><rect x="22" y="70" width="10" height="9" rx="3" class="pb2"/><rect x="48" y="70" width="10" height="9" rx="3" class="pb2"/></g></svg>`;
+}
+function picoGreeting(){
+  const p = LP.id && pathById(LP.id), pr = app.prog || {}, any = Object.keys(pr).some(k => pr[k] && pr[k].max > 0);
+  if (p){ const nx = pathNext(p); return `Welcome back! Next on “${p.title}”: ${SC[nx].short}.`; }
+  return any ? 'Welcome back! Pick a path below, or search anything with Ctrl K.' : 'Hi, I\'m Pico, a packet. Press Start here and follow me to the server.';
+}
+function picoRow(){ return `<div class="picorow">${picoSvg('')}<p class="picob" role="note">${esc(picoGreeting())}</p></div>`; }
+(function(){ const _lh = learnHomeHtml; learnHomeHtml = function(){ return picoRow() + _lh.apply(this, arguments); }; })();
+
+/* ---------- finish celebration and share card ---------- */
+function celeSeen(id){ try{ return !!JSON.parse(lsGet('hbh-cele', '{}'))[id]; }catch(_){ return false; } }
+function celeMark(id){ try{ const o = JSON.parse(lsGet('hbh-cele', '{}')); o[id] = new Date().toISOString().slice(0, 10); lsSet('hbh-cele', JSON.stringify(o)); }catch(_){} }
+function celeCard(p, name){
+  const W = 1200, H = 630, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#0b1020'); g.addColorStop(1, '#1f3f9f'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.strokeStyle = 'rgba(255,255,255,.18)'; x.lineWidth = 3; x.strokeRect(24, 24, W - 48, H - 48);
+  x.fillStyle = '#7f97f0'; x.font = '600 26px system-ui, sans-serif'; x.fillText('PATH COMPLETE', 80, 120);
+  x.fillStyle = '#fff'; x.font = '700 62px system-ui, sans-serif';
+  const words = p.title.split(' '); let line = '', y = 210; words.forEach(w => { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > 760 && line){ x.fillText(line, 80, y); y += 74; line = w; } else line = t; }); x.fillText(line, 80, y);
+  x.fillStyle = '#d6e2ff'; x.font = '400 30px system-ui, sans-serif'; x.fillText(pathJ(p).length + ' journeys · ' + new Date().toISOString().slice(0, 10), 80, y + 64);
+  if (name){ x.fillStyle = '#fff'; x.font = '600 34px system-ui, sans-serif'; x.fillText(name.slice(0, 40), 80, y + 128); }
+  x.fillStyle = '#d6e2ff'; x.font = '400 26px system-ui, sans-serif'; x.fillText('Hop by Hop · free, offline, no sign-up', 80, H - 90); x.fillStyle = '#7f97f0'; x.font = '600 26px system-ui, sans-serif'; x.fillText('hopbyhop.eknathalabs.com', 80, H - 52);
+  /* Pico */
+  x.save(); x.translate(850, 150); x.scale(4.4, 4.4); x.fillStyle = '#7f97f0'; x.beginPath(); x.roundRect(10, 14, 60, 56, 12); x.fill(); x.fillStyle = '#4b619b'; x.beginPath(); x.roundRect(10, 14, 60, 14, 8); x.fill(); x.beginPath(); x.roundRect(22, 70, 10, 9, 3); x.fill(); x.beginPath(); x.roundRect(48, 70, 10, 9, 3); x.fill();
+  x.fillStyle = '#fff'; [29, 51].forEach(cx => { x.beginPath(); x.arc(cx, 39, 6, 0, 7); x.fill(); }); x.fillStyle = '#0b1020'; [30, 52].forEach(cx => { x.beginPath(); x.arc(cx, 40, 2.6, 0, 7); x.fill(); }); x.strokeStyle = '#0b1020'; x.lineWidth = 2.2; x.beginPath(); x.moveTo(30, 47); x.quadraticCurveTo(40, 58, 50, 47); x.stroke(); x.restore();
+  return c;
+}
+function celeShow(id){
+  const p = pathById(id); if (!p || $('#cele')) return; celeMark(id); const nx = PATHS.find(q => q.id !== id && pathState(q).done < pathState(q).total);
+  const d = document.createElement('div'); d.id = 'cele'; d.className = 'cele'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'celeH');
+  const conf = reduced ? '' : Array.from({length: 28}, (_, i) => `<i style="--x:${(i * 37) % 100}%;--d:${(i % 7) * .18}s;--r:${(i * 53) % 360}deg;--c:${['#7f97f0', '#00ff9c', '#ffd400', '#ff4d5e', '#4dd8ff'][i % 5]}"></i>`).join('');
+  d.innerHTML = `<div class="conf" aria-hidden="true">${conf}</div><div class="celec">${picoSvg('cheer')}<h2 id="celeH" tabindex="-1">Path complete: ${esc(p.title)}</h2><p>You followed ${pathJ(p).length} journeys. Nice work.</p><label>Your name on the card (optional, stays on this device) <input id="celeName" maxlength="40" autocomplete="off"></label><div class="labctl"><button class="btn pri" id="celeDl">Download card (PNG)</button>${nx ? `<button class="btn" data-lp-start="${nx.id}" id="celeNext">Next path: ${esc(nx.title)}</button>` : ''}<button class="btn" id="celeClose">Close</button></div></div>`;
+  document.body.appendChild(d); try{ sfx('done'); }catch(_){} const h = $('#celeH'); if (h) h.focus();
+  const close = () => { d.remove(); document.removeEventListener('keydown', key, true); };
+  const key = e => { if (e.key === 'Escape'){ e.stopPropagation(); close(); } else if (e.key === 'Tab'){ const f = [...d.querySelectorAll('button,input')]; if (!f.length) return; const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0){ e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1){ e.preventDefault(); f[0].focus(); } } };
+  document.addEventListener('keydown', key, true);
+  d.addEventListener('click', e => { const t = e.target.closest('button'); if (!t) return;
+    if (t.id === 'celeClose') close();
+    else if (t.id === 'celeDl'){ const nm = ($('#celeName').value || '').trim(); const cv = celeCard(p, nm); cv.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'hopbyhop-' + p.id + '.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, 'image/png'); }
+    else if (t.id === 'celeNext'){ close(); } });
+}
+function celeCheck(){
+  if (app.page !== 'journey' || !LP.id) return; const p = pathById(LP.id); if (!p) return; const st = pathState(p);
+  if (st.total > 0 && st.done >= st.total && !celeSeen(p.id) && app.s >= geom().count - 1) setTimeout(() => celeShow(p.id), reduced ? 200 : 900);
+}
+const _raV = renderAll; renderAll = function(a){ const r = _raV.apply(this, arguments); try{ ensureVoice(); paintTcap(); celeCheck(); }catch(e){ if (window.console) console.error(e); } return r; };
+(function(){ const _pb = pathBarHtml; pathBarHtml = function(){ let h = _pb.apply(this, arguments); const p = LP.id && pathById(LP.id); if (h && p){ const st = pathState(p); if (st.done >= st.total) h += '<button class="btn" data-cele="' + p.id + '">Your card</button>'; } return h; }; })();
+function bindVoice(){
+  ['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, () => { VO.armed = true; }, {once: true, passive: true}));
+  document.addEventListener('click', e => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.id === 'bRead'){ VO.armed = true; voRead(); }
+    else if (t.id === 'bNarr'){ VO.auto = !VO.auto; VO.armed = true; lsSet('hbh-narr', VO.auto ? '1' : '0'); if (!VO.auto) voStop(); ensureVoice(); if (VO.auto) voRead(); }
+    else if (t.dataset.cele){ celeShow(t.dataset.cele); }
+  });
+  if ('speechSynthesis' in window) try{ speechSynthesis.onvoiceschanged = () => {}; speechSynthesis.getVoices(); }catch(_){}
 }
 
 "use strict";
@@ -6915,7 +7521,7 @@ function drawNarration(){
   const g = geom(), o = view(app.s), nd = g.S.nodes[o.info.j];
   $('#sdots').innerHTML = Array.from({length:g.count}, (_, s) => `<i class="${s === app.s ? 'on' : s < app.s ? 'past' : ''}${s > g.F ? ' r' : ''}" data-s="${s}" title="${esc(infoText(s))}"></i>`).join('');
   $('#stepTxt').textContent = `${app.s + 1} / ${g.count} · ${o.info.dir === 'f' ? t('forward') : t('ret')} · ${nd.name}`;
-  $('#cap').innerHTML = `<b>${esc(nd.name)}</b> — ${esc(narration(app.s))}`;
+  $('#cap').innerHTML = `<b>${esc(nd.name)}</b> — ${esc(typeof depthNarr === 'function' ? depthNarr(app.s) : narration(app.s))}`;
   $('#capDocs').innerHTML = docsFor(app.s).slice(0, 6).map(docChip).join('');
   $('#bPrev').disabled = $('#bFirst').disabled = app.s <= 0; $('#bNext').disabled = $('#bLast').disabled = app.s >= g.count - 1;
   $('#bPlay').textContent = app.playing ? t('pause') : t('play');
@@ -7055,7 +7661,7 @@ function drawHeader(){
   $('#progTxt').textContent = `${done}/${keys.length} ${t('complete')} · ${prog} ${t('inProgress')}`;
   $('#viewSel').innerHTML = [['map', t('map')], ['seq', t('sequence')], ['lanes', 'Layers'], ['race', 'Race'], ['compare', 'Compare']].map(([k, l]) => `<button data-v="${k}" class="${app.view === k ? 'on' : ''}">${l}</button>`).join('');
   $('#zoomSel').innerHTML = [['fit', t('fit')], ['follow', t('follow')]].map(([k, l]) => `<button data-z="${k}" class="${app.zoom === k ? 'on' : ''}">${l}</button>`).join('');
-  $('#detSel').innerHTML = [[0, 'Simple'], [1, 'Detailed']].map(([k, l]) => `<button data-d="${k}" class="${(+app.detail) === k ? 'on' : ''}">${l}</button>`).join('');
+  $('#detSel').innerHTML = [[0, 'Story'], [1, 'Engineer'], [2, 'Expert']].map(([k, l]) => `<button data-d="${k}" class="${(app.depth | 0) === k ? 'on' : ''}" title="${['Plain words, no hex', 'Headers and reasons', 'Raw bytes and every field'][k]}">${l}</button>`).join('');
   $('#zoomSel').style.visibility = app.view === 'map' ? 'visible' : 'hidden';
   $('#stage').style.display = app.view === 'map' ? '' : 'none'; document.querySelector('.stagewrap').style.minHeight = app.view === 'map' ? '' : 'min(640px,calc(100vh - 330px))'; $('#seq').style.display = app.view === 'seq' ? 'block' : 'none'; $('#lanes').style.display = app.view === 'lanes' ? 'block' : 'none'; $('#race').style.display = app.view === 'race' ? 'block' : 'none'; $('#compare').style.display = app.view === 'compare' ? 'block' : 'none'; $('#bTraffic').style.display = $('#bFrag').style.display = $('#bTls').style.display = $('#bDetect').style.display = app.view === 'map' ? '' : 'none'; $('#bExplode').style.display = app.view === 'map' ? '' : 'none';
   $('#mini').style.display = app.view === 'map' && app.zoom === 'follow' ? '' : 'none';
@@ -7082,7 +7688,7 @@ function applyI18n(){
 /* ================= render orchestration ================= */
 function hashParams(full){
   const mob = matchMedia('(max-width:860px)').matches, dflt = {p:'journey', j:'web', s:'0', f:'none', v:'map', l:'all', i:'passport', z:mob ? 'follow' : 'fit', g:'en', d:'0'},
-    cur = {p:app.page, j:app.j, s:String(app.s), f:app.f, v:app.view, l:app.layer, i:app.itab, z:app.zoom, g:app.lang, d:app.detail ? '1' : '0'}, o = new URLSearchParams();
+    cur = {p:app.page, j:app.j, s:String(app.s), f:app.f, v:app.view, l:app.layer, i:app.itab, z:app.zoom, g:app.lang, d:app.detail ? '1' : '0', dp:String(app.depth | 0)}, o = new URLSearchParams();
   for (const k in cur) if (full || cur[k] !== dflt[k]) o.set(k, cur[k]);
   if (app.page === 'labs') o.set('lab', app.lab);
   return o.toString();
@@ -7100,11 +7706,11 @@ function renderAll(animate){
   const pg = app.page, jr = pg === 'journey'; ROLL = !!animate;
   $('#app').classList.toggle('trace', !jr);
   $('#center').hidden = $('#right').hidden = !jr;
-  ['home', 'trace', 'why', 'pcap', 'labs', 'ch', 'build', 'import', 'live'].forEach(k => { $('#' + k + 'pane').hidden = pg !== k; }); if (pg !== 'labs') labStop(); if (pg !== 'live') lvStop();
+  ['home', 'trace', 'why', 'pcap', 'labs', 'ch', 'dbg', 'build', 'import', 'live'].forEach(k => { $('#' + k + 'pane').hidden = pg !== k; }); if (pg !== 'labs') labStop(); if (pg !== 'live') lvStop();
   applyI18n();
   if (!jr){
     drawHeader(); drawRail(); $('#nowTitle').textContent = PAGES[pg];
-    if (pg === 'why') $('#whypane').innerHTML = drawWhy(); else if (pg === 'labs') drawLabs(); else if (pg === 'ch') drawChallenge(); else if (pg === 'build') drawBuilder(); else if (pg === 'import') drawImport(); else if (pg === 'home') drawHome(); else if (pg === 'live') drawLive(); else if (pg === 'pcap') drawPcap(); else drawTrace(app._pg !== 'trace');
+    if (pg === 'why') $('#whypane').innerHTML = drawWhy(); else if (pg === 'labs') drawLabs(); else if (pg === 'ch') drawChallenge(); else if (pg === 'dbg') drawDebug(); else if (pg === 'build') drawBuilder(); else if (pg === 'import') drawImport(); else if (pg === 'home') drawHome(); else if (pg === 'live') drawLive(); else if (pg === 'pcap') drawPcap(); else drawTrace(app._pg !== 'trace');
     app._pg = pg; syncHash(); return;
   }
   app._pg = pg; renderPanels(); updateMap(animate);
@@ -7134,7 +7740,7 @@ function exportPNG(){
 function applyDetail(){ const a = $('#secHops'), b = $('#secBytes'); if (a) a.open = app.detail; if (b) b.open = app.detail; }
 const THEMES = ['dark', 'light', 'hc'], TNAME = {dark:'Dark', light:'Light', hc:'Contrast'};
 function setTheme(t){ app.theme = t; document.documentElement.dataset.theme = t; GEO.base = null; if (typeof geoDraw === 'function' && GEO.pts) setTimeout(geoDraw, 30); try{ localStorage.setItem('hbh-theme', t); }catch(_){} const b = $('#bTheme'); if (b){ b.textContent = TNAME[t]; b.title = 'Theme: ' + TNAME[t] + ' (click to change)'; } }
-function setDetail(v){ app.detail = !!v; try{ localStorage.setItem('hbh-detail', v ? '1' : '0'); }catch(_){} applyDetail(); if (app.page === 'journey') renderPanels(); }
+function setDetail(v){ app.depth = v === true ? 2 : v === false ? 1 : Math.max(0, Math.min(2, +v | 0)); app.detail = app.depth === 2; document.body.dataset.depth = app.depth; try{ localStorage.setItem('hbh-depth', String(app.depth)); localStorage.setItem('hbh-detail', app.detail ? '1' : '0'); }catch(_){} applyDetail(); const d = $('#detSel'); if (d) d.querySelectorAll('[data-d]').forEach(b => b.classList.toggle('on', +b.dataset.d === app.depth)); if (app.page === 'journey'){ renderPanels(); if (typeof renderScrub === 'function') renderScrub(); } }
 function closeMenu(){ $('#rail').classList.remove('open'); }
 function toast(m){ const e = $('#toast'); e.textContent = m; e.classList.add('on'); setTimeout(() => e.classList.remove('on'), 1600); }
 
@@ -7235,10 +7841,10 @@ function bind(){
   $('#bShare').addEventListener('click', async () => { try{ await navigator.clipboard.writeText(shareURL()); toast(t('linkCopied')); }catch(_){ toast('Copy the address bar link'); } });
   $('#bExport').addEventListener('click', () => { if (app.page === 'journey' && app.view === 'map') exportPNG(); else toast('Switch to the Map view to export'); });
   $('#bTheme').addEventListener('click', () => setTheme(THEMES[(THEMES.indexOf(app.theme) + 1) % THEMES.length]));
-  $('#detSel').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) setDetail(b.dataset.d === '1'); });
+  $('#detSel').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) setDetail(+b.dataset.d); });
   $('#lang').addEventListener('change', e => { app.lang = e.target.value; try{ localStorage.setItem('hbh-lang', app.lang); }catch(_){} renderAll(false); });
   $('#tin').addEventListener('input', drawTrace);
-  bindPcap(); bindFx(); bindFx2(); bindFx3(); bindFx4(); bindLabs(); bindCh(); bindCustom(); bindPwa(); bindMobile(); bindUi2(); bindCore(); bindLearn(); bindFx5();
+  bindPcap(); bindFx(); bindFx2(); bindFx3(); bindFx4(); bindLabs(); bindCh(); bindCustom(); bindPwa(); bindMobile(); bindUi2(); bindCore(); bindLearn(); bindFx5(); bindDbg(); bindVoice(); cntInit();
   $('#bMenu').addEventListener('click', () => $('#rail').classList.toggle('open'));
   $('#whypane').addEventListener('click', e => {
     const sy = e.target.closest('[data-sym]'), rj = e.target.closest('[data-rj]');
@@ -7253,7 +7859,7 @@ function bind(){
     if (e.key === 'ArrowRight'){ stopPlay(); goto(app.s + 1); } else if (e.key === 'ArrowLeft'){ stopPlay(); goto(app.s - 1); }
     else if (e.key === 'Home'){ stopPlay(); goto(0); } else if (e.key === 'End'){ stopPlay(); goto(geom().count - 1); }
     else if (e.key === ' '){ e.preventDefault(); if (app.playing) stopPlay(); else startPlay(); }
-    else if (e.key.toLowerCase() === 'd'){ setDetail(!app.detail); }
+    else if (e.key.toLowerCase() === 'd'){ setDetail(((app.depth | 0) + 1) % 3); }
     else if (e.key.toLowerCase() === 'a'){ if (app.fx.amb) ambStop(); else ambStart(); }
     else if (e.key.toLowerCase() === 't'){ TR.on = !TR.on; trafSync(); }
     else if (e.key.toLowerCase() === 's'){ app.story ? storyOff() : storyOn(); }
@@ -7265,8 +7871,8 @@ function bind(){
 /* ================= boot ================= */
 (function init(){
   const q = new URLSearchParams(location.hash.slice(1)); new URLSearchParams(location.search).forEach((v, k) => { if (!q.has(k)) q.set(k, v); });
-  try{ const st = localStorage.getItem('hbh-theme'); app.theme = THEMES.includes(st) ? st : matchMedia('(prefers-contrast: more)').matches ? 'hc' : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; app.lang = localStorage.getItem('hbh-lang') || 'en'; app.detail = localStorage.getItem('hbh-detail') === '1'; }catch(_){}
-  if (q.get('d')) app.detail = q.get('d') === '1';
+  try{ const st = localStorage.getItem('hbh-theme'); app.theme = THEMES.includes(st) ? st : matchMedia('(prefers-contrast: more)').matches ? 'hc' : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; app.lang = localStorage.getItem('hbh-lang') || 'en'; app.depth = localStorage.getItem('hbh-depth') !== null ? Math.max(0, Math.min(2, +localStorage.getItem('hbh-depth') | 0)) : (localStorage.getItem('hbh-detail') === '1' ? 2 : 1); app.detail = app.depth === 2; document.body.dataset.depth = app.depth; }catch(_){}
+  if (q.get('d')) app.detail = q.get('d') === '1'; if (q.get('dp') !== null && q.get('dp') !== '') app.depth = Math.max(0, Math.min(2, +q.get('dp') | 0)); else if (q.get('d')) app.depth = app.detail ? 2 : 1; app.detail = app.depth === 2; document.body.dataset.depth = app.depth;
   setTheme(app.theme); applyDetail(); loadFx();
   loadProg();
   if (q.get('b')) customFromHash(q.get('b'));
@@ -7277,7 +7883,7 @@ function bind(){
   if (['all', 'L2', 'L3', 'L4', 'L7'].includes(q.get('l'))) app.layer = q.get('l');
   if (['passport', 'l7', 'how', 'xray', 'whatif', 'docs'].includes(q.get('i'))) app.itab = q.get('i');
   if (['fit', 'follow'].includes(q.get('z'))) app.zoom = q.get('z');
-  if (['home', 'trace', 'why', 'pcap', 'labs', 'ch', 'build', 'import', 'live'].includes(q.get('p'))) app.page = q.get('p');
+  if (['home', 'trace', 'why', 'pcap', 'labs', 'ch', 'dbg', 'build', 'import', 'live'].includes(q.get('p'))) app.page = q.get('p');
   if (LABS.some(l => l[0] === q.get('lab'))){ app.lab = q.get('lab'); LABUI.keep = true; LABUI.open = false; }
   if (q.get('home') === '1' || (!navigator.webdriver && !['p', 'j', 'b', 's', 'amb'].some(k => q.get(k)) && lsGet('hbh-home', '0') !== '1')) app.page = 'home';
   if (!q.get('z') && matchMedia('(max-width:860px)').matches) app.zoom = 'follow';

@@ -12,3 +12,11 @@ axe-core 4.x, dark / light / high-contrast themes, 1280px and 390px, pages: home
 6. Challenge mode: pick hops; after two wrong picks a coach hint appears; confirm it is announced.
 7. Turn on View > Colour-blind safe, then High contrast, and repeat steps 2 and 4.
 Record: anything read twice, anything not read, focus lost after closing a menu or the quiz.
+
+## v11 additions
+
+- Depth dial is a three-button group with `aria-pressed`; the scrubber exposes `aria-valuetext` with the chapter name.
+- The "What changed" ribbon and the translated caption are live text; the caption carries a `lang` attribute (`te`, `hi`) so screen readers switch voice.
+- The completion dialog traps focus, closes on Escape and returns focus to its opener. Confetti is skipped for reduced-motion and lite mode.
+- Misconception animations are decorative (`aria-hidden`) with the wrong/right text always present.
+- Axe over home, journey, incident, misconception, debug, CIDR and Hindi views in 3 themes x 2 widths: one known item remains (label-content-name-mismatch on map hop nodes, whose label contains all visible text). Not tested with a real screen reader.

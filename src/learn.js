@@ -4,15 +4,15 @@
 
 /* ---------- 1. learning paths ---------- */
 const PATHS = [
-  {id:'start', title:'Start here: how a packet travels', level:1, mins:25, outcome:'Explain what happens between pressing Enter and seeing a page.', j:['web', 'dns', 'ping', 'dhcp', 'arp', 'vlan', 'cgnatpool']},
-  {id:'fix', title:'Troubleshoot like an SRE', level:2, mins:30, outcome:'Read a symptom, pick the layer, and name the command that proves it.', j:['ping', 'pmtud', 'dnsttl', 'sgnacl', 'netfilter', 'cgnatpool', 'email', 'wifi', 'ipv6nd']},
+  {id:'start', title:'Start here: how a packet travels', level:1, mins:25, outcome:'Explain what happens between pressing Enter and seeing a page.', j:['primer', 'web', 'dns', 'ping', 'dhcp', 'arp', 'vlan', 'cgnatpool']},
+  {id:'fix', title:'Troubleshoot like an SRE', level:2, mins:30, outcome:'Read a symptom, pick the layer, and name the command that proves it.', j:['ping', 'pmtud', 'dnsttl', 'sgnacl', 'netfilter', 'cgnatpool', 'email', 'wifi', 'ipv6nd', 'tcp_rto', 'tcp_zwin', 'tcp_close']},
   {id:'cloud', title:'AWS and hybrid networking', level:2, mins:35, outcome:'Trace traffic through subnets, gateways, peering, PrivateLink and VPN.', j:['aws', 'awspeer', 'awstgw', 'awspl', 'awsalb', 'hybrid', 'xregion', 'dxfail', 'azlb', 'cftun']},
   {id:'multi', title:'Azure and Google Cloud', level:2, mins:35, outcome:'Compare how the other two clouds filter, route and balance traffic.', j:['azpeer', 'aznsg', 'azhub', 'azagw', 'azureudr', 'gcpnat', 'gcplb', 'gcppeer']},
-  {id:'k8s', title:'Kubernetes networking', level:2, mins:30, outcome:'Follow a request from outside the cluster to a pod, and through a mesh.', j:['k8s', 'k8snp', 'k8sing', 'k8spol', 'k8sdp', 'mesh', 'meshmtls']},
+  {id:'k8s', title:'Kubernetes networking', level:2, mins:30, outcome:'Follow a request from outside the cluster to a pod, and through a mesh.', j:['k8s', 'k8snp', 'k8sing', 'k8spol', 'k8sdp', 'mesh', 'meshmtls', 'k8s_ndots', 'k8s_ebpf']},
   {id:'sec', title:'Security you can watch', level:2, mins:35, outcome:'See how attacks and defences change real packets.', j:['sgnacl', 'arp', 'synflood', 'dnsspoof', 'tlsmitm', 'dot1x', 'ztna', 'kerberos', 'ipsec', 'wg', 'gre']},
   {id:'route', title:'Routing and the wide area', level:3, mins:40, outcome:'Reason about BGP, MPLS, EVPN, anycast and what breaks them.', j:['bgpflap', 'bgpleak', 'bgphijack', 'mpls', 'evpn', 'anycast', 'sdwan', 'nat64', 'osfip', 'vrrp', 'multicast', 'gtpu', 'satellite']},
-  {id:'apps', title:'Modern application protocols', level:2, mins:35, outcome:'Know what QUIC, HTTP/2, gRPC, MQTT, CoAP and SIP do differently.', j:['quic', 'quicmig', 'h2hol', 'ws', 'grpc', 'mqtt', 'coap', 'sip', 'cdn', 'api', 'dohj', 'cdncache']},
-  {id:'inc', title:'Real incidents, hop by hop', level:2, mins:45, outcome:'Replay ten public postmortems and name the missing safeguard in each.', j:['inc_fb', 'inc_ptcl', 'inc_leak', 'inc_dyn', 'inc_le', 'inc_rogers', 'inc_ms', 'inc_slack', 'inc_cf', 'inc_cl']},
+  {id:'apps', title:'Modern application protocols', level:2, mins:35, outcome:'Know what QUIC, HTTP/2, gRPC, MQTT, CoAP and SIP do differently.', j:['quic', 'quicmig', 'h2hol', 'ws', 'grpc', 'mqtt', 'coap', 'sip', 'cdn', 'api', 'dohj', 'cdncache', 'tls13', 'quicloss']},
+  {id:'inc', title:'Real incidents, hop by hop', level:2, mins:45, outcome:'Replay ten public postmortems and name the missing safeguard in each.', j:['inc_fb', 'inc_ptcl', 'inc_leak', 'inc_dyn', 'inc_le', 'inc_rogers', 'inc_ms', 'inc_slack', 'inc_cf', 'inc_cl', 'inc_aws21', 'inc_cf19', 'inc_gcp19']},
   {id:'iv', title:'Interview warm-up', level:2, mins:30, outcome:'Rehearse the questions that come up most: web request, DNS, NAT, load balancing, BGP.', j:['web', 'dns', 'netfilter', 'k8sdp', 'awsalb', 'bgpleak', 'quic', 'dnssec']}
 ];
 const LVN = ['', 'Beginner', 'Intermediate', 'Advanced'];

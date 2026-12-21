@@ -117,7 +117,7 @@ Docs links must come from official sources only (see `DOCS`).
 
 ## v10
 
-**Learning paths (10).** Start here (2 min), Troubleshoot like an SRE, AWS and hybrid, Azure and Google Cloud, Kubernetes, Security, Routing and WAN, Modern application protocols, Real incidents, Interview prep. Every one of the 84 journeys belongs to at least one path. Home shows a Continue card, a progress ring per path, and a path bar with Next appears over the journey. The "Start here" button is the first thing on the home screen.
+**Learning paths (10).** Start here (2 min), Troubleshoot like an SRE, AWS and hybrid, Azure and Google Cloud, Kubernetes, Security, Routing and WAN, Modern application protocols, Real incidents, Interview prep. Every one of the 95 journeys belongs to at least one path. Home shows a Continue card, a progress ring per path, and a path bar with Next appears over the journey. The "Start here" button is the first thing on the home screen.
 
 **Check yourself.** Each journey ends with a 3-question quiz (next hop, a device's job, where a fault stops), generated from the journey's own data, new questions on "Try new questions", best score remembered on the device. It opens once when you reach the last step.
 
@@ -132,3 +132,18 @@ Docs links must come from official sources only (see `DOCS`).
 **Accessibility.** Audited with axe-core in dark, light and high-contrast themes at desktop and phone width on five pages. Fixed: primary button contrast, missing h1, list/progressbar ARIA, map role, label names, heading order. One rule remains by design: "label in name" on SVG hops (the label contains all visible text but axe reads it without spaces). See docs/ACCESSIBILITY.md for the manual screen-reader script. axe cannot replace a real screen reader; none was available when this was built.
 
 **Link check.** `node tools/linkcheck.js` (Node 18+, internet needed) checks every external link in the built page and exits 1 on dead links.
+
+## v11 — teach, don't just show
+
+- **Depth dial: Story / Engineer / Expert** (press `D`, or `?dp=0|1|2`). Story hides bytes, checksums and RFC detail and narrates each hop from the journey's story text. Engineer is the default. Expert adds field-level detail and checksums.
+- **Scrub the timeline.** Chapter marks and a spoken value on the scrubber, a 0.25x slow-motion speed, and a "What changed" ribbon under it that lists exactly which header fields changed between hops.
+- **Misconception cards (12).** "Most people think..." with a wrong vs right animation under each journey that busts one (TTL, NAT, ARP, PMTUD, DNS TTL, TCP RTO, the padlock, anycast, BGP, ClusterIP, security groups, UDP). Animations stop in lite mode.
+- **11 new journeys (95 total):** a zero-to-hop primer; TCP RTO, zero-window and close; TLS 1.3 handshake; QUIC loss recovery; Kubernetes ndots and eBPF kube-proxy replacement; AWS 2021, Cloudflare 2019 and Google 2019 incident post-mortems. All appear in the learning paths.
+- **Debug sessions** (Tools > Debug sessions). 9 captures: read the packets, pick the fault, then watch it animate. Progress is stored locally (`hbh-dbg`).
+- **CIDR lab upgrade.** "Is this address inside the block?" with the first mismatching bit, plus a subnet bar.
+- **Narration and captions.** A "Read" button speaks the caption using the browser's built-in speech. English, Telugu and Hindi captions exist for the primer, web and dns journeys. **The Telugu and Hindi text is a draft and needs native-speaker review. Whether a Telugu or Hindi voice is heard depends on the voices installed on the device**; if none exists you get the text and a notice.
+- **Pico**, a small guide who greets you on Home, and a **completion card**: finish a learning path to get a confetti moment (not shown under reduced-motion or lite) and a downloadable 1200x630 PNG with your name.
+- Sound stays opt-in (Sound toggle); the completion and debug-solved cues use it.
+
+## Visitor count (optional)
+Footer shows an anonymous, bot-resistant "visitors (unique per day, approximate)" number from your own Cloudflare Worker. Off until you deploy `worker/` and set `countUrl` in `config.json`; see `worker/README.md`. One request a day per browser, only after 5 s on the page and a real interaction; no cookie; skipped for Do Not Track, Global Privacy Control, automated browsers and the "Count my visit" switch in the View menu.

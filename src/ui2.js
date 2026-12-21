@@ -1,6 +1,6 @@
 "use strict";
 /* ================= ui2.js (v9): home, command palette, header popovers, lab grid, footer, shortcuts ================= */
-const HBH_VERSION = '10.0';
+const HBH_VERSION = '11.0';
 const lsGet = (k, d) => { try{ const v = localStorage.getItem(k); return v === null ? d : v; }catch(_){ return d; } };
 const lsSet = (k, v) => { try{ localStorage.setItem(k, v); }catch(_){} };
 const railOrder = () => { const gs = [...new Set(Object.values(SC).map(s => s.group))]; return gs.flatMap(g => Object.keys(SC).filter(k => SC[k].group === g)); };
@@ -68,14 +68,14 @@ function cmdClose(){ const d = $('#cmdk'); if (d) d.remove(); CMD.open = false; 
 function cmdRun(n){ const it = CMD.items[n]; if (!it) return; cmdClose(); lsSet('hbh-home', '1'); try{ it.fn(); }catch(e){ toast('Could not open that: ' + e.message); } }
 
 /* ---------- shortcuts sheet and colour-blind mode ---------- */
-const SHORTCUTS = [['Ctrl/Cmd K', 'Search everything'], ['?', 'This sheet'], ['← →', 'Previous / next step'], ['Home End', 'First / last step'], ['Space', 'Play or pause'], ['D', 'Simple / detailed headers'], ['S', 'Story mode'], ['E', 'Explode the header stack'], ['X', 'Raw bytes (X-ray)'], ['A', 'Ambient demo'], ['T', 'Traffic'], ['Esc', 'Close a dialog']];
+const SHORTCUTS = [['Ctrl/Cmd K', 'Search everything'], ['?', 'This sheet'], ['← →', 'Previous / next step'], ['Home End', 'First / last step'], ['Space', 'Play or pause'], ['D', 'Story, Engineer or Expert depth'], ['S', 'Story mode'], ['E', 'Explode the header stack'], ['X', 'Raw bytes (X-ray)'], ['A', 'Ambient demo'], ['T', 'Traffic'], ['Esc', 'Close a dialog']];
 function shortOpen(){ if ($('#shortk')) return; const d = document.createElement('div'); d.id = 'shortk'; d.className = 'cmdk'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Keyboard shortcuts'); d.innerHTML = `<div class="cmdbox shortbox"><h3>Keyboard shortcuts</h3><dl>${SHORTCUTS.map(([k, t]) => `<dt><kbd>${esc(k)}</kbd></dt><dd>${esc(t)}</dd>`).join('')}</dl><button class="btn pri" id="shortX">Close</button></div>`; document.body.appendChild(d); $('#shortX').focus(); $('#shortX').addEventListener('click', shortClose); d.addEventListener('mousedown', e => { if (e.target === d) shortClose(); }); }
 function shortClose(){ const d = $('#shortk'); if (d) d.remove(); }
 function cbApply(on){ document.body.classList.toggle('cb', !!on); const b = $('#bCb'); if (b){ b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.classList.toggle('on', !!on); } }
 function cbToggle(){ const on = !document.body.classList.contains('cb'); lsSet('hbh-cb', on ? '1' : '0'); cbApply(on); toast(on ? 'Colour-blind safe mode on: patterns and icons now back up the colours.' : 'Colour-blind safe mode off.'); }
 
 /* ---------- header popovers ---------- */
-const TOOLPAGES = [['ch', 'Challenge mode', 'Find the broken hop, score points'], ['build', 'Build your own path', 'Drag devices, run a packet, share by link'], ['import', 'Import real data', 'traceroute, mtr, tcpdump or firewall config'], ['live', 'Live network', 'Pull the cable, many flows, time-scrub'], ['labs', 'Protocol labs', 'TCP, MAC, BGP, LB, DNS, TLS, OSPF, CIDR, QoS'], ['why', 'Why is it failing?', 'Symptom to fault, with commands'], ['pcap', 'PCAP viewer', 'Open a capture, decode locally'], ['trace', 'Traceroute decoder', 'Paste output, get annotated hops']];
+const TOOLPAGES = [['ch', 'Challenge mode', 'Find the broken hop, score points'], ['build', 'Build your own path', 'Drag devices, run a packet, share by link'], ['import', 'Import real data', 'traceroute, mtr, tcpdump or firewall config'], ['live', 'Live network', 'Pull the cable, many flows, time-scrub'], ['labs', 'Protocol labs', 'TCP, MAC, BGP, LB, DNS, TLS, OSPF, CIDR, QoS'], ['dbg', 'Debug sessions', 'Read a real capture, find the fault'], ['why', 'Why is it failing?', 'Symptom to fault, with commands'], ['pcap', 'PCAP viewer', 'Open a capture, decode locally'], ['trace', 'Traceroute decoder', 'Paste output, get annotated hops']];
 function paintTools(){
   const w = document.querySelector('.hpop.pages'); if (!w) return; let on = false;
   w.querySelectorAll('.tpg').forEach(b => { const a = b.dataset.page === app.page; b.classList.toggle('act', a); if (a){ b.setAttribute('aria-current', 'page'); on = true; } else b.removeAttribute('aria-current'); });
@@ -131,7 +131,7 @@ function labGridPaint(){ const g = $('#labgrid'); if (!g) return; const r = labG
 function drawFooter(){
   const f = document.querySelector('footer.foot'); if (!f) return;
   const sw = ('serviceWorker' in navigator && navigator.serviceWorker.controller) ? 'Works offline: cached on this device' : (location.protocol === 'file:' ? 'Works offline: this is a single file' : 'Works offline once cached');
-  f.innerHTML = `<div class="fmeta"><b>Hop by Hop ${HBH_VERSION}</b><span>${sw}</span><span>Nothing is uploaded</span><span>No cookies or analytics</span><span>EknathaLabs</span></div><div class="fnote">Only your theme, language, progress and settings are saved on this device. Journeys and labs are simplified teaching models: real devices, vendors and networks vary. Verify against your own environment, and never test attacks, scans or failures on networks you do not own or have permission to test.</div>`;
+  f.innerHTML = `<div class="fmeta"><b>Hop by Hop ${HBH_VERSION}</b><span>${sw}</span><span>${CNT.on ? 'Your data stays on this device' : 'Nothing is uploaded'}</span><span>${CNT.on ? 'No cookies · anonymous visit count' : 'No cookies or analytics'}</span><span id="visits" ${CNT.total == null ? 'hidden' : ''}>${CNT.total != null ? CNT.total.toLocaleString() + ' visitors (unique per day, approximate)' : ''}</span><span>EknathaLabs</span></div><div class="fnote">Only your theme, language, progress and settings are saved on this device.${CNT.on ? ' The visit count is one anonymous request a day: no cookie, and no IP address is kept, only a one-way hash that is deleted after a day. Turn it off in the View menu.' : ''} Journeys and labs are simplified teaching models: real devices, vendors and networks vary. Verify against your own environment, and never test attacks, scans or failures on networks you do not own or have permission to test.</div>`;
 }
 
 function bindUi2(){
